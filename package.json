@@ -1,0 +1,15 @@
+{
+  "name": "nerudev-portfolio",
+  "version": "1.0.0",
+  "description": "NeruDev portfolio — static site. Rebuild CSS after changing Tailwind classes: npm run build:css",
+  "scripts": {
+    "build:css": "tailwindcss -i ./tw-input.css -o ./css/tailwind.css --minify",
+    "sync": "py sync_artstation.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

@@ -1,0 +1,329 @@
+{
+ "updated_at": "2026-09-11T13:35:09",
+ "projects": [
+  {
+   "key": "script",
+   "hash": "q09vnD",
+   "title": "Scripting",
+   "url": "https://nerudev.artstation.com/projects/q09vnD",
+   "videos": [
+    {
+     "kind": "yt",
+     "id": "HRYrlfUzw3k",
+     "poster": "https://cdnb.artstation.com/p/assets/videos/images/101/458/139/large/nerudev-hqdefault.jpg?1786297477",
+     "title": "Gameplay — Aug 7, 2026"
+    },
+    {
+     "kind": "yt",
+     "id": "dOWZlwwnniw",
+     "poster": "https://cdna.artstation.com/p/assets/videos/images/101/243/312/large/nerudev-maxresdefault.jpg?1785546348",
+     "title": "Gameplay — Jul 9, 2026"
+    },
+    {
+     "kind": "yt",
+     "id": "avRJ9RAkgJU",
+     "poster": "https://cdna.artstation.com/p/assets/videos/images/101/243/298/large/nerudev-maxresdefault.jpg?1785546097",
+     "title": "Gameplay — Jul 20, 2026"
+    },
+    {
+     "kind": "yt",
+     "id": "Ai1SLIdra2A",
+     "poster": "https://cdnb.artstation.com/p/assets/videos/images/101/243/277/large/nerudev-maxresdefault.jpg?1785545987",
+     "title": "Gameplay — Jul 10, 2026"
+    }
+   ]
+  },
+  {
+   "key": "rig",
+   "hash": "V8gaWb",
+   "title": "Rigging",
+   "url": "https://nerudev.artstation.com/projects/V8gaWb",
+   "videos": [
+    {
+     "kind": "yt",
+     "id": "n8KjNHRuydY",
+     "poster": "https://cdna.artstation.com/p/assets/videos/images/101/243/316/large/nerudev-maxresdefault.jpg?1785546370",
+     "title": "Rig test — Feb 28, 2026"
+    },
+    {
+     "kind": "yt",
+     "id": "woBRKeyWVVk",
+     "poster": "https://cdnb.artstation.com/p/assets/videos/images/101/243/167/large/nerudev-hqdefault.jpg?1785545418",
+     "title": "rig menina"
+    },
+    {
+     "kind": "yt",
+     "id": "DGuskk992jY",
+     "poster": "https://cdnb.artstation.com/p/assets/videos/images/101/243/165/large/nerudev-maxresdefault.jpg?1785545408",
+     "title": "rig planta"
+    },
+    {
+     "kind": "yt",
+     "id": "i0g5vkM5Cqk",
+     "poster": "https://cdnb.artstation.com/p/assets/videos/images/101/243/163/large/nerudev-maxresdefault.jpg?1785545401",
+     "title": "Rig"
+    },
+    {
+     "kind": "yt",
+     "id": "C-wAjdmZ2kQ",
+     "poster": "https://cdna.artstation.com/p/assets/videos/images/101/243/160/large/nerudev-maxresdefault.jpg?1785545388",
+     "title": "Griffin animations and rig"
+    },
+    {
+     "kind": "yt",
+     "id": "8MZwIXeag6Q",
+     "poster": "https://cdna.artstation.com/p/assets/videos/images/101/243/148/large/nerudev-maxresdefault.jpg?1785545350",
+     "title": "Chinese Dragon rig and animations"
+    },
+    {
+     "kind": "yt",
+     "id": "HbsLfXJXBQY",
+     "poster": "https://cdna.artstation.com/p/assets/videos/images/101/243/146/large/nerudev-maxresdefault.jpg?1785545340",
+     "title": "Dragon rig and animation"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/405/011/rig-wolf.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/243/144/large/nerudev-thumb.jpg?1785545332",
+     "title": "Rigging 01"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/405/008/suzanoo-rig.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/243/132/large/nerudev-thumb.jpg?1785545200",
+     "title": "Rigging 02"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/405/007/rig-tartarura.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/243/130/large/nerudev-thumb.jpg?1785545153",
+     "title": "Rigging 03"
+    }
+   ]
+  },
+  {
+   "key": "anim",
+   "hash": "a0EkJq",
+   "title": "Animations",
+   "url": "https://nerudev.artstation.com/projects/a0EkJq",
+   "videos": [
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/405/004/2026-07-28-04-10-34.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/243/107/large/nerudev-thumb.jpg?1785544950",
+     "title": "Animation 01"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/405/003/2026-02-26-21-16-27.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/243/067/large/nerudev-thumb.jpg?1785544742",
+     "title": "Animation 02"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/995/2026-02-05-03-42-37.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/243/033/large/nerudev-thumb.jpg?1785544569",
+     "title": "Animation 03"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/994/2026-01-06-22-24-37.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/243/022/large/nerudev-thumb.jpg?1785544504",
+     "title": "Animation 04"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/993/2025-12-30-08-23-24.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/243/002/large/nerudev-thumb.jpg?1785544452",
+     "title": "Animation 05"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/992/2026-05-03-02-08-26.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/987/large/nerudev-thumb.jpg?1785544388",
+     "title": "Animation 06"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/991/2026-05-30-14-10-05.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/964/large/nerudev-thumb.jpg?1785544275",
+     "title": "Animation 07"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/990/2026-05-30-14-43-44.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/951/large/nerudev-thumb.jpg?1785544244",
+     "title": "Animation 08"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/989/2026-05-30-15-14-58.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/944/large/nerudev-thumb.jpg?1785544217",
+     "title": "Animation 09"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/986/2026-06-03-09-47-27.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/937/large/nerudev-thumb.jpg?1785544106",
+     "title": "Animation 10"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/984/2026-06-03-10-38-08.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/929/large/nerudev-thumb.jpg?1785544079",
+     "title": "Animation 11"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/983/2026-06-04-09-42-39.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/920/large/nerudev-thumb.jpg?1785544038",
+     "title": "Animation 12"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/981/2026-06-04-18-43-28.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/904/large/nerudev-thumb.jpg?1785543979",
+     "title": "Animation 13"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/980/2026-06-04-18-44-13.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/903/large/nerudev-thumb.jpg?1785543946",
+     "title": "Animation 14"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/976/2026-06-05-12-46-17.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/877/large/nerudev-thumb.jpg?1785543787",
+     "title": "Animation 15"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/975/2026-06-05-16-45-27.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/872/large/nerudev-thumb.jpg?1785543765",
+     "title": "Animation 16"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/974/2026-06-06-18-01-56.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/864/large/nerudev-thumb.jpg?1785543693",
+     "title": "Animation 17"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/973/2026-06-06-18-04-23.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/854/large/nerudev-thumb.jpg?1785543667",
+     "title": "Animation 18"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/970/2026-06-07-03-39-18.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/842/large/nerudev-thumb.jpg?1785543622",
+     "title": "Animation 19"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/969/2026-07-16-19-30-02.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/101/242/812/large/nerudev-thumb.jpg?1785543516",
+     "title": "Animation 20"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/003/404/968/2026-07-06-23-31-05.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/101/242/805/large/nerudev-thumb.jpg?1785543488",
+     "title": "Animation 21"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/812/2024-08-25-12-34-39.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/837/large/rimurudev-thumb.jpg?1731439688",
+     "title": "Animation 22"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/811/2024-08-25-19-52-10.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/813/large/rimurudev-thumb.jpg?1731439631",
+     "title": "Animation 23"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/810/2024-08-26-00-03-43.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/758/large/rimurudev-thumb.jpg?1731439547",
+     "title": "Animation 24"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/806/2024-11-02-10-58-00.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/658/large/rimurudev-thumb.jpg?1731439412",
+     "title": "Animation 25"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/802/2024-11-02-11-00-51.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/605/large/rimurudev-thumb.jpg?1731439347",
+     "title": "Animation 26"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/798/2024-11-02-12-09-51.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/532/large/rimurudev-thumb.jpg?1731439256",
+     "title": "Animation 27"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/795/2024-11-03-12-30-45.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/507/large/rimurudev-thumb.jpg?1731439209",
+     "title": "Animation 28"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/790/2024-11-05-18-25-30.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/481/large/rimurudev-thumb.jpg?1731439163",
+     "title": "Animation 29"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/787/2024-11-05-22-42-24.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/426/large/rimurudev-thumb.jpg?1731439052",
+     "title": "Animation 30"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/783/2024-11-05-22-42-24.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/364/large/rimurudev-thumb.jpg?1731438952",
+     "title": "Animation 31"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/779/2024-11-08-15-47-18.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/339/large/rimurudev-thumb.jpg?1731438916",
+     "title": "Animation 32"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/774/2024-11-08-16-26-26.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/324/large/rimurudev-thumb.jpg?1731438885",
+     "title": "Animation 33"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/769/2024-11-10-15-48-58.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/280/large/rimurudev-thumb.jpg?1731438816",
+     "title": "Animation 34"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/763/2024-11-10-01-20-35.mp4",
+     "poster": "https://cdna.artstation.com/p/assets/video_clips/images/081/867/228/large/rimurudev-thumb.jpg?1731438742",
+     "title": "Animation 35"
+    },
+    {
+     "kind": "mp4",
+     "src": "https://cdn.artstation.com/p/video_sources/002/275/755/2024-11-12-12-12-04.mp4",
+     "poster": "https://cdnb.artstation.com/p/assets/video_clips/images/081/867/117/large/rimurudev-thumb.jpg?1731438580",
+     "title": "Animation 36"
+    }
+   ]
+  }
+ ]
+}
