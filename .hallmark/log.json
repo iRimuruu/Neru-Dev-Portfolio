@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Bento Grid",
+  "theme": "darkroom",
+  "axes": "dark/display-condensed/chromatic-amber",
+  "hero": "Index (reel)",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "the product (own videos)",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "bento/index-reel/masthead/letter/sheet/strip",
+  "sections": [
+   "Hero reel",
+   "Bento index",
+   "Case",
+   "Graph editor",
+   "Rates sheet",
+   "Contact strip + FAQ",
+   "Contact + form",
+   "Footer"
+  ],
+  "signature": "3D curved reel of real animation loops, facing frame in colour",
+  "waived": [
+   "39b",
+   "44c",
+   "79"
+  ],
+  "prompt": "portfolio of a technical 3D artist",
+  "date": "2026-12-04"
+ }
+]

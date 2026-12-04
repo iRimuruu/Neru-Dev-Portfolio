@@ -1,45 +1,40 @@
-﻿<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#E0F2FE" />
-  <title>NeruDev — Technical 3D Artist: Animation, Rigging, Web & Luau</title>
-  <meta name="description" content="NeruDev from Minas Gerais, Brazil — technical 3D artist. 3D animation and advanced rigging in Blender, VTuber rigging in Live2D, game scripting in Luau, and websites built in VS Code. Open for commissions in USD." />
+  <meta name="theme-color" content="#1A1714" />
+  <title>NeruDev, technical 3D artist: animation, rigging, web and Luau</title>
+  <meta name="description" content="NeruDev from Minas Gerais, Brazil, technical 3D artist. 3D animation and advanced rigging in Blender, VTuber rigging in Live2D, game scripting in Luau, and websites built in VS Code. Open for commissions in USD." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="NeruDev — Technical 3D Artist" />
+  <meta property="og:title" content="NeruDev, technical 3D artist" />
   <meta property="og:description" content="3D animation, advanced rigging, VTuber rigs, Luau scripting and websites. Open for commissions in USD." />
   <meta property="og:image" content="https://nerudev.vercel.app/assets/og-banner.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NeruDev — Technical 3D Artist" />
+  <meta name="twitter:title" content="NeruDev, technical 3D artist" />
   <meta name="twitter:description" content="3D animation, advanced rigging, VTuber rigs, Luau scripting and websites. Open for commissions in USD." />
   <meta name="twitter:image" content="https://nerudev.vercel.app/assets/og-banner.png" />
   <link rel="icon" type="image/jpeg" href="assets/27303141485304858.jpeg" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/tailwind.css" />
   <script>
     try {
-      if (localStorage.getItem('nerudev-theme') === 'dark') document.documentElement.classList.add('dark');
+      document.documentElement.dataset.theme = localStorage.getItem('nerudev-theme') === 'light' ? 'light' : 'dark';
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
   <link rel="dns-prefetch" href="https://i.ytimg.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-[#EFF7FF] dark:bg-slate-950 text-slate-600 dark:text-slate-300">
-<div id="cursor-glow"></div>
-<div id="cursor-dot" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
+<body>
 <div id="loader" role="status" aria-label="Loading portfolio">
-    <img src="assets/rimuru-slime.png" alt="" aria-hidden="true" />
     <div class="loader-title">NeruDev</div>
-    <div class="loader-sub">conjuring the portfolio…</div>
+    <div class="loader-sub">Loading the reel</div>
     <div class="loader-bar"><span></span></div>
   </div>
   <div id="root"></div>
@@ -53,7 +48,7 @@
   </script>
 <div id="boot-fallback" hidden>
   <div style="max-width:640px;margin:80px auto;padding:32px;font-family:sans-serif;text-align:center">
-    <h1>NeruDev — Technical 3D Artist</h1>
+    <h1>NeruDev, technical 3D artist</h1>
     <p>Something blocked the portfolio scripts (usually a CDN or ad-blocker). Try disabling shields for this page, or reach me directly:</p>
     <p><a href="mailto:nelliel668@gmail.com">nelliel668@gmail.com</a> • <a href="https://nerudev.artstation.com/">ArtStation</a></p>
   </div>
@@ -69,7 +64,7 @@ window.addEventListener("load", function () {
 </script>
   <noscript>
     <div style="max-width:640px;margin:80px auto;padding:32px;font-family:sans-serif;text-align:center">
-      <h1>NeruDev — Technical 3D Artist</h1>
+      <h1>NeruDev, technical 3D artist</h1>
       <p>This portfolio needs JavaScript to show videos and animations.</p>
       <p>Contact: <a href="mailto:nelliel668@gmail.com">nelliel668@gmail.com</a> • <a href="https://nerudev.artstation.com/">ArtStation</a></p>
     </div>
@@ -77,10 +72,8 @@ window.addEventListener("load", function () {
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lenis@1/dist/lenis.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js';s.async=true;document.head.appendChild(s);})()"></script>
   <script type="text/babel">
-/* NeruDev portfolio — React app (loaded via Babel, no build step needed) */
 const { useState, useEffect, useRef, useMemo } = React;
 
 
@@ -93,45 +86,45 @@ const ORDER = ["anim", "rig", "script", "web"];
 const CATEGORY_COPY = {
   anim: {
     cat: "Animation", title: "Character animation with weight and personality",
-    price: "R6 $8 • R15 $10+ • Custom from $10",
-    desc: "Animation is where I spend most of my time. Loops, combat, movement, acting — characters that feel alive instead of just moving. I animate in Blender, and since a lot of my clients build on Roblox, R6, R15 and custom rigs are all options. Quick turnaround, video previews as I go.",
+    price: "R6 $8, R15 $10+, custom from $10",
+    desc: "Animation is where I spend most of my time. Loops, combat, movement, acting: characters that feel alive instead of just moving. I animate in Blender, and since a lot of my clients build on Roblox, R6, R15 and custom rigs are all options. Quick turnaround, video previews as I go.",
     tags: ["3D character animation", "R6 / R15 / Custom", "Blender", "6 years"],
     link: "https://nerudev.artstation.com/projects/a0EkJq", linkLabel: "Open the Animations project on ArtStation",
   },
   rig: {
-    cat: "Rigging", title: "Advanced rigging — rigs that survive animation",
-    price: "Humanoid $25 • Animal $35 • Fixes $5",
-    desc: "A good rig is invisible: it just works. I build full setups, simple to complex — IK/FK switches, arm and leg twists, full-body controllers, custom properties, foot rolls, stretchy systems — then paint the weights clean. Humanoids, animals, stylized characters. If it needs to move well, I can rig it.",
+    cat: "Rigging", title: "Advanced rigging: rigs that survive animation",
+    price: "Humanoid $25, animal $35, fixes $5",
+    desc: "A good rig is invisible: it just works. I build full setups, simple to complex (IK/FK switches, arm and leg twists, full-body controllers, custom properties, foot rolls, stretchy systems), then paint the weights clean. Humanoids, animals, stylized characters. If it needs to move well, I can rig it.",
     tags: ["IK / FK", "Twists", "Body controllers", "Properties", "Foot roll", "Stretchy", "Clean weights"],
     link: "https://nerudev.artstation.com/projects/V8gaWb", linkLabel: "Open the Rigging project on ArtStation",
   },
   script: {
-    cat: "Scripting", title: "Game scripting — Luau systems for Roblox",
-    price: "Fixes $15+ • Systems $60–180 • Full $200+",
-    desc: "Scripting is my Roblox specialty. I write OOP Luau, actually read the docs, and build systems from zero instead of stitching free models together — DataStores, inventories, shops, combat, egg hatching, parties, NPCs with vision. Optimized, readable, yours to keep.",
+    cat: "Scripting", title: "Game scripting: Luau systems for Roblox",
+    price: "Fixes $15+, systems $60–180, full $200+",
+    desc: "Scripting is my Roblox specialty. I write OOP Luau, actually read the docs, and build systems from zero instead of stitching free models together: DataStores, inventories, shops, combat, egg hatching, parties, NPCs with vision. Optimized, readable, yours to keep.",
     tags: ["Luau", "OOP", "DataStores", "Combat", "NPCs"],
     link: "https://nerudev.artstation.com/projects/q09vnD", linkLabel: "Open the Scripting project on ArtStation",
   },
   web: {
-    cat: "Web", title: "Web development — sites like this one",
-    price: "Landing $250+ • Sites $500–1,200",
-    desc: "I work in VS Code with HTML, CSS and JavaScript, reach for Python and SQL when something needs a backend, and I'm intermediate to advanced with React, TypeScript and Tailwind. Responsive, quick to load, easy to update. This portfolio is my own full-stack work — you're already looking at the proof.",
+    cat: "Web", title: "Web development: sites like this one",
+    price: "Landing $250+, sites $500–1,200",
+    desc: "I work in VS Code with HTML, CSS and JavaScript, reach for Python and SQL when something needs a backend, and I'm intermediate to advanced with React, TypeScript and Tailwind. Responsive, quick to load, easy to update. This portfolio is my own full-stack work, and you're already looking at the proof.",
     tags: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind", "Python", "SQL"],
     link: "https://nerudev.artstation.com/resume", linkLabel: "See my background and contact on ArtStation",
   },
 };
 
-/* Offline snapshot — used only when assets/projects.json cannot be fetched */
+/* Offline snapshot, used only when assets/projects.json cannot be fetched */
 const FALLBACK_VIDEOS = {
-  anim: [YT("8MZwIXeag6Q", "Chinese Dragon — rig and animations"), YT("C-wAjdmZ2kQ", "Griffin — animations and rig")],
-  rig: [MP4("assets/rig-tartaruga.mp4", "assets/thumb-rigging.jpg", "Turtle rig — Blender test"), YT("HbsLfXJXBQY", "Dragon — rig and animation"), YT("i0g5vkM5Cqk", "Rig test"), YT("woBRKeyWVVk", "Girl rig test")],
+  anim: [YT("8MZwIXeag6Q", "Chinese Dragon, rig and animations"), YT("C-wAjdmZ2kQ", "Griffin, animations and rig")],
+  rig: [MP4("assets/rig-tartaruga.mp4", "assets/thumb-rigging.jpg", "Turtle rig, Blender test"), YT("HbsLfXJXBQY", "Dragon, rig and animation"), YT("i0g5vkM5Cqk", "Rig test"), YT("woBRKeyWVVk", "Girl rig test")],
   script: [YT("Ai1SLIdra2A", "Gameplay system 1"), YT("dOWZlwwnniw", "Gameplay system 2"), YT("HRYrlfUzw3k", "Gameplay system 3")],
   web: [],
 };
 
 /* Local-only extras, always pinned first */
 const LOCAL_EXTRA_VIDEOS = {
-  rig: [MP4("assets/rig-tartaruga.mp4", "assets/thumb-rigging.jpg", "Turtle rig — Blender test")],
+  rig: [MP4("assets/rig-tartaruga.mp4", "assets/thumb-rigging.jpg", "Turtle rig, Blender test")],
 };
 
 const OK_HOST = /^(cdn\.artstation\.com|cdna\.artstation\.com|cdnb\.artstation\.com|i\.ytimg\.com)$/;
@@ -146,13 +139,6 @@ function okUrl(u) {
   }
 }
 
-const ACCENTS = {
-  anim: { grad: "from-sky-400 to-indigo-500", soft: "from-sky-50 to-indigo-50 dark:from-sky-500/10 dark:to-indigo-500/10" },
-  rig: { grad: "from-violet-400 to-fuchsia-500", soft: "from-violet-50 to-fuchsia-50 dark:from-violet-500/10 dark:to-fuchsia-500/10" },
-  script: { grad: "from-amber-400 to-orange-500", soft: "from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10" },
-  web: { grad: "from-emerald-400 to-teal-500", soft: "from-emerald-50 to-teal-50 dark:from-emerald-500/10 dark:to-teal-500/10" },
-};
-const DEFAULT_ACCENT = { grad: "from-sky-400 to-cyan-500", soft: "from-sky-50 to-cyan-50 dark:from-sky-500/10 dark:to-cyan-500/10" };
 
 function buildProjects(remote) {
   const vids = { anim: [], rig: [], script: [], web: [] };
@@ -166,10 +152,10 @@ function buildProjects(remote) {
           cat: p.title || "Project",
           title: p.title || "Project",
           price: "",
-          desc: "Full project on ArtStation — open it for every video and image.",
+          desc: "Full project on ArtStation: open it for every video and image.",
           tags: [],
           link: p.url,
-          linkLabel: "Open on ArtStation ↗",
+          linkLabel: "Open on ArtStation",
         };
       }
       const hayPins = (LOCAL_EXTRA_VIDEOS[key] || []).length > 0;
@@ -194,7 +180,6 @@ function buildProjects(remote) {
   const keys = [...ORDER.filter((k) => merged[k]), ...Object.keys(merged).filter((k) => ORDER.indexOf(k) === -1)];
   return keys.map((k) => ({
     id: k,
-    accent: ACCENTS[k] || DEFAULT_ACCENT,
     cat: merged[k].cat,
     title: merged[k].title,
     price: merged[k].price,
@@ -207,197 +192,93 @@ function buildProjects(remote) {
 }
 
 const SKILLS = [
-  { name: "3D animation", meta: "Blender • 6 yrs", level: "Advanced", note: "Characters, loops, combat, acting — stylized and smooth." },
-  { name: "Advanced rigging", meta: "Blender • 2 yrs", level: "Advanced", note: "IK/FK, twists, controllers, foot roll, clean weights." },
-  { name: "Game scripting", meta: "Roblox Studio • Luau", level: "Advanced", note: "OOP systems: saves, shops, combat, NPCs." },
-  { name: "Full-stack web development", meta: "VS Code", level: "Intermediate–Advanced", note: "HTML, CSS, JS, Python, SQL — plus React, TS, Tailwind." },
+  { name: "3D animation", meta: "Blender, 6 years", level: "Advanced", note: "Characters, loops, combat, acting, stylized and smooth." },
+  { name: "Advanced rigging", meta: "Blender, 2 years", level: "Advanced", note: "IK/FK, twists, controllers, foot roll, clean weights." },
+  { name: "Game scripting", meta: "Roblox Studio, Luau", level: "Advanced", note: "OOP systems: saves, shops, combat, NPCs." },
+  { name: "Full-stack web development", meta: "VS Code", level: "Intermediate–Advanced", note: "HTML, CSS, JS, Python, SQL, plus React, TS, Tailwind." },
   { name: "VTuber rigging", meta: "Live2D", level: "Intermediate–Advanced", note: "Expressive VTuber models, ready to debut." },
 ];
 
-const SERVICES = [
-  { icon: "assets/icons/film.svg", title: "3D character animation", price: "from $8", badge: "Most requested", grad: "from-sky-400 to-indigo-500", desc: "Loops, combat sets and acting for games and videos. Roblox options: R6 $8 flat, R15 $10+, custom rigs from $10.", points: ["Loops, combat & acting", "R6 / R15 / custom rigs", "Video previews as I go"], meta: "Video previews included" },
-  { icon: "assets/icons/bone.svg", title: "Advanced rigging", price: "$25–$35", grad: "from-violet-400 to-fuchsia-500", desc: "Humanoids $25, animals $35, small fixes from $5. IK/FK, twists, controllers, foot roll, clean weights.", points: ["IK/FK, twists & stretchy", "Controllers + foot roll", "Clean weight painting"], meta: "Built in Blender" },
-  { icon: "assets/icons/sparkles.svg", title: "VTuber rigging", price: "$120–600", grad: "from-pink-400 to-rose-500", desc: "Live2D rigs: bust and simple setups $120–250, full expressive models $300–600 — blinking, mouth, angles, idle quirks.", points: ["Blink, mouth & angles", "Idle quirks included", "Bust to full body"], meta: "Intermediate–Advanced" },
-  { icon: "assets/icons/terminal.svg", title: "Roblox scripting", price: "from $15", grad: "from-amber-400 to-orange-500", desc: "Luau systems from scratch: saves, inventories, shops, combat, hatching, parties, smart NPCs. Fixes from $15, single systems $60–180, full backends $200+.", points: ["Saves, shops & combat", "Smart NPCs with vision", "Clean, documented OOP"], meta: "OOP • documented" },
-  { icon: "assets/icons/globe.svg", title: "Web development", price: "from $250", grad: "from-emerald-400 to-teal-500", desc: "Landing pages from $250, portfolios and small sites $500–1,200. Full-stack with HTML, CSS, JS, React, TS, Tailwind, Python and SQL.", points: ["Landing to full sites", "React + Tailwind stack", "Fast & responsive"], meta: "Phone + PC" },
-  { icon: "assets/icons/wrench.svg", title: "Fixes and polish", price: "from $5", grad: "from-slate-400 to-sky-500", desc: "Rig tweaks, animation touch-ups, script debugging. The small stuff nobody wants to do — I do it.", points: ["Rig & animation touch-ups", "Script debugging", "Quick turnaround"], meta: "Quick turnaround" },
-];
 
 const FAQS = [
-  { q: "How do payments work?", a: "USD only — Robux only in special cases, and only if it covers the DevEx fees. I take 10–50% upfront (non-refundable), and there are no refunds after delivery. If any of that is a dealbreaker, better to know before we start than halfway through." },
-  { q: "How long does it usually take?", a: "Small animations often land in under an hour; standard jobs usually take 1–3 days. Bigger rigs and full systems depend on scope — I'll give you a real estimate with the quote instead of guessing." },
+  { q: "How do payments work?", a: "USD only. Robux only in special cases, and only if it covers the DevEx fees. I take 10–50% upfront (non-refundable), and there are no refunds after delivery. If any of that is a dealbreaker, better to know before we start than halfway through." },
+  { q: "How long does it usually take?", a: "Small animations often land in under an hour; standard jobs usually take 1–3 days. Bigger rigs and full systems depend on scope; I'll give you a real estimate with the quote instead of guessing." },
   { q: "How do revisions work?", a: "You get video previews while I work, and we iterate on timing, weights and behavior until it feels right. Straightforward fixes are part of the job, not an extra." },
-  { q: "Do you take revenue share?", a: "Only for long-term work on games that are already launched or have a locked release date — and the split depends on the workload. For everything else it's fixed price in USD." },
+  { q: "Do you take revenue share?", a: "Only for long-term work on games that are already launched or have a locked release date, and the split depends on the workload. For everything else it's fixed price in USD." },
 ];
-
-const LEVEL_STYLE = {
-  "Advanced": "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30",
-  "Intermediate–Advanced": "bg-sky-100 text-sky-700 border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/30",
-};
-
-/* Shared scroll-direction + mouse tracker for directional reveals */
-const motionTrack = { dirY: 1, mx: 0, my: 0, lastY: typeof window !== "undefined" ? window.scrollY || 0 : 0 };
-if (typeof window !== "undefined" && !window.__neruTrack) {
-  window.__neruTrack = true;
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY || 0;
-    if (y !== motionTrack.lastY) motionTrack.dirY = y > motionTrack.lastY ? 1 : -1;
-    motionTrack.lastY = y;
-  }, { passive: true });
-  window.addEventListener("mousemove", (e) => {
-    motionTrack.mx = (e.clientX / window.innerWidth - 0.5) * 2;
-    motionTrack.my = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-}
-
-function playReveal(el) {
-  if (!el.animate) { el.classList.add("visible"); return; }
-  try { if (el._revealAnim) el._revealAnim.cancel(); } catch (e) {}
-  el.classList.remove("visible");
-  void el.offsetWidth;
-  const delay = parseFloat(el.dataset.stagger || el.style.transitionDelay) || 0;
-  if (!el.dataset.stagger && el.style.transitionDelay) {
-    el.dataset.stagger = el.style.transitionDelay;
-    el.style.transitionDelay = "";
-  }
-  const yOff = Math.round(34 * motionTrack.dirY + (motionTrack.my || 0) * 12);
-  const xOff = Math.round((motionTrack.mx || 0) * 30);
-  const rOff = (-(motionTrack.mx || 0) * 2).toFixed(2);
-  const anim = el.animate(
-    [
-      { opacity: 0, transform: `translate(${xOff}px, ${yOff}px) scale(.96) rotate(${rOff}deg)` },
-      { opacity: 1, transform: "translate(0px, 0px) scale(1) rotate(0deg)" },
-    ],
-    { duration: 750, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" }
-  );
-  el._revealAnim = anim;
-  anim.onfinish = () => { el.classList.add("visible"); };
-}
-
-function hideReveal(el) {
-  try { if (el._revealAnim) el._revealAnim.cancel(); } catch (e) {}
-  el.classList.remove("visible");
-}
-
-function useReveal(filterKey, enabled = true, extraKey = "") {
-  useEffect(() => {
-    if (!enabled) {
-      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (es) => { es.forEach((e) => { if (e.isIntersecting) playReveal(e.target); else hideReveal(e.target); }); },
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [filterKey, enabled, extraKey]);
-}
-
-/* Tiny synth SFX + Great Sage announcer (no audio files needed) */
+/* Cinematic synth SFX, generated live with WebAudio (no audio files). Off when the visitor turns sound off. */
 let __audioCtx = null;
+let __noiseBuf = null;
+const soundState = { on: (() => { try { return localStorage.getItem("nerudev-sound") !== "off"; } catch (e) { return true; } })() };
 function audioCtx() {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || !soundState.on) return null;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   if (!__audioCtx) { try { __audioCtx = new AC(); } catch (e) { return null; } }
   if (__audioCtx.state === "suspended") { try { __audioCtx.resume(); } catch (e) {} }
   return __audioCtx;
 }
-function tone(freq, dur = 0.12, type = "sine", vol = 0.1, slideTo = null) {
+function noiseBuffer(ctx) {
+  if (__noiseBuf) return __noiseBuf;
+  const len = ctx.sampleRate;
+  __noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = __noiseBuf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return __noiseBuf;
+}
+/* A burst of filtered noise: shutter clicks, whooshes, film hiss */
+function noise({ dur = 0.05, freq = 2000, q = 1, vol = 0.12, sweepTo = null, type = "bandpass", attack = 0.002 }) {
   const ctx = audioCtx();
   if (!ctx) return;
   try {
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx);
+    const f = ctx.createBiquadFilter();
+    f.type = type; f.Q.value = q;
+    f.frequency.setValueAtTime(freq, t);
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.start(t, Math.random() * 0.5);
+    src.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+function tone(freq, dur = 0.12, type = "sine", vol = 0.08, slideTo = null, delay = 0) {
+  const ctx = audioCtx();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime + delay;
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.type = type;
-    o.frequency.setValueAtTime(freq, ctx.currentTime);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
-    g.gain.setValueAtTime(vol, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-    o.connect(g);
-    g.connect(ctx.destination);
-    o.start();
-    o.stop(ctx.currentTime + dur + 0.03);
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.05);
   } catch (e) {}
 }
-const popSound = () => { tone(520, 0.12, "sine", 0.13, 170); setTimeout(() => tone(760, 0.07, "sine", 0.08, 1180), 60); };
-const clickBlip = () => { tone(740, 0.05, "triangle", 0.05); setTimeout(() => tone(587, 0.06, "triangle", 0.05), 45); };
-const successChime = () => {
-  tone(440, 0.1, "sine", 0.09);
-  setTimeout(() => tone(587.33, 0.1, "sine", 0.09), 95);
-  setTimeout(() => tone(880, 0.18, "sine", 0.09), 190);
+const sfx = {
+  /* camera shutter: two tight clicks */
+  click: () => { noise({ dur: 0.035, freq: 3200, q: 2.5, vol: 0.09 }); setTimeout(() => noise({ dur: 0.05, freq: 1800, q: 3, vol: 0.06 }), 38); },
+  /* a dolly move: air sweeping past the lens */
+  whoosh: () => { noise({ dur: 0.55, freq: 300, sweepTo: 2600, q: 0.8, vol: 0.07, attack: 0.18 }); tone(70, 0.5, "sine", 0.05, 48); },
+  /* the reel locking onto a frame */
+  tick: () => noise({ dur: 0.025, freq: 5200, q: 6, vol: 0.035 }),
+  /* a keyframe moving: pitch follows its height */
+  key: (h) => tone(220 + h * 440, 0.06, "triangle", 0.04),
+  /* projector start: a low thump under a short hiss */
+  boot: () => { tone(58, 0.9, "sine", 0.12, 40); noise({ dur: 0.7, freq: 900, sweepTo: 4000, q: 0.6, vol: 0.04, attack: 0.25 }); },
+  /* message sent: a soft open fifth */
+  done: () => { tone(392, 0.5, "sine", 0.06); tone(587.33, 0.6, "sine", 0.05, null, 0.09); },
 };
-const SAGE_LINES = [
-  "Notice. You have discovered a technical 3D artist.",
-  "Report. Commissions are currently open.",
-  "Notice. Discord is the fastest way to reach Neru.",
-  "Report. This portfolio was built from scratch.",
-  "Notice. The slime approves of your curiosity.",
-];
-let __sageIdx = 0;
-function sageSpeak() {
-  try {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(SAGE_LINES[__sageIdx % SAGE_LINES.length]);
-    __sageIdx++;
-    u.rate = 0.95;
-    u.pitch = 0.5;
-    u.volume = 0.9;
-    u.lang = "en-US";
-    const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const v = vs.find((x) => /google uk english male|daniel/i.test(x.name || "")) || vs.find((x) => x.lang && x.lang.indexOf("en") === 0);
-    if (v) u.voice = v;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
-}
-const VOICE_CLIPS = [
-  "assets/audio/great-sage.mp3",
-  "assets/audio/rimuru.mp3",
-  "assets/audio/rimuru-1.mp3",
-  "assets/audio/rimuru-laugh.mp3",
-];
-let __voicesPreloaded = false;
-function preloadVoices() {
-  if (__voicesPreloaded) return;
-  __voicesPreloaded = true;
-  try {
-    VOICE_CLIPS.forEach((src) => { const a = new Audio(src); a.preload = "auto"; });
-  } catch (e) {}
-}
-let __voiceIdx = -1;
-function playVoiceClip() {
-  preloadVoices();
-  let k = (Math.random() * VOICE_CLIPS.length) | 0;
-  if (k === __voiceIdx) k = (k + 1) % VOICE_CLIPS.length;
-  __voiceIdx = k;
-  try {
-    const a = new Audio(VOICE_CLIPS[k]);
-    a.volume = 0.9;
-    a.onerror = () => sageSpeak();
-    const pr = a.play();
-    if (pr && pr.catch) pr.catch(() => sageSpeak());
-  } catch (e) {
-    sageSpeak();
-  }
-}
-
-function TiltCard({ children, className = "", max = 13, disabled = false }) {
-  const ref = useRef(null);
-  if (disabled) return <div className={className}>{children}</div>;
-  const onMove = (e) => {
-    const el = ref.current; if (!el) return;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateY(${px * max}deg) rotateX(${-py * max}deg) scale(1.03) translateY(-4px)`;
-    el.style.setProperty("--mx", `${(px + 0.5) * 100}%`);
-    el.style.setProperty("--my", `${(py + 0.5) * 100}%`);
-  };
-  const onLeave = () => { if (ref.current) ref.current.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)"; };
-  return <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className={`card-tilt ${className}`}>{children}</div>;
-}
+const successChime = sfx.done;
 
 /* Shared YouTube IFrame API loader for the custom player */
 let __ytApiPromise = null;
@@ -428,6 +309,25 @@ function fmtTime(s) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
+const ICON_PATHS = {
+  play: "M7 4.5v15l12-7.5z",
+  pause: "M7 4h3.5v16H7zM13.5 4H17v16h-3.5z",
+  vol: "M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12",
+  mute: "M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5",
+  full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+  shuffle: "M3 7h3.5c3 0 4.5 10 7.5 10H21M17.5 13.5 21 17l-3.5 3.5M3 17h3.5c1.2 0 2-1.4 2.8-3.2M13.5 9.2C14.3 7.6 15.1 7 16 7h5M17.5 3.5 21 7l-3.5 3.5",
+  next: "M5 5v14l10-7zM17 5h2.5v14H17z",
+  close: "M6 6l12 12M18 6 6 18",
+};
+function Icon({ name, className = "ico" }) {
+  const filled = name === "play" || name === "pause" || name === "next";
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill={filled ? "currentColor" : "none"} stroke={filled ? "none" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={ICON_PATHS[name]} />
+    </svg>
+  );
+}
+
 function PlayerChrome({ started, playing, muted, loading, pct, time, dur, poster, title, onToggle, onMute, onSeek, onKeys, media }) {
   const wrapRef = useRef(null);
   const full = () => {
@@ -440,30 +340,29 @@ function PlayerChrome({ started, playing, muted, loading, pct, time, dur, poster
     } catch (e) {}
   };
   return (
-    <div ref={wrapRef} className="video-frame shadow-card bg-black">
+    <div ref={wrapRef} className="video-frame">
       {media}
       {!started && (
-        <button onClick={onToggle} aria-label={`Play: ${title}`} className="absolute inset-0 z-10 grid place-items-center group">
-          <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
-          <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-          <span className={`relative w-16 h-16 rounded-full candy-btn text-white grid place-items-center text-xl shadow-candy transition group-hover:scale-110${loading ? " animate-pulse" : ""}`}>▶</span>
+        <button onClick={onToggle} aria-label={`Play: ${title}`} className={`vp-cover${loading ? " loading" : ""}`}>
+          <img src={poster} alt="" loading="lazy" decoding="async" />
+          <span className="vp-big"><Icon name="play" /></span>
         </button>
       )}
       {started && !playing && (
-        <button onClick={onToggle} aria-label="Resume video" className="absolute inset-0 z-10 grid place-items-center bg-black/35">
-          <span className="w-14 h-14 rounded-full bg-white/90 text-slate-900 grid place-items-center text-lg">▶</span>
+        <button onClick={onToggle} aria-label="Resume video" className="vp-cover">
+          <span className="vp-big"><Icon name="play" /></span>
         </button>
       )}
-      <div className="absolute bottom-0 inset-x-0 z-20 px-3 pb-2.5 pt-8 bg-gradient-to-t from-black/75 via-black/35 to-transparent">
-        <div onClick={onSeek} onKeyDown={onKeys} role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(pct)} tabIndex="0" className="ytb-track h-1.5 rounded-full bg-white/25 cursor-pointer">
-          <div className="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-pink-400" style={{ width: `${pct}%` }} />
+      <div className="vp-bar">
+        <div onClick={onSeek} onKeyDown={onKeys} role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(pct)} tabIndex="0" className="vp-track">
+          <div style={{ width: `${pct}%` }} />
         </div>
-        <div className="mt-1.5 flex items-center gap-2 text-white">
-          <button onClick={onToggle} aria-label={playing ? "Pause video" : "Play video"} className="w-8 h-8 grid place-items-center rounded-full bg-white/15 hover:bg-white/30 transition text-[13px]">{playing ? "❚❚" : "▶"}</button>
-          <button onClick={onMute} aria-label={muted ? "Unmute" : "Mute"} className="w-8 h-8 grid place-items-center rounded-full bg-white/15 hover:bg-white/30 transition text-[13px]">{muted ? "🔇" : "🔊"}</button>
-          <span className="text-[11.5px] font-bold tabular-nums opacity-90">{fmtTime(time)} / {fmtTime(dur)}</span>
-          <span className="flex-1" />
-          <button onClick={full} aria-label="Fullscreen" className="w-8 h-8 grid place-items-center rounded-full bg-white/15 hover:bg-white/30 transition text-[13px]">⛶</button>
+        <div className="vp-row">
+          <button onClick={onToggle} aria-label={playing ? "Pause video" : "Play video"} className="vp-btn"><Icon name={playing ? "pause" : "play"} /></button>
+          <button onClick={onMute} aria-label={muted ? "Unmute" : "Mute"} className="vp-btn"><Icon name={muted ? "mute" : "vol"} /></button>
+          <span className="vp-time">{fmtTime(time)} / {fmtTime(dur)}</span>
+          <span className="grow" />
+          <button onClick={full} aria-label="Fullscreen" className="vp-btn"><Icon name="full" /></button>
         </div>
       </div>
     </div>
@@ -542,12 +441,12 @@ function YTPlayer({ id, title, poster, signal = -1, onEnded }) {
 
   if (blocked) {
     return (
-      <div className="video-frame shadow-card grid place-items-center">
-        <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-        <div className="relative text-center p-6">
-          <div className="font-display font-bold text-white text-[17px]">{title}</div>
-          <div className="text-white/80 text-[13px] font-semibold mt-1">The player could not load here.</div>
-          <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block candy-btn text-white font-bold px-5 py-2.5 rounded-xl text-[14px]">Watch on YouTube ↗</a>
+      <div className="video-frame video-fallback">
+        <img src={poster} alt="" loading="lazy" decoding="async" className="vf-img" />
+        <div className="vf-body">
+          <div className="vf-title">{title}</div>
+          <div className="vf-note">The player could not load here.</div>
+          <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer noopener" className="btn btn-sm">Watch on YouTube</a>
         </div>
       </div>
     );
@@ -617,12 +516,12 @@ function MP4Player({ src, title, poster, signal = -1, onEnded }) {
   }, [src, signal]);
   if (failed) {
     return (
-      <div className="video-frame shadow-card grid place-items-center">
-        <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-        <div className="relative text-center p-6">
-          <div className="font-display font-bold text-white text-[17px]">{title}</div>
-          <div className="text-white/80 text-[13px] font-semibold mt-1">The preview could not load here.</div>
-          <a href={src} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block candy-btn text-white font-bold px-5 py-2.5 rounded-xl text-[14px]">Open video ↗</a>
+      <div className="video-frame video-fallback">
+        <img src={poster} alt="" loading="lazy" decoding="async" className="vf-img" />
+        <div className="vf-body">
+          <div className="vf-title">{title}</div>
+          <div className="vf-note">The preview could not load here.</div>
+          <a href={src} target="_blank" rel="noreferrer noopener" className="btn btn-sm">Open video</a>
         </div>
       </div>
     );
@@ -655,7 +554,7 @@ function MP4Player({ src, title, poster, signal = -1, onEnded }) {
   return (
     <PlayerChrome started={started} playing={playing} muted={muted} pct={pct} time={pos.t} dur={pos.d}
       poster={poster} title={title} onToggle={toggle} onMute={toggleMute} onSeek={seek} onKeys={seekKeys}
-      media={<video ref={ref} className="absolute inset-0 w-full h-full" preload="metadata" playsInline poster={poster} src={src}
+      media={<video ref={ref} preload="metadata" playsInline poster={poster} src={src}
         onPlay={() => { setPlaying(true); setStarted(true); }}
         onPause={() => setPlaying(false)}
         onEnded={() => { setPlaying(false); try { onEnded && onEnded(); } catch (e) {} }}
@@ -669,8 +568,222 @@ function VideoPlayer({ v, signal = -1, onEnded }) {
   return <YTPlayer id={v.id} title={v.title} poster={v.poster} signal={signal} onEnded={onEnded} />;
 }
 
-function ProjectCard({ p, index }) {
-  const [active, setActive] = useState(0);
+/* Graph editor: each discipline is a keyframe on one F-curve. Keys drag vertically (mouse, touch or arrow keys); the selected key opens its line in the skill sheet. */
+const G_W = 1000, G_H = 300, G_X0 = 40, G_X1 = 960, G_TOP = 44, G_BOT = 232;
+const frameX = (f) => G_X0 + (f * (G_X1 - G_X0)) / 96;
+const GRAPH_KEYS = [
+  { f: 6, y: 200, label: "Animation" },
+  { f: 27, y: 84, label: "Rigging" },
+  { f: 48, y: 168, label: "Scripting" },
+  { f: 69, y: 110, label: "Web" },
+  { f: 90, y: 66, label: "VTuber" },
+];
+const clampY = (y) => Math.min(G_BOT, Math.max(G_TOP, y));
+/* Blender-style "auto clamped" tangent: flat at the ends and at local extremes */
+function keySlope(k, i) {
+  if (i === 0 || i === k.length - 1) return 0;
+  const p = k[i - 1], c = k[i], n = k[i + 1];
+  if ((c.y - p.y) * (n.y - c.y) <= 0) return 0;
+  return (n.y - p.y) / (frameX(n.f) - frameX(p.f));
+}
+function curvePath(k) {
+  let d = `M${G_X0},${k[0].y} L${frameX(k[0].f)},${k[0].y}`;
+  for (let i = 0; i < k.length - 1; i++) {
+    const ax = frameX(k[i].f), bx = frameX(k[i + 1].f), dx = (bx - ax) / 3;
+    d += ` C${ax + dx},${k[i].y + keySlope(k, i) * dx} ${bx - dx},${k[i + 1].y - keySlope(k, i + 1) * dx} ${bx},${k[i + 1].y}`;
+  }
+  return d + ` L${G_X1},${k[k.length - 1].y}`;
+}
+const keyHeight = (y) => (G_BOT - y) / (G_BOT - G_TOP);
+
+function GraphEditor() {
+  const svgRef = useRef(null);
+  const dragRef = useRef(-1);
+  const lastTick = useRef(0);
+  const [keys, setKeys] = useState(GRAPH_KEYS);
+  const [sel, setSel] = useState(0);
+  const setY = (i, y) => {
+    const ny = clampY(y);
+    setKeys((ks) => ks.map((k, j) => (j === i ? { ...k, y: ny } : k)));
+    const now = performance.now();
+    if (now - lastTick.current > 70) { lastTick.current = now; sfx.key(keyHeight(ny)); }
+  };
+  const pointerY = (e) => {
+    const r = svgRef.current.getBoundingClientRect();
+    return ((e.clientY - r.top) / r.height) * G_H;
+  };
+  const onDown = (i) => (e) => {
+    e.preventDefault();
+    dragRef.current = i;
+    setSel(i);
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+  };
+  const onMove = (i) => (e) => { if (dragRef.current === i) setY(i, pointerY(e)); };
+  const onUp = () => { dragRef.current = -1; };
+  const onKey = (i) => (e) => {
+    const step = e.shiftKey ? 30 : 10;
+    if (e.key === "ArrowUp") { e.preventDefault(); setY(i, keys[i].y - step); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setY(i, keys[i].y + step); }
+  };
+  const frames = [];
+  for (let f = 0; f <= 96; f += 4) frames.push(f);
+  const s = SKILLS[sel];
+  return (
+    <div className="graph">
+      <div className="graph-scroll">
+        <svg ref={svgRef} viewBox={`0 0 ${G_W} ${G_H}`} role="group" aria-label="Animation curve with five keyframes, one per discipline. Drag a key, or focus it and use the arrow keys.">
+          {frames.map((f) => <line key={f} className={f % 24 === 0 ? "g-grid-major" : "g-grid"} x1={frameX(f)} x2={frameX(f)} y1="16" y2="260" />)}
+          {[66, 116, 166, 216].map((y) => <line key={y} className="g-grid" x1={G_X0} x2={G_X1} y1={y} y2={y} />)}
+          {frames.filter((f) => f % 12 === 0).map((f) => <text key={f} className="g-frame" x={frameX(f)} y="286" textAnchor="middle">{f}</text>)}
+          <path className="g-curve" d={curvePath(keys)} pathLength="1600" />
+          {keys.map((k, i) => {
+            const x = frameX(k.f), sl = keySlope(keys, i), h = 52;
+            const below = k.y < 108;
+            return (
+              <g key={k.label}>
+                {sel === i && (<>
+                  <line className="g-handle" x1={x - h} y1={k.y - sl * h} x2={x + h} y2={k.y + sl * h} />
+                  <circle className="g-handle-dot" cx={x - h} cy={k.y - sl * h} r="4" />
+                  <circle className="g-handle-dot" cx={x + h} cy={k.y + sl * h} r="4" />
+                </>)}
+                <text className={`g-label${sel === i ? " on" : ""}`} x={x} y={below ? k.y + 44 : k.y - 26} textAnchor="middle">{k.label}</text>
+                <g className={`g-key${sel === i ? " on" : ""}`} tabIndex="0" role="slider" aria-orientation="vertical"
+                  aria-label={`${k.label} keyframe`} aria-valuemin="0" aria-valuemax="100"
+                  aria-valuenow={Math.round(keyHeight(k.y) * 100)}
+                  onPointerDown={onDown(i)} onPointerMove={onMove(i)} onPointerUp={onUp} onPointerCancel={onUp}
+                  onFocus={() => setSel(i)} onKeyDown={onKey(i)}>
+                  <circle className="g-hit" cx={x} cy={k.y} r="26" />
+                  <rect x={x - 8} y={k.y - 8} width="16" height="16" transform={`rotate(45 ${x} ${k.y})`} />
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      <div className="skill-line" aria-live="polite">
+        <h3>{s.name}</h3>
+        <p className="skill-meta">{s.meta}, {s.level.toLowerCase()}</p>
+        <p className="skill-note">{s.note}</p>
+      </div>
+    </div>
+  );
+}
+
+/* The reel: Neru's real animation loops on the inside of a curved wall. Scroll, drag, the arrow buttons or the
+   pointer turn it; the frame facing you plays in colour, its neighbours play in black and white. */
+function Reel({ items, paused, onPause, onPick }) {
+  const wrapRef = useRef(null);
+  const stageRef = useRef(null);
+  const vidRefs = useRef([]);
+  const st = useRef({ rot: 0, target: 0, drag: null, moved: false, px: 0, scrollBase: 0 });
+  const [front, setFront] = useState(0);
+  const [dims, setDims] = useState({ w: 440, r: 1035 });
+  const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const n = items.length;
+  /* the frames close a full ring, so both sides of the facing frame are always filled */
+  const REEL_STEP = 360 / Math.max(n, 8);
+
+  useEffect(() => {
+    const measure = () => {
+      const cw = wrapRef.current ? wrapRef.current.clientWidth : 1200;
+      const w = Math.round(Math.min(600, Math.max(260, cw * 0.44)));
+      setDims({ w, r: Math.round(w / 2 / Math.tan((REEL_STEP / 2) * Math.PI / 180)) });
+    };
+    measure();
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [REEL_STEP]);
+
+  useEffect(() => {
+    if (!n) return;
+    const s = st.current;
+    if (!reduce) { s.rot = -REEL_STEP * 3.5; }
+    let raf = 0, lastFront = -1, lastT = 0;
+    const onScroll = () => { s.scrollBase = (window.scrollY || 0) * 0.04; };
+    const onPointer = (e) => { s.px = (e.clientX / window.innerWidth - 0.5) * 2; };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    const loop = (t) => {
+      const dt = lastT ? Math.min(0.5, (t - lastT) / 1000) : 0.016;
+      lastT = t;
+      const goal = s.target + s.scrollBase + (reduce ? 0 : s.px * 6);
+      /* time-based ease, so a throttled frame rate still settles on time */
+      s.rot += (goal - s.rot) * (reduce ? 1 : 1 - Math.exp(-dt * 4.2));
+      if (stageRef.current) stageRef.current.style.transform = `translateZ(${dims.r - 260}px) rotateY(${-s.rot}deg)`;
+      const f = ((Math.round(s.rot / REEL_STEP) % n) + n) % n;
+      if (f !== lastFront) { if (lastFront !== -1) sfx.tick(); lastFront = f; setFront(f); }
+      const panels = stageRef.current ? stageRef.current.children : [];
+      for (let i = 0; i < panels.length; i++) {
+        let d = ((i * REEL_STEP - s.rot) % 360 + 540) % 360 - 180;
+        panels[i].style.opacity = Math.abs(d) > 62 ? "0" : "1";
+        panels[i].style.visibility = Math.abs(d) > 70 ? "hidden" : "visible";
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", onPointer); };
+  }, [n, dims.r, reduce, REEL_STEP]);
+
+  /* Only the frame facing you and its two neighbours on each side load and play */
+  useEffect(() => {
+    vidRefs.current.forEach((v, i) => {
+      if (!v) return;
+      const d = Math.min((i - front + n) % n, (front - i + n) % n);
+      const near = d <= 2;
+      if (near && !v.getAttribute("src")) v.setAttribute("src", items[i].v.src);
+      if (near && !paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else { try { v.pause(); } catch (e) {} }
+    });
+  }, [front, paused, n, items]);
+
+  const turn = (dir) => { st.current.target += dir * REEL_STEP; };
+  const onDown = (e) => { st.current.drag = { x: e.clientX, t: st.current.target }; st.current.moved = false; };
+  const onMove = (e) => {
+    const d = st.current.drag;
+    if (!d || e.buttons !== 1) return;
+    if (Math.abs(e.clientX - d.x) > 6) st.current.moved = true;
+    st.current.target = d.t - (e.clientX - d.x) * 0.12;
+  };
+  const onUp = () => {
+    const s = st.current;
+    if (s.drag) s.target = Math.round(s.target / REEL_STEP) * REEL_STEP;
+    s.drag = null;
+  };
+  const pick = (i) => (e) => {
+    if (st.current.moved) { e.preventDefault(); st.current.moved = false; return; }
+    onPick(items[i]);
+  };
+  if (!n) return null;
+  return (
+    <div className="reel">
+      <div ref={wrapRef} className="reel-view" style={{ height: Math.round(dims.w * 0.5625 * 1.32) }}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp}>
+        <div ref={stageRef} className="reel-stage">
+          {items.map((it, i) => (
+            <button key={i} className={`reel-frame${i === front ? " on" : ""}`} onClick={pick(i)} tabIndex={Math.min((i - front + n) % n, (front - i + n) % n) <= 1 ? 0 : -1}
+              aria-label={`Open ${it.v.title} in the case`}
+              style={{ width: dims.w, marginLeft: -dims.w / 2, marginTop: -dims.w * 0.28125, transform: `rotateY(${i * REEL_STEP}deg) translateZ(${-dims.r}px)` }}>
+              <video ref={(el) => (vidRefs.current[i] = el)} muted loop playsInline preload="none" poster={it.v.poster} />
+              <span className="reel-no">{String(i + 1).padStart(2, "0")}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="container reel-bar">
+        <p className="reel-cap"><span className="num">{String(front + 1).padStart(2, "0")}</span> {items[front].v.title}, {items[front].cat.toLowerCase()}</p>
+        <div className="reel-ctrls">
+          <button className="btn-text" onClick={onPause} aria-pressed={paused}>{paused ? "Play the reel" : "Pause the reel"}</button>
+          <button className="btn-text" onClick={() => turn(-1)} aria-label="Previous frame">Previous</button>
+          <button className="btn-text" onClick={() => turn(1)} aria-label="Next frame">Next</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ p, start = 0 }) {
+  const [active, setActive] = useState(start);
   const [queue, setQueue] = useState(null);
   const [shuffled, setShuffled] = useState(false);
   const trackRef = useRef(null);
@@ -722,239 +835,119 @@ function ProjectCard({ p, index }) {
     }
   };
   return (
-    <article className="reveal relative rounded-[1.8rem] bg-white dark:bg-slate-900 border border-white dark:border-slate-800 shadow-card hover:shadow-candy transition-shadow overflow-hidden" style={{ transitionDelay: `${index * 60}ms` }}>
-      <div className={`h-1.5 bg-gradient-to-r ${p.accent.grad}`} aria-hidden="true"></div>
-      <span aria-hidden="true" className="pointer-events-none select-none absolute top-9 right-6 font-display font-extrabold text-[56px] leading-none text-slate-900/5 dark:text-white/10">{String(index + 1).padStart(2, "0")}</span>
-      <div className={`p-6 sm:p-8 pb-0 flex flex-wrap items-start justify-between gap-3 bg-gradient-to-b ${p.accent.soft}`}>
-        <div className="max-w-[62ch]">
-          <div className="flex flex-wrap items-center gap-2 text-[12px] font-extrabold">
-            <span className={`bg-gradient-to-r ${p.accent.grad} text-white border border-white/20 px-3 py-1 rounded-full shadow-sm`}>{p.cat}</span>
-            {p.price ? <span className="bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 px-3 py-1 rounded-full">{p.price}</span> : null}
-              {hasVideos && <span className="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full">{p.videos.length} {p.videos.length === 1 ? "video" : "videos"}</span>}
-          </div>
-          <h3 className="mt-3 font-display font-bold text-[22px] sm:text-[26px] text-slate-800 dark:text-white leading-tight">{p.title}</h3>
-          <p className="mt-2 text-[14.5px] text-slate-600 dark:text-slate-300 font-medium leading-relaxed">{p.desc}</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {p.tags.map((t) => <span key={t} className="text-[11.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-full">{t}</span>)}
-          </div>
+    <article className="shot">
+      <div className="shot-info">
+        <div className="shot-meta">
+          <span className="shot-cat">{p.cat}</span>
+          {p.price ? <span>{p.price}</span> : null}
+          {hasVideos && <span>{p.videos.length} {p.videos.length === 1 ? "video" : "videos"}</span>}
         </div>
-        <a href={p.link} target="_blank" rel="noreferrer noopener" className="text-[13px] font-extrabold text-sky-700 dark:text-sky-300 border-2 border-sky-100 dark:border-slate-700 rounded-full px-4 py-2 hover:border-sky-300 hover:bg-sky-50 dark:hover:bg-slate-800 transition shrink-0">Open on ArtStation ↗</a>
+        <h3>{p.title}</h3>
+        <p className="shot-desc">{p.desc}</p>
+        {p.tags.length > 0 && <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
+        <a href={p.link} target="_blank" rel="noreferrer noopener" className="link-out">Open on ArtStation</a>
       </div>
       {hasVideos ? (
-        <div className="p-6 sm:p-8">
+        <div>
           <div key={queue ? "queue" : active} className="video-swap">
             <VideoPlayer v={shown} signal={queue ? queue.pos : -1} onEnded={() => { if (queue) advance(); }} />
-            <div className="mt-2 flex items-center justify-between gap-3">
-              <div className="text-[12.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">{shown.title}{queue && <span className="ml-2 text-sky-600 dark:text-sky-300">• {queue.pos + 1}/{queue.order.length}</span>}</div>
+            <div className="now-row">
+              <div className="now-title">{shown.title}{queue && <b>{queue.pos + 1}/{queue.order.length}</b>}</div>
               {!queue ? (
-                <div className="shrink-0 flex items-center gap-1.5">
-                  <button onClick={() => setShuffled((s) => !s)} aria-label="Shuffle videos" aria-pressed={shuffled} title="Shuffle" className={`w-8 h-8 grid place-items-center rounded-full text-[13px] transition active:scale-95 ${shuffled ? "bg-sky-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"}`}>🔀</button>
-                  <button onClick={startQueue} className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 dark:bg-sky-500 text-white text-[12px] font-bold px-4 py-2 hover:opacity-90 active:scale-95 transition">▶ Play all</button>
+                <div className="now-ctrls">
+                  <button onClick={() => setShuffled((s) => !s)} aria-pressed={shuffled} className="btn-quiet"><Icon name="shuffle" />Shuffle</button>
+                  <button onClick={startQueue} className="btn-quiet"><Icon name="play" />Play all</button>
                 </div>
               ) : (
-                <div className="shrink-0 flex items-center gap-1.5">
-                  <button onClick={advance} aria-label="Next video" className="rounded-full bg-sky-100 dark:bg-slate-800 text-sky-800 dark:text-sky-200 text-[12px] font-bold px-3.5 py-2 hover:bg-sky-200 dark:hover:bg-slate-700 active:scale-95 transition">Next ❚▶</button>
-                  <button onClick={() => setQueue(null)} aria-label="Exit play all" className="w-8 h-8 grid place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition text-[12px] font-bold">✕</button>
+                <div className="now-ctrls">
+                  <button onClick={advance} className="btn-quiet"><Icon name="next" />Next</button>
+                  <button onClick={() => setQueue(null)} aria-label="Stop playing all" className="btn-quiet"><Icon name="close" /></button>
                 </div>
               )}
             </div>
           </div>
           {p.videos.length > 1 && (
-            <div className="relative mt-3 group/car">
-              <div ref={trackRef} onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerLeave={onDragEnd} onClickCapture={onGridClick}
-                className="flex gap-2.5 overflow-x-auto pb-1 snap-x no-scrollbar select-none" style={{ cursor: "grab" }}>
+            <div className="strip-wrap">
+              <div ref={trackRef} onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerLeave={onDragEnd} onClickCapture={onGridClick} className="strip">
                 {p.videos.map((v, i) => (
-                  <button key={i} onClick={() => { if (queue) setQueue(null); setActive(i); }}
-                    aria-label={`Play: ${v.title}`}
-                    className={`relative w-40 sm:w-48 shrink-0 snap-start rounded-xl overflow-hidden border-2 text-left transition ${i === qIndex ? "border-sky-400 shadow-card" : "border-transparent opacity-70 hover:opacity-100"}`}>
-                    <img src={v.poster} alt="" loading="lazy" decoding="async" draggable="false" className="w-full aspect-video object-cover pointer-events-none" />
-                    <span className="absolute top-1 left-1 text-[10px] font-extrabold bg-black/60 text-white px-1.5 py-0.5 rounded-md">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="absolute inset-0 grid place-items-center pointer-events-none">
-                      <span className={`w-8 h-8 rounded-full grid place-items-center text-[11px] ${i === qIndex ? "bg-sky-500 text-white" : "bg-black/55 text-white"}`}>{i === qIndex ? "❚❚" : "▶"}</span>
-                    </span>
-                    {queue && i === qIndex && <span className="absolute top-1 right-1 text-[9px] font-extrabold bg-sky-500 text-white px-1.5 py-0.5 rounded-md">NOW</span>}
-                    <span className="absolute bottom-0 inset-x-0 px-1.5 py-1 text-[10px] font-bold text-white bg-gradient-to-t from-black/75 to-transparent truncate">{v.title}</span>
+                  <button key={i} onClick={() => { if (queue) setQueue(null); setActive(i); }} aria-label={`Play: ${v.title}`} aria-current={i === qIndex ? "true" : undefined}
+                    className={`frame${i === qIndex ? " on" : ""}`}>
+                    <img src={v.poster} alt="" loading="lazy" decoding="async" draggable="false" />
+                    <span className="f-no">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="f-title">{v.title}</span>
                   </button>
                 ))}
               </div>
               {p.videos.length > 4 && (<>
-                <button onClick={() => scrollBy(-1)} aria-label="Scroll videos left" className="absolute left-1 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white grid place-items-center text-lg backdrop-blur transition opacity-100 md:opacity-0 md:group-hover/car:opacity-100 hover:bg-black/75">‹</button>
-                <button onClick={() => scrollBy(1)} aria-label="Scroll videos right" className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white grid place-items-center text-lg backdrop-blur transition opacity-100 md:opacity-0 md:group-hover/car:opacity-100 hover:bg-black/75">›</button>
+                <button onClick={() => scrollBy(-1)} aria-label="Scroll videos left" className="strip-arrow l">‹</button>
+                <button onClick={() => scrollBy(1)} aria-label="Scroll videos right" className="strip-arrow r">›</button>
               </>)}
             </div>
           )}
         </div>
       ) : (
-        <div className="p-6 sm:p-8">
-          <div className="rounded-2xl bg-gradient-to-r from-sky-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800 border border-sky-100 dark:border-slate-700 p-5 text-[14px] font-medium text-slate-600 dark:text-slate-300">
-            <b className="text-slate-800 dark:text-white">What I'd build for you:</b> landing pages, portfolios and small sites — same stack as this page. Fast, responsive, and easy for you to update afterwards.
-          </div>
+        <div className="web-note">
+          <b>What I'd build for you:</b> landing pages, portfolios and small sites, on the same stack as this page. Fast, responsive, and easy for you to update afterwards.
         </div>
       )}
     </article>
   );
 }
 
-function PinIcon({ className = "w-5 h-5" }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
 
-const WORDS = ["animate characters.", "build rigs.", "ship Luau systems.", "craft websites."];
-const TECH = ["BLENDER", "ROBLOX STUDIO", "LUAU", "VS CODE", "LIVE2D", "WEB DEVELOPMENT", "HTML", "TYPESCRIPT", "REACT", "TAILWIND", "PYTHON", "SQL"];
-
-function Stat({ num, format, label, animate = true }) {
-  const ref = useRef(null);
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!animate) { setVal(num); return; }
-    let raf = 0;
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now(), dur = 1400;
-        const tick = (t) => {
-          const pr = Math.min(1, (t - t0) / dur);
-          setVal(Math.round((1 - Math.pow(1 - pr, 3)) * num));
-          if (pr < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [num, animate]);
-  return (
-    <div ref={ref}>
-      <div className="font-display font-extrabold text-[22px] sm:text-[26px] text-slate-800 dark:text-white">{format(val)}</div>
-      <div className="text-[12px] font-bold uppercase tracking-wider text-sky-600/80 dark:text-sky-400/80">{label}</div>
-    </div>
-  );
-}
-
-function SlimeBuddy() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let squashT = 0;
-    const onMouse = (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      el.style.setProperty("--tilt", `${Math.max(-14, Math.min(14, dx * 0.02))}deg`);
-      el.style.setProperty("--flip", dx < -40 ? "-1" : "1");
-    };
-    const onScroll = () => {
-      el.classList.remove("squish");
-      void el.offsetWidth;
-      el.classList.add("squish");
-      clearTimeout(squashT);
-      squashT = setTimeout(() => el.classList.remove("squish"), 320);
-    };
-    window.addEventListener("mousemove", onMouse, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("mousemove", onMouse);
-      window.removeEventListener("scroll", onScroll);
-      clearTimeout(squashT);
-    };
-  }, []);
-  const poke = () => {
-    popSound();
-    playVoiceClip();
-    const el = ref.current;
-    if (el && el.animate) {
-      try {
-        el.animate(
-          [
-            { transform: "translateY(0) scale(1, 1)" },
-            { transform: "translateY(-26px) scale(.92, 1.08)" },
-            { transform: "translateY(0) scale(1.12, .88)" },
-            { transform: "translateY(0) scale(1, 1)" },
-          ],
-          { duration: 550, easing: "cubic-bezier(.22, 1, .36, 1)" }
-        );
-      } catch (e) {}
-    }
-  };
-  return (
-    <button ref={ref} onClick={poke} aria-label="Poke Rimuru the slime" title="Poke the slime"
-      className="slime-buddy fixed bottom-5 right-5 z-40 w-16 h-16 sm:w-20 sm:h-20">
-      <img src="assets/rimuru-slime.png" alt="" aria-hidden="true" draggable="false" className="w-full h-full object-contain drop-shadow-lg" />
-    </button>
-  );
-}
+const NAV = [["Work", "#work"], ["What I do", "#skills"], ["Rates", "#rates"]];
+const STEPS = [
+  ["Brief", "You send references, the rig and the goal. I confirm scope, timeline and the USD price before anything starts."],
+  ["Production", "I build it in Blender, Studio or code and send video previews as I go."],
+  ["Revisions", "Straightforward fixes on timing, weights and behavior until it feels right."],
+  ["Delivery", "Final files and short instructions. The 10–50% upfront is non-refundable."],
+];
+const RATES = [
+  ["3D character animation", "Loops, combat and acting. R6 $8, R15 $10+, custom rigs from $10.", "from $8", true],
+  ["Advanced rigging", "Humanoids $25, animals $35, fixes from $5. IK/FK, twists, foot roll, clean weights.", "$25–35"],
+  ["VTuber rigging", "Live2D: bust and simple setups $120–250, full expressive models $300–600.", "$120–600"],
+  ["Roblox scripting", "Fixes from $15, single systems $60–180, full backends $200+.", "from $15"],
+  ["Web development", "Landing pages from $250, portfolios and small sites $500–1,200.", "from $250"],
+  ["Fixes and polish", "Rig tweaks, animation touch-ups, script debugging.", "from $5"],
+];
+const PROJECT_TYPES = ["Character animation (from $8)", "Rigging ($25+)", "VTuber rigging ($120+)", "Scripting (from $15)", "Website (from $250)", "Other"];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [filter, setFilter] = useState("All");
+  const [caseId, setCaseId] = useState("anim");
+  const [caseStart, setCaseStart] = useState(0);
   const [formSent, setFormSent] = useState(false);
   const [draft, setDraft] = useState({ name: "", contact: "", msg: "", tipo: 0 });
   const [loaded, setLoaded] = useState(false);
-  const [wi, setWi] = useState(0);
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem("nerudev-theme") === "dark"; } catch (e) { return false; }
+  const [light, setLight] = useState(() => {
+    try { return localStorage.getItem("nerudev-theme") === "light"; } catch (e) { return false; }
   });
-  const motionOn = true;
-  const mountRef = useRef(null);
-
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("motion-on", motionOn);
-    try { localStorage.setItem("nerudev-motion", motionOn ? "on" : "off"); } catch (e) {}
-  }, [motionOn]);
+  const [soundOn, setSoundOn] = useState(soundState.on);
+  const reduceMotion = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [paused, setPaused] = useState(reduceMotion);
+  const motionOn = !reduceMotion;
 
   useEffect(() => {
-    const r = requestAnimationFrame(() => setLoaded(true));
     const t = setTimeout(() => {
       const l = document.getElementById("loader");
-      if (l) { l.classList.add("done"); setTimeout(() => l.remove(), 700); }
-    }, 900);
-    return () => { cancelAnimationFrame(r); clearTimeout(t); };
+      if (l) { l.classList.add("done"); setTimeout(() => l.remove(), 600); }
+      setLoaded(true);
+      sfx.boot();
+    }, 700);
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
-    if (!motionOn) return;
-    const t = setInterval(() => setWi((i) => (i + 1) % WORDS.length), 2600);
-    return () => clearInterval(t);
-  }, [motionOn]);
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+    try { localStorage.setItem("nerudev-theme", light ? "light" : "dark"); } catch (e) {}
+  }, [light]);
 
   useEffect(() => {
-    if (!motionOn) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const bar = document.getElementById("progress");
-      if (bar) bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
-  }, [motionOn]);
+    soundState.on = soundOn;
+    try { localStorage.setItem("nerudev-sound", soundOn ? "on" : "off"); } catch (e) {}
+  }, [soundOn]);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    try { localStorage.setItem("nerudev-theme", dark ? "dark" : "light"); } catch (e) {}
-  }, [dark]);
-
-  useEffect(() => {
-    const glow = document.getElementById("cursor-glow");
-    if (!glow || !motionOn) return;
-    const move = (e) => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, [motionOn]);
-
-  /* Buttery smooth scrolling (Lenis) — waits for fallback CDN, silent native fallback */
+  /* Buttery smooth scrolling (Lenis): waits for fallback CDN, silent native fallback */
   useEffect(() => {
     if (!motionOn) return;
     if (typeof window === "undefined") return;
@@ -976,11 +969,9 @@ function App() {
         if (!target) return;
         e.preventDefault();
         setMenuOpen(false);
-        document.querySelectorAll(".cv").forEach((el) => { el.style.contentVisibility = "visible"; });
         setTimeout(() => {
           try { lenis.scrollTo(target, { offset: -92, duration: 0.8 }); } catch (err) { target.scrollIntoView({ behavior: "smooth" }); }
         }, 330);
-        setTimeout(() => { document.querySelectorAll(".cv").forEach((el) => { el.style.contentVisibility = ""; }); }, 1800);
       };
       document.addEventListener("click", onClick);
     };
@@ -1006,248 +997,27 @@ function App() {
     };
   }, [motionOn]);
 
-  /* Soft click blips on interactive elements (slime plays its own sounds) */
+  /* Shutter click on every link and button (the reel and the graph make their own sounds) */
   useEffect(() => {
-    if (!motionOn) return;
     const onClick = (e) => {
-      const t = e.target.closest && e.target.closest("a, button, summary");
-      if (!t) return;
-      if (t.closest && t.closest(".slime-buddy")) return;
-      clickBlip();
+      const t = e.target.closest && e.target.closest("a, button, summary, label");
+      if (!t || t.closest(".reel-view")) return;
+      sfx.click();
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [motionOn]);
+  }, []);
 
-  /* Page-wipe transition on anchor jumps (works with or without Lenis) */
-  useEffect(() => {
-    const onClick = (e) => {
-      const a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (!a) return;
-      const hash = a.getAttribute("href");
-      if (!hash || hash.length < 2) return;
-      if (!document.querySelector(hash)) return;
-      const wipe = document.getElementById("page-wipe");
-      if (window.__wipeT) window.__wipeT.forEach((t) => clearTimeout(t));
-      if (wipe) {
-        wipe.classList.remove("go");
-        void wipe.offsetWidth;
-        wipe.classList.add("go");
-        window.__wipeT = [setTimeout(() => wipe.classList.remove("go"), 1700)];
-      }
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, [motionOn]);
-
-  /* Scrollspy — animated active pill on nav links */
+  /* Scrollspy on the nav links */
   useEffect(() => {
     const links = Array.from(document.querySelectorAll("a.navlink"));
     if (!links.length) return;
-    const setActive = (id) => {
-      links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
-    };
     const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+      es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); });
     }, { rootMargin: "-40% 0px -55% 0px" });
-    ["home", "work", "about", "services", "contact"].forEach((id) => {
-      const t = document.getElementById(id);
-      if (t) io.observe(t);
-    });
+    ["work", "case", "skills", "rates", "process", "contact"].forEach((id) => { const t = document.getElementById(id); if (t) io.observe(t); });
     return () => io.disconnect();
   }, []);
-
-  /* Magnetic buttons — CTAs lean toward the cursor */
-  useEffect(() => {
-    if (!motionOn) return;
-    const els = [...document.querySelectorAll("[data-magnetic]")];
-    const cleanups = els.map((el) => {
-      const move = (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${x * 0.18}px, ${y * 0.28}px)`;
-      };
-      const leave = () => { el.style.transform = ""; };
-      el.addEventListener("mousemove", move);
-      el.addEventListener("mouseleave", leave);
-      return () => { el.removeEventListener("mousemove", move); el.removeEventListener("mouseleave", leave); };
-    });
-    return () => cleanups.forEach((fn) => fn());
-  }, [motionOn]);
-
-  /* Custom cursor ring (desktop only) */
-  useEffect(() => {
-    if (!motionOn) return;
-    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
-    const dot = document.getElementById("cursor-dot");
-    const ring = document.getElementById("cursor-ring");
-    if (!dot || !ring) return;
-    let x = window.innerWidth / 2, y = window.innerHeight / 2, rx = x, ry = y, raf = 0;
-    const move = (e) => {
-      x = e.clientX; y = e.clientY;
-      dot.style.left = x + "px"; dot.style.top = y + "px";
-      const t = e.target.closest && e.target.closest("a, button, summary, input, textarea, [role='tab']");
-      document.body.classList.toggle("cursor-hover", !!t);
-    };
-    const loop = () => {
-      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
-      ring.style.left = rx + "px"; ring.style.top = ry + "px";
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener("mousemove", move);
-    raf = requestAnimationFrame(loop);
-    return () => { window.removeEventListener("mousemove", move); cancelAnimationFrame(raf); document.body.classList.remove("cursor-hover"); };
-  }, [motionOn]);
-
-  /* Wireframe viewport shapes behind the hero — Blender-vibe, mouse parallax, pauses off-screen */
-  useEffect(() => {
-    if (!motionOn || !mountRef.current) return;
-    if (typeof window === "undefined" || typeof window.THREE === "undefined") return;
-    const container = mountRef.current;
-    let renderer = null, raf = 0, visible = false, started = false, clock = null, sprite = null;
-    const spareGeos = [];
-    let scene = null, camera = null, world = null;
-    const spinners = [];
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    const onMouse = (e) => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 2;
-      my = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    const onResize = () => {
-      if (!renderer) return;
-      const w = container.clientWidth, h = container.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    const edge = (geo, color, opacity) => {
-      const lines = new THREE.LineSegments(
-        new THREE.EdgesGeometry(geo),
-        new THREE.LineBasicMaterial({ color, transparent: true, opacity })
-      );
-      world.add(lines);
-      return lines;
-    };
-    const loop = () => {
-      if (!visible) { raf = 0; return; }
-      const t = clock.getElapsedTime();
-      spinners.forEach((s) => {
-        s.obj.rotation.x += s.sx;
-        s.obj.rotation.y += s.sy;
-      });
-      rx += (my * 0.35 - rx) * 0.04;
-      ry += (mx * 0.5 - ry) * 0.04;
-      world.rotation.x = rx;
-      world.rotation.y = ry + t * 0.02;
-      camera.position.x = mx * 0.7;
-      camera.position.y = -my * 0.5;
-      camera.lookAt(0, 0, 0);
-      renderer.render(scene, camera);
-      raf = requestAnimationFrame(loop);
-    };
-    const start = () => {
-      if (started) return;
-      if (!container.clientWidth || !container.clientHeight) return;
-      started = true;
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 100);
-      camera.position.z = 9;
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
-      world = new THREE.Group();
-      scene.add(world);
-      const isMobile = window.innerWidth < 640;
-      const hero = edge(new THREE.IcosahedronGeometry(2.3, 1), 0x38BDF8, 0.5);
-      hero.position.set(isMobile ? 0 : 3.4, 0.4, -1);
-      spinners.push({ obj: hero, sx: 0.0016, sy: 0.0022 });
-      const ringPts = new THREE.EllipseCurve(0, 0, 3.1, 3.1).getPoints(90);
-      const ring = new THREE.LineLoop(
-        new THREE.BufferGeometry().setFromPoints(ringPts),
-        new THREE.LineBasicMaterial({ color: 0xF472B6, transparent: true, opacity: 0.45 })
-      );
-      ring.position.copy(hero.position);
-      ring.rotation.x = Math.PI / 2.6;
-      ring.rotation.y = 0.4;
-      world.add(ring);
-      spinners.push({ obj: ring, sx: 0, sy: 0.0012 });
-      const minis = isMobile ? 4 : 8;
-      if (spareGeos.length === 0) spareGeos.push(new THREE.OctahedronGeometry(0.45, 0), new THREE.TetrahedronGeometry(0.5, 0), new THREE.BoxGeometry(0.5, 0.5, 0.5));
-      const geos = spareGeos;
-      const cols = [0xA78BFA, 0x22D3EE, 0xFBBF24, 0xF472B6];
-      for (let k = 0; k < minis; k++) {
-        const m = edge(geos[k % geos.length], cols[k % cols.length], 0.5);
-        m.position.set((Math.random() - 0.5) * 13, (Math.random() - 0.5) * 7, -1 - Math.random() * 2);
-        if (Math.abs(m.position.x - hero.position.x) < 2.2) m.position.x -= 4;
-        spinners.push({ obj: m, sx: 0.002 + Math.random() * 0.004, sy: 0.002 + Math.random() * 0.004 });
-      }
-      const cv = document.createElement("canvas");
-      cv.width = cv.height = 64;
-      const g = cv.getContext("2d");
-      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, "rgba(255,255,255,1)");
-      grad.addColorStop(0.4, "rgba(255,255,255,.9)");
-      grad.addColorStop(1, "rgba(255,255,255,0)");
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 64, 64);
-      sprite = new THREE.CanvasTexture(cv);
-      const n = isMobile ? 60 : 130;
-      const pos = new Float32Array(n * 3);
-      for (let k = 0; k < n; k++) {
-        pos[k * 3] = (Math.random() - 0.5) * 16;
-        pos[k * 3 + 1] = (Math.random() - 0.5) * 9;
-        pos[k * 3 + 2] = -2 - Math.random() * 3;
-      }
-      const dg = new THREE.BufferGeometry();
-      dg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      const dots = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0x7DD3FC, size: 0.12, map: sprite, transparent: true, opacity: 0.55, depthWrite: false }));
-      world.add(dots);
-      clock = new THREE.Clock();
-      window.addEventListener("mousemove", onMouse);
-      window.addEventListener("resize", onResize);
-    };
-    let observer = null;
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            start();
-            visible = true;
-            if (!raf) loop();
-          } else {
-            visible = false;
-          }
-        });
-      }, { threshold: 0.02 });
-      observer.observe(container);
-    } else {
-      start();
-      visible = true;
-      loop();
-    }
-    return () => {
-      visible = false;
-      cancelAnimationFrame(raf);
-      raf = 0;
-      window.removeEventListener("mousemove", onMouse);
-      window.removeEventListener("resize", onResize);
-      if (observer) observer.disconnect();
-      if (world) {
-        world.traverse((o) => {
-          if (o.geometry) o.geometry.dispose();
-          if (o.material) o.material.dispose();
-        });
-        scene.remove(world);
-      }
-      spareGeos.forEach((g) => { try { g.dispose(); } catch (e) {} });
-      spareGeos.length = 0;
-      if (sprite) { try { sprite.dispose(); } catch (e) {} sprite = null; }
-      if (renderer) { renderer.dispose(); container.innerHTML = ""; }
-    };
-  }, [motionOn]);
 
   const [remote, setRemote] = useState(null);
   useEffect(() => {
@@ -1258,349 +1028,224 @@ function App() {
   }, []);
   const PROJECTS = useMemo(() => buildProjects(remote), [remote]);
   const lastSync = remote && remote.updated_at ? String(remote.updated_at).slice(0, 10) : null;
-  const filtered = useMemo(() => (filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.cat === filter)), [filter, PROJECTS]);
-  const revealKey = PROJECTS.map((p) => p.id).join(",");
-  useReveal(filter, motionOn, revealKey);
+  const current = PROJECTS.find((p) => p.id === caseId) || PROJECTS[0];
 
-  const toggleBtn = (
-    <button onClick={() => setDark((d) => !d)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}
-      className="w-10 h-10 grid place-items-center rounded-full bg-sky-100 dark:bg-slate-800 text-lg hover:scale-110 active:scale-95 transition border border-sky-200/60 dark:border-slate-700">
-      {dark ? "☀️" : "🌙"}
-    </button>
-  );
+  /* The reel takes the MP4 loops: animations first, then rigs */
+  const reelItems = useMemo(() => {
+    const out = [];
+    const take = (id, max) => {
+      const p = PROJECTS.find((x) => x.id === id);
+      if (!p) return;
+      p.videos.forEach((v, idx) => { if (v.type === "mp4" && out.filter((o) => o.proj === id).length < max) out.push({ v, proj: id, idx, cat: p.cat }); });
+    };
+    take("anim", 9);
+    take("rig", 4);
+    return out.slice(0, 13);
+  }, [PROJECTS]);
 
+  const openCase = (id, idx = 0) => {
+    setCaseId(id);
+    setCaseStart(idx);
+    sfx.whoosh();
+    const el = document.getElementById("case");
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }), 30);
+  };
+
+  const themeBtn = <button onClick={() => setLight((d) => !d)} aria-pressed={light} className="btn-text">{light ? "Dark" : "Light"}</button>;
+  const soundBtn = <button onClick={() => setSoundOn((s) => !s)} aria-pressed={soundOn} className="btn-text">{soundOn ? "Sound on" : "Sound off"}</button>;
+  const tile = (id) => PROJECTS.find((p) => p.id === id);
+  const firstPoster = (p) => (p && p.videos[0] ? p.videos[0].poster : null);
 
   return (
-    <div className={`min-h-screen relative text-slate-600 dark:text-slate-300${loaded ? " loaded" : ""}`}>
-      <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-0 grid-bg"></div>
-        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full opacity-60 blur-3xl" style={{ background: dark ? "radial-gradient(circle,rgba(56,89,199,.35) 0%,transparent 70%)" : "radial-gradient(circle,#BAE6FD 0%,#E0F2FE 55%,transparent 70%)" }}></div>
-        <div className="absolute top-1/3 -right-40 w-[520px] h-[520px] rounded-full blur-3xl" style={{ opacity: dark ? 0.35 : 0.4, background: dark ? "radial-gradient(circle,rgba(219,39,119,.22) 0%,transparent 70%)" : "radial-gradient(circle,#DDD6FE 0%,#FCE7F3 55%,transparent 70%)" }}></div>
-      </div>
-      <div id="progress"></div>
-      <SlimeBuddy />
-      <div id="page-wipe" aria-hidden="true"><span></span><span></span></div>
-
-      <header className="fixed top-2 left-0 right-0 z-50 px-3 sm:px-6">
-        <nav className="max-w-6xl mx-auto glass rounded-2xl mt-2 px-4 sm:px-5 py-3 flex items-center justify-between shadow-candy border border-white/70 dark:border-slate-700/80">
-          <a href="#home" className="flex items-center gap-2.5">
-            <img src="assets/27303141485304858.jpeg" alt="NeruDev" className="w-10 h-10 rounded-2xl object-cover border-2 border-white dark:border-slate-700 shadow-card" fetchPriority="high" />
-            <span className="leading-tight">
-              <span className="block font-display font-extrabold text-[17px] text-slate-800 dark:text-white">NeruDev</span>
-              <span className="block text-[11px] font-semibold tracking-[.14em] uppercase text-sky-600 dark:text-sky-400">3D • Web • Rigging • Luau</span>
-            </span>
-          </a>
-          <div className="hidden md:flex items-center gap-1 text-[14.5px] font-semibold text-slate-600 dark:text-slate-300">
-            <a href="#home" className="navlink px-4 py-2 rounded-full hover:bg-sky-100 dark:hover:bg-slate-800 hover:text-sky-800 dark:hover:text-sky-300 transition">Home</a>
-            <a href="#work" className="navlink px-4 py-2 rounded-full hover:bg-sky-100 dark:hover:bg-slate-800 hover:text-sky-800 dark:hover:text-sky-300 transition">Work</a>
-            <a href="#about" className="navlink px-4 py-2 rounded-full hover:bg-sky-100 dark:hover:bg-slate-800 hover:text-sky-800 dark:hover:text-sky-300 transition">About</a>
-            <a href="#services" className="navlink px-4 py-2 rounded-full hover:bg-sky-100 dark:hover:bg-slate-800 hover:text-sky-800 dark:hover:text-sky-300 transition">Services</a>
-            <a href="#contact" className="navlink px-4 py-2 rounded-full hover:bg-sky-100 dark:hover:bg-slate-800 hover:text-sky-800 dark:hover:text-sky-300 transition">Contact</a>
-            {toggleBtn}
-            <a href="#contact" data-magnetic className="ml-1 candy-btn btn-shine text-white px-5 py-2.5 rounded-full font-bold">Get a quote</a>
+    <div className={loaded ? "loaded" : ""}>
+      <header className="masthead">
+        <div className="container mast-row">
+          <nav className="mast-links" aria-label="Sections">
+            {NAV.map(([t, h]) => <a key={h} href={h} className="navlink">{t}</a>)}
+          </nav>
+          <a href="#home" className="wordmark">NeruDev</a>
+          <div className="mast-actions">
+            {soundBtn}
+            {themeBtn}
+            <a href="#contact" className="mast-hire">Hire me</a>
+            <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} className="btn-text menu-btn">{menuOpen ? "Close" : "Menu"}</button>
           </div>
-        <div className="md:hidden flex items-center gap-2">
-          {toggleBtn}
-            <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Open menu" aria-expanded={menuOpen} className="w-11 h-11 grid place-items-center rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-900 dark:text-sky-200 text-xl font-bold">{menuOpen ? "✕" : "☰"}</button>
-          </div>
-        </nav>
+        </div>
         {menuOpen && (
-          <div className="menu-pop md:hidden max-w-6xl mx-auto mt-2 glass rounded-2xl border border-white/70 dark:border-slate-700/80 shadow-candy p-3 flex flex-col gap-1 font-semibold text-slate-700 dark:text-slate-200">
-            {[["Home", "#home"], ["Work", "#work"], ["About", "#about"], ["Services", "#services"], ["Contact", "#contact"]].map(([t, h]) => (
-              <a key={h + t} href={h} onClick={() => setMenuOpen(false)} className="navlink px-4 py-3 rounded-xl hover:bg-sky-100 dark:hover:bg-slate-800">{t}</a>
-            ))}
-            <a href="#contact" onClick={() => setMenuOpen(false)} className="candy-btn btn-shine text-white text-center px-4 py-3 rounded-xl font-bold mt-1">Get a quote</a>
+          <div className="container menu">
+            {NAV.map(([t, h]) => <a key={h} href={h} onClick={() => setMenuOpen(false)} className="navlink">{t}</a>)}
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Hire me</a>
+            <div className="menu-toggles">{soundBtn}{themeBtn}</div>
           </div>
         )}
       </header>
 
-      <section id="home" className="scroll-mt-24 pt-28 sm:pt-32 pb-8 px-4 sm:px-6 max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_.95fr] gap-8 items-center relative">
-        <div ref={mountRef} className="absolute inset-0 opacity-80 pointer-events-none overflow-hidden rounded-[2rem]" aria-hidden="true"></div>
-      <div className="relative z-10">
-        <div className="enter enter-1 inline-flex items-center gap-2 glass border border-white/80 dark:border-slate-700/80 rounded-full px-4 py-2 text-[13px] font-bold text-sky-700 dark:text-sky-300 shadow-sm mb-5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Open for commissions • Minas Gerais, Brazil • USD
-          </div>
-        <h1 className="enter enter-2 font-display font-extrabold leading-[1.02] tracking-tight text-slate-800 dark:text-white text-[38px] sm:text-[54px] lg:text-[58px]">
-          Technical 3D artist.<br />I <span key={wi} data-text={WORDS[wi]} className="candy-text candy-shine word-swap glitch-burst">{WORDS[wi]}</span>
-        </h1>
-        <p className="enter enter-3 mt-5 text-[16px] sm:text-[18px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-[56ch]">
-            Hey, I'm <b>Neru</b> — I do web development, 3D animation, advanced rigging and scripting for Roblox. Blender is where I animate and rig, Roblox is where I script, VS Code is where I build for the web, and Live2D is where I rig VTubers. Around 6 years in, and I know my way around all of them by now. I also build full-stack websites like this one.
-          </p>
-        <div className="enter enter-4 mt-7 flex flex-wrap gap-3">
-          <a href="#work" data-magnetic className="candy-btn btn-shine text-white font-bold px-7 py-3.5 rounded-2xl text-[15px]">See my work</a>
-            <a href="https://nerudev.artstation.com/" data-magnetic target="_blank" rel="noreferrer noopener" className="glass border border-white/80 dark:border-slate-700 font-bold px-7 py-3.5 rounded-2xl text-sky-800 dark:text-sky-200 hover:bg-white dark:hover:bg-slate-800 transition">ArtStation ↗</a>
-          </div>
-        <div className="enter enter-5 mt-8 flex items-center gap-7">
-          <Stat num={6} format={(v) => `${v} years`} label="experience" animate={motionOn} />
-          <Stat num={3} format={(v) => `up to ${v} days`} label="standard delivery" animate={motionOn} />
-          <Stat num={4} format={(v) => `${v}`} label="focus areas" animate={motionOn} />
-        </div>
-        </div>
-
-      <div className="relative z-10 flex justify-center lg:justify-end enter enter-6">
-        <TiltCard className="relative w-[320px] sm:w-[380px]" disabled={!motionOn}>
-          <div className="hidden md:flex absolute -left-12 top-16 z-10 items-center gap-1.5 glass border border-white/70 dark:border-slate-700 rounded-full pl-2 pr-3.5 py-1.5 text-[12px] font-extrabold text-sky-800 dark:text-sky-200 shadow-card animate-float" style={{ animationDelay: ".8s" }}>
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>6 yrs animating
-          </div>
-          <div className="hidden md:flex absolute -right-10 top-1/3 z-10 items-center gap-1.5 glass border border-white/70 dark:border-slate-700 rounded-full pl-2 pr-3.5 py-1.5 text-[12px] font-extrabold text-sky-800 dark:text-sky-200 shadow-card animate-float" style={{ animationDelay: "1.7s", animationDuration: "7s" }}>
-            <span className="w-2 h-2 rounded-full bg-pink-400"></span>IK rigging pro
-          </div>
-          <div className="hidden md:flex absolute -bottom-4 left-10 z-10 items-center gap-1.5 glass border border-white/70 dark:border-slate-700 rounded-full pl-2 pr-3.5 py-1.5 text-[12px] font-extrabold text-sky-800 dark:text-sky-200 shadow-card animate-float" style={{ animationDelay: "2.5s", animationDuration: "8s" }}>
-            <span className="w-2 h-2 rounded-full bg-violet-400"></span>Luau systems
-          </div>
-            <div className="absolute inset-0 translate-y-6 scale-95 rounded-[2rem] bg-gradient-to-br from-sky-200 via-indigo-200 to-pink-200 dark:from-sky-900 dark:via-indigo-900 dark:to-pink-900 opacity-70 blur-2xl" aria-hidden="true"></div>
-            <div className="relative glass border-4 border-white dark:border-slate-700 rounded-[2rem] p-6 shadow-candy overflow-hidden">
-              <div className="tilt-glare" aria-hidden="true"></div>
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold tracking-[.16em] uppercase bg-sky-900 dark:bg-sky-500/20 dark:text-sky-200 dark:border dark:border-sky-500/30 text-sky-100 px-3 py-1.5 rounded-full">NeruDev</span>
-                <a href="https://nerudev.artstation.com/" target="_blank" rel="noreferrer noopener" className="text-[12px] font-bold text-sky-700 dark:text-sky-300 hover:underline">artstation ↗</a>
-              </div>
-              <img src="assets/27303141485304858.jpeg" alt="NeruDev profile photo" fetchPriority="high" decoding="async" className="w-48 h-48 object-cover rounded-full mx-auto mt-4 border-4 border-white dark:border-slate-700 shadow-card animate-float" />
-              <div className="text-center mt-3">
-                <div className="font-display font-extrabold text-[22px] text-slate-800 dark:text-white">NeruDev</div>
-                <div className="text-[12.5px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Minas Gerais, Brazil</div>
-              </div>
-              <div className="mt-4 grid grid-cols-4 gap-2 text-center">
-                {[["Blender", "assets/blender.svg"], ["Roblox Studio", "assets/roblox-studio.svg"], ["VS Code", "assets/vscode.svg"], ["Live2D", "assets/live2d.png"]].map(([t, src]) => (
-                  <div key={t} className="rounded-xl bg-white/85 dark:bg-slate-800/80 border border-sky-100 dark:border-slate-700 py-2 px-1 shadow-sm"><img src={src} alt={t} loading="lazy" decoding="async" className="w-7 h-7 mx-auto object-contain" /><div className="text-[9.5px] font-extrabold text-sky-900 dark:text-sky-200 leading-tight mt-1">{t}</div></div>
-                ))}
+      <main>
+        <section id="home" className="hero">
+          <div className="container hero-head">
+            <h1>Animation, rigs and Luau systems</h1>
+            <div className="hero-side">
+              <p className="lead">Technical 3D artist in Minas Gerais, Brazil. Commissions open, paid in USD.</p>
+              <div className="actions">
+                <a href="#contact" className="btn btn-primary">Hire me</a>
+                <a href="#work" className="btn">See the work</a>
               </div>
             </div>
-          </TiltCard>
-        </div>
-      </section>
-
-    <div className="marquee border-y border-sky-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur py-3" aria-hidden="true">
-      <div className="marquee-track text-[13px] font-bold text-slate-500 dark:text-slate-400">
-        {[...TECH, ...TECH].map((t, i) => <span key={i} className="tracking-[.14em] flex items-center gap-10"><span>{t}</span><span className="text-sky-400">★</span></span>)}
-      </div>
-    </div>
-
-      <section id="work" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-4">
-        <div className="reveal flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="text-[12px] font-extrabold tracking-[.22em] uppercase text-sky-600 dark:text-sky-400 mb-2">Portfolio • videos included{lastSync ? ` • catalog ${lastSync}` : ""}</div>
-            <h2 className="font-display font-extrabold text-[32px] sm:text-[42px] leading-none text-slate-800 dark:text-white glitch-hover">Selected <span className="candy-text">work</span></h2>
-            <p className="text-slate-500 dark:text-slate-400 font-medium mt-2 max-w-[64ch]">Watch right here, or open the full project: <a className="font-bold text-sky-700 dark:text-sky-300 underline" target="_blank" rel="noreferrer noopener" href="https://nerudev.artstation.com/">nerudev.artstation.com ↗</a></p>
           </div>
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-            {["All", ...new Set(PROJECTS.map((p) => p.cat))].map((c) => (
-              <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c}
-                className={`px-4 py-2 rounded-full text-[13.5px] font-bold border transition active:scale-95 ${filter === c ? "candy-btn text-white border-transparent" : "bg-white/80 dark:bg-slate-900 dark:border-slate-700 border-sky-100 text-slate-600 dark:text-slate-300 hover:border-sky-300 hover:text-sky-700 dark:hover:text-sky-300"}`}>{c}</button>
-            ))}
+          <div className="reel-bleed">
+            <Reel items={reelItems} paused={paused} onPause={() => setPaused((p) => !p)} onPick={(it) => openCase(it.proj, it.idx)} />
           </div>
-        </div>
+        </section>
 
-        <div className="mt-7 space-y-6 cv">
-          {filtered.map((p, idx) => <ProjectCard key={p.id} p={p} index={idx} />)}
-          {filtered.length === 0 && (
-            <div className="rounded-[1.8rem] bg-white dark:bg-slate-900 border border-white dark:border-slate-800 shadow-card p-10 text-center">
-              <div className="font-display font-extrabold text-[20px] text-slate-800 dark:text-white">Nothing here yet</div>
-              <p className="mt-1 text-[14px] font-medium text-slate-500 dark:text-slate-400">New videos land here after each ArtStation sync.</p>
-              <a href="https://nerudev.artstation.com/" target="_blank" rel="noreferrer noopener" className="mt-4 inline-block candy-btn text-white font-bold px-6 py-3 rounded-xl">Open ArtStation</a>
+        <section id="work" className="sec">
+          <div className="container">
+            <div className="sec-head">
+              <h2>The work</h2>
+              <p className="sec-line">Four projects, {PROJECTS.reduce((a, p) => a + p.videos.length, 0)} videos, synced from <a href="https://nerudev.artstation.com/" target="_blank" rel="noreferrer noopener">ArtStation</a>{lastSync ? ` on ${lastSync}` : ""}.</p>
             </div>
-          )}
-        </div>
-      </section>
+            <div className="bento">
+              {["anim", "rig", "script", "web"].map((id, i) => {
+                const p = tile(id);
+                if (!p) return null;
+                const poster = firstPoster(p);
+                return (
+                  <button key={id} className={`tile tile-${id}${caseId === id ? " on" : ""}`} onClick={() => openCase(id)} aria-label={`Open the ${p.cat} case`}>
+                    {poster ? <img src={poster} alt="" loading="lazy" decoding="async" className="tile-img" /> : (
+                      <span className="tile-stack" aria-hidden="true">{p.tags.slice(0, 6).join("  ")}</span>
+                    )}
+                    <span className="tile-text">
+                      <span className="tile-title">{p.cat}</span>
+                      <span className="tile-meta">{p.videos.length ? `${p.videos.length} ${p.videos.length === 1 ? "video" : "videos"}` : "This site is the sample"}{p.price ? `, ${p.price.split(" • ")[0]}` : ""}</span>
+                      <span className="tile-verb">Open the case</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
-      <section id="about" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-2 gap-6">
-        <div className="reveal rounded-[1.8rem] about-glow text-white p-7 sm:p-9 relative overflow-hidden border border-white/40 dark:border-white/10 shadow-candy">
-          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/15 blur-3xl" aria-hidden="true"></div>
-          <div className="absolute -bottom-28 -left-20 w-72 h-72 rounded-full bg-pink-400/25 blur-3xl" aria-hidden="true"></div>
-          <div className="relative">
-            <div className="flex items-center gap-4">
-              <img src="assets/27303141485304858.jpeg" alt="NeruDev" loading="lazy" decoding="async" className="w-16 h-16 rounded-2xl object-cover border-2 border-white/70 shadow-lg" />
-              <div>
-                <div className="text-[11px] font-extrabold tracking-[.24em] uppercase text-sky-200">About me</div>
-                <h3 className="font-display font-extrabold text-[26px] sm:text-[30px] leading-tight">NeruDev</h3>
-                <div className="text-[13px] font-semibold text-sky-100/90">Minas Gerais, Brazil • freelance</div>
+        <section id="case" className="sec sec-well grained">
+          <div className="container">
+            <div className="sec-head">
+              <h2>The case: {current.cat}</h2>
+              <div className="tabs" role="group" aria-label="Choose a project">
+                {PROJECTS.map((p) => <button key={p.id} onClick={() => openCase(p.id)} aria-pressed={p.id === current.id}>{p.cat}</button>)}
               </div>
             </div>
-            <p className="mt-5 text-sky-50/95 font-medium leading-relaxed text-[15px]">I'm Neru. I'm a technical 3D artist — I animate and rig in Blender, script games in Roblox Studio, build full-stack websites in VS Code and rig VTubers in Live2D. Six years in, and honestly I just like making things move: characters, interfaces, all of it. Send references, get video previews back, iterate until it looks right — that's how I work.</p>
-            <div className="mt-6 space-y-2.5">
-              <div className="flex items-center gap-3 rounded-2xl bg-white/10 border border-white/20 px-4 py-3 backdrop-blur">
-                <span className="text-sky-200"><PinIcon /></span>
-                <span className="text-[14px] font-bold">Minas Gerais, Brazil</span>
-                <span className="ml-auto text-[11.5px] font-semibold text-sky-100/70">UTC−3 • replies within a day</span>
-              </div>
-              <a href="https://discord.com/users/965014910113308713" target="_blank" rel="noreferrer noopener" className="flex items-center gap-3 rounded-2xl bg-white/10 border border-white/20 px-4 py-3 backdrop-blur hover:bg-white/20 transition">
-                <img src="assets/discord.svg" alt="Discord" loading="lazy" decoding="async" className="w-5 h-5" />
-                <span className="text-[14px] font-bold">Discord — message me directly</span>
-              </a>
-              <a href="https://nerudev.artstation.com/" target="_blank" rel="noreferrer noopener" className="flex items-center gap-3 rounded-2xl bg-white/10 border border-white/20 px-4 py-3 backdrop-blur hover:bg-white/20 transition">
-                <img src="assets/artstation.svg" alt="ArtStation" loading="lazy" decoding="async" className="w-5 h-5" />
-                <span className="text-[14px] font-bold">ArtStation: nerudev</span>
-                <span className="ml-auto text-[11.5px] font-semibold text-sky-100/70">videos + resume ↗</span>
-              </a>
-              <a href="mailto:nelliel668@gmail.com" className="flex items-center gap-3 rounded-2xl bg-white/10 border border-white/20 px-4 py-3 backdrop-blur hover:bg-white/20 transition">
-                <img src="assets/gmail.svg" alt="Email" loading="lazy" decoding="async" className="w-5 h-5" />
-                <span className="text-[14px] font-bold break-all">nelliel668@gmail.com</span>
-              </a>
+            <ProjectCard key={current.id + ":" + caseStart} p={current} start={caseStart} />
+          </div>
+        </section>
+
+        <section id="skills" className="sec">
+          <div className="container">
+            <div className="sec-head">
+              <h2>What I do</h2>
+              <p className="sec-line">Six years making things move. Each discipline is a keyframe: drag one.</p>
             </div>
-            <div className="mt-5 rounded-2xl bg-black/25 border border-white/20 p-4 text-[13px] leading-relaxed text-sky-50/90">
-              <b className="text-white">Payment:</b> USD only — Robux only in special cases, and only if it covers the DevEx fees. 10–50% upfront, non-refundable, no refunds after delivery. Revenue share only for long-term work on games that are already launched or have a set release date, sized by workload.
+            <GraphEditor />
+          </div>
+        </section>
+
+        <section id="rates" className="sec">
+          <div className="container">
+            <div className="sec-head">
+              <h2>Rates</h2>
+              <p className="sec-line">Base prices in USD. The final price depends on the job.</p>
+            </div>
+            <ul className="sheet">
+              {RATES.map(([t, d, price, top]) => (
+                <li key={t} className="sheet-row">
+                  <h3>{t}</h3>
+                  <p>{d}{top ? <span className="sheet-note"> Most requested.</span> : null}</p>
+                  <span className={`sheet-price num${top ? " lit" : ""}`}>{price}</span>
+                  <a href="#contact" className="sheet-ask">Ask about this</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="process" className="sec sec-well grained">
+          <div className="container">
+            <div className="sec-head"><h2>How a commission works</h2></div>
+            <ol className="strip-steps">
+              {STEPS.map(([t, d]) => (
+                <li key={t}>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="faq">
+              {FAQS.map((f) => (
+                <details key={f.q} className="faq-item">
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="reveal rounded-[1.8rem] bg-white dark:bg-slate-900 border border-white dark:border-slate-800 shadow-card p-7 sm:p-9">
-          <h4 className="font-display font-extrabold text-slate-800 dark:text-white text-[24px]">Skills, straight up</h4>
-          <p className="mt-1 text-[13.5px] text-slate-500 dark:text-slate-400 font-medium">No made-up percentages — just what I use, how long, and how far it goes.</p>
-          <div className="mt-5 divide-y divide-sky-100 dark:divide-slate-800">
-            {SKILLS.map((s) => (
-              <div key={s.name} className="py-4 first:pt-1 last:pb-0">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[15px] font-extrabold text-slate-800 dark:text-slate-100">{s.name}</span>
-                    <span className="ml-2 text-[12px] font-bold text-slate-400 dark:text-slate-500">{s.meta}</span>
+        <section id="contact" className="sec">
+          <div className="container contact">
+            <div>
+              <img src="assets/27303141485304858.jpeg" alt="Neru's avatar" className="avatar" width="72" height="72" loading="lazy" decoding="async" />
+              <h2>Commissions are open</h2>
+              <p className="sec-line">Discord is the fastest way to reach me. Send what you need and your references.</p>
+              <dl className="sheet contact-sheet">
+                <div className="sheet-row"><dt>Discord</dt><dd><a href="https://discord.com/users/965014910113308713" target="_blank" rel="noreferrer noopener">Message me</a></dd></div>
+                <div className="sheet-row"><dt>Email</dt><dd><a href="mailto:nelliel668@gmail.com">nelliel668@gmail.com</a></dd></div>
+                <div className="sheet-row"><dt>ArtStation</dt><dd><a href="https://nerudev.artstation.com/" target="_blank" rel="noreferrer noopener">nerudev</a></dd></div>
+                <div className="sheet-row"><dt>Time zone</dt><dd>UTC−3, replies within a day</dd></div>
+              </dl>
+              <p className="terms">Payment in USD (Robux only in special cases, covering DevEx fees), 10–50% upfront and non-refundable, no refunds after delivery. Please reach out only if you agree with the prices and how I work.</p>
+            </div>
+            <div className="form-wrap">
+              {!formSent ? (
+                <form onSubmit={(e) => { e.preventDefault(); successChime(); setFormSent(true); }}>
+                  <label className="field-label" htmlFor="f-name">Your name</label>
+                  <input id="f-name" className="field" required placeholder="Your name or username" autoComplete="name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                  <label className="field-label" htmlFor="f-contact">Email or Discord</label>
+                  <input id="f-contact" className="field" required placeholder="you@email.com or @youruser" autoComplete="email" value={draft.contact} onChange={(e) => setDraft({ ...draft, contact: e.target.value })} />
+                  <span className="field-label" id="f-type-label">Project type</span>
+                  <div className="chips" role="radiogroup" aria-labelledby="f-type-label">
+                    {PROJECT_TYPES.map((t, i) => (
+                      <label key={t}><input type="radio" name="tipo" className="visually-hidden" checked={draft.tipo === i} onChange={() => setDraft({ ...draft, tipo: i })} /><span>{t}</span></label>
+                    ))}
                   </div>
-                  <span className={`shrink-0 text-[11.5px] font-extrabold border px-3 py-1 rounded-full ${LEVEL_STYLE[s.level]}`}>{s.level}</span>
+                  <label className="field-label" htmlFor="f-msg">About the project</label>
+                  <textarea id="f-msg" className="field" required rows="4" placeholder="What you need, the style, any deadline or reference videos" value={draft.msg} onChange={(e) => setDraft({ ...draft, msg: e.target.value })}></textarea>
+                  <button className="btn btn-primary btn-wide">Send message</button>
+                </form>
+              ) : (
+                <div className="sent">
+                  <h3>Message ready</h3>
+                  <p>The fastest way to hire me is a message on Discord with what you need and your references.</p>
+                  <div className="actions">
+                    <a href="https://discord.com/users/965014910113308713" target="_blank" rel="noreferrer noopener" className="btn btn-primary">Message on Discord</a>
+                    <button onClick={() => setFormSent(false)} className="btn">Back</button>
+                  </div>
                 </div>
-                <div className="mt-1 text-[13px] font-medium text-slate-500 dark:text-slate-400">{s.note}</div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {[["Blender", "assets/blender.svg"], ["Roblox Studio", "assets/roblox-studio.svg"], ["VS Code", "assets/vscode.svg"], ["Live2D", "assets/live2d.png"]].map(([t, src]) => (
-              <span key={t} className="inline-flex items-center gap-1.5 text-[12px] font-bold bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 text-sky-700 dark:text-sky-200 px-3 py-1.5 rounded-full"><img src={src} alt={t} loading="lazy" decoding="async" className="w-4 h-4 object-contain" />{t}</span>
-            ))}
-            {["Luau", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind", "Python", "SQL"].map((t) => <span key={t} className="text-[12px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-full">{t}</span>)}
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-        <div className="reveal mb-6">
-          <div className="text-[12px] font-extrabold tracking-[.22em] uppercase text-sky-600 dark:text-sky-400">Services and pricing</div>
-          <h2 className="font-display font-extrabold text-[32px] sm:text-[42px] text-slate-800 dark:text-white glitch-hover">What I can do <span className="candy-text">for you</span></h2>
-          <p className="text-slate-500 dark:text-slate-400 font-medium mt-1">Base prices in USD — Roblox options included where they apply. Final price depends on the job.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {["Video previews included", "Fixed prices in USD", "Replies within a day"].map((t) => (
-              <span key={t} className="inline-flex items-center gap-1.5 text-[12.5px] font-bold bg-white dark:bg-slate-900 border border-sky-100 dark:border-slate-700 text-sky-700 dark:text-sky-200 px-3.5 py-2 rounded-full shadow-sm">
-                <span className="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 grid place-items-center text-[10px] leading-none">✓</span>{t}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-3 cv">
-          {SERVICES.map((s, i) => (
-            <div key={s.title} className={`reveal relative rounded-[1.6rem] bg-white dark:bg-slate-900 border shadow-card p-6 pt-7 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-candy ${s.badge ? "border-sky-300 dark:border-sky-500/60 ring-2 ring-sky-200 dark:ring-sky-500/25" : "border-white dark:border-slate-800 hover:border-sky-200 dark:hover:border-slate-600"}`} style={{ transitionDelay: `${i * 60}ms` }}>
-              {s.badge && <span className="absolute -top-3 left-1/2 -translate-x-1/2 candy-btn text-white text-[11px] font-extrabold uppercase tracking-[.14em] px-4 py-1.5 rounded-full whitespace-nowrap">{s.badge}</span>}
-              <div className={`w-14 h-14 rounded-2xl grid place-items-center bg-gradient-to-br ${s.grad} shadow-lg text-white`}>
-                <img src={s.icon} alt="" loading="lazy" decoding="async" className="w-7 h-7" />
-              </div>
-              <h3 className="mt-3 font-display font-bold text-[18px] text-slate-800 dark:text-white">{s.title}</h3>
-              <div className="font-display font-extrabold text-sky-600 dark:text-sky-300 text-[20px]">{s.price}</div>
-              <p className="mt-1.5 text-[13.5px] text-slate-500 dark:text-slate-400 font-medium leading-relaxed">{s.desc}</p>
-              <ul className="mt-3 mb-1 space-y-1.5 flex-1">
-                {s.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2 text-[13px] font-bold text-slate-600 dark:text-slate-300">
-                    <span className="mt-0.5 w-4 h-4 shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 grid place-items-center text-[10px] leading-none">✓</span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-3 inline-flex self-start text-[11.5px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full">{s.meta}</div>
-              <a href="#contact" className="mt-4 text-center rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-200 py-3 hover:bg-sky-100 dark:hover:bg-slate-700 active:scale-[.98] transition text-[14px]">Ask about this</a>
+              )}
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-        <div className="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[["01", "Brief", "You send references, the rig and the goal. I confirm scope, timeline and the USD price before anything starts."], ["02", "Production", "I do the animation, rig or system in Blender, Studio or code, and share video previews as I go."], ["03", "Revisions", "Straightforward fixes on timing, weights and behavior until it feels right."], ["04", "Delivery", "Final files plus short instructions. 10–50% upfront is non-refundable; no refunds after delivery."]].map(([n, t, d]) => (
-            <div key={n} className="rounded-[1.6rem] bg-white dark:bg-slate-900 border border-white dark:border-slate-800 shadow-card p-6 hover:-translate-y-1 transition-transform">
-              <div className="font-display font-extrabold text-sky-200 dark:text-slate-700 text-[40px] leading-none">{n}</div>
-              <h3 className="font-display font-bold text-[17px] text-slate-800 dark:text-white mt-1">{t}</h3>
-              <p className="mt-1.5 text-[13.5px] text-slate-500 dark:text-slate-400 font-medium leading-relaxed">{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="faq" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-        <div className="reveal mb-5">
-          <div className="text-[12px] font-extrabold tracking-[.22em] uppercase text-sky-600 dark:text-sky-400">Good to know</div>
-          <h2 className="font-display font-extrabold text-[28px] sm:text-[36px] text-slate-800 dark:text-white glitch-hover">Questions I get <span className="candy-text">a lot</span></h2>
-        </div>
-        <div className="grid md:grid-cols-2 gap-3.5 items-start cv">
-          {FAQS.map((f) => (
-            <details key={f.q} className="faq-item reveal group rounded-2xl bg-white dark:bg-slate-900 border border-white dark:border-slate-800 shadow-card px-5 py-4">
-              <summary className="flex items-center justify-between gap-3 font-display font-bold text-[16px] text-slate-800 dark:text-white">{f.q}</summary>
-              <div className="faq-body"><div><p className="pt-2.5 text-[14px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">{f.a}</p></div></div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section id="contact" className="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 pb-16 grid lg:grid-cols-2 gap-6">
-        <div className="reveal rounded-[1.8rem] glass border border-white dark:border-slate-700/80 shadow-candy p-7 sm:p-9">
-          <div className="text-[12px] font-extrabold tracking-[.22em] uppercase text-sky-600 dark:text-sky-400">Contact</div>
-          <h2 className="font-display font-extrabold text-[30px] sm:text-[36px] text-slate-800 dark:text-white leading-tight glitch-hover">Want to work together?</h2>
-          <p className="mt-2 text-slate-500 dark:text-slate-400 font-medium">Discord is the fastest way to reach me. Tell me what you need and share any references you have.</p>
-          <div className="mt-5 space-y-3">
-            <a href="https://discord.com/users/965014910113308713" target="_blank" rel="noreferrer noopener" className="flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 border border-sky-100 dark:border-slate-700 p-4 hover:border-sky-300 hover:shadow-card transition">
-              <img src="assets/discord.svg" alt="Discord" loading="lazy" decoding="async" className="w-9 h-9 object-contain shrink-0" />
-              <span><span className="block font-display font-bold text-slate-800 dark:text-white">Discord</span><span className="block text-[12.5px] font-semibold text-slate-500 dark:text-slate-400">Fastest way to reach me</span></span>
-            </a>
-            <a href="mailto:nelliel668@gmail.com" className="flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 border border-sky-100 dark:border-slate-700 p-4 hover:border-sky-300 hover:shadow-card transition">
-              <img src="assets/gmail.svg" alt="Email" loading="lazy" decoding="async" className="w-9 h-9 object-contain shrink-0" />
-              <span><span className="block font-display font-bold text-slate-800 dark:text-white">nelliel668@gmail.com</span><span className="block text-[12.5px] font-semibold text-slate-500 dark:text-slate-400">Main email — click to write</span></span>
-            </a>
-            <a href="https://nerudev.artstation.com/" target="_blank" rel="noreferrer noopener" className="flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 border border-sky-100 dark:border-slate-700 p-4 hover:border-sky-300 hover:shadow-card transition">
-              <img src="assets/artstation.svg" alt="ArtStation" loading="lazy" decoding="async" className="w-9 h-9 object-contain shrink-0" />
-              <span><span className="block font-display font-bold text-slate-800 dark:text-white">ArtStation — nerudev</span><span className="block text-[12.5px] font-semibold text-slate-500 dark:text-slate-400">Projects, videos and resume</span></span>
-            </a>
-            <div className="rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-4 text-[13px] font-semibold text-amber-900 dark:text-amber-200">Payment in <b>USD</b> (Robux only in special cases, covering DevEx fees) • <b>10–50% upfront, non-refundable</b> • <b>no refunds after delivery</b>. Please only reach out if you agree with the prices and how I work.</div>
           </div>
-        </div>
-        <div className="reveal rounded-[1.8rem] bg-white dark:bg-slate-900 border border-white dark:border-slate-800 shadow-candy p-7 sm:p-9">
-          {!formSent ? (
-            <form onSubmit={(e) => { e.preventDefault(); successChime(); setFormSent(true); }}>
-              <label className="block text-[12px] font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5" htmlFor="f-name">Your name</label>
-              <input id="f-name" required placeholder="Your name or username" autoComplete="name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className="w-full rounded-xl border-2 border-sky-100 dark:border-slate-700 bg-sky-50/50 dark:bg-slate-800 px-4 py-3 font-semibold text-[14.5px] mb-4 transition text-slate-800 dark:text-slate-100 placeholder:text-slate-400" />
-              <label className="block text-[12px] font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5" htmlFor="f-contact">Email / Discord</label>
-              <input id="f-contact" required placeholder="you@email.com or @youruser" autoComplete="email" value={draft.contact} onChange={(e) => setDraft({ ...draft, contact: e.target.value })} className="w-full rounded-xl border-2 border-sky-100 dark:border-slate-700 bg-sky-50/50 dark:bg-slate-800 px-4 py-3 font-semibold text-[14.5px] mb-4 transition text-slate-800 dark:text-slate-100 placeholder:text-slate-400" />
-              <span className="block text-[12px] font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5" id="f-type-label">Project type</span>
-              <div className="flex flex-wrap gap-2 mb-4" role="radiogroup" aria-labelledby="f-type-label">
-                {["Character animation (from $8)", "Rigging ($25+)", "VTuber rigging ($120+)", "Scripting (from $15)", "Website (from $250)", "Other"].map((t, i) => (
-                  <label key={t} className="cursor-pointer"><input type="radio" name="tipo" checked={draft.tipo === i} onChange={() => setDraft({ ...draft, tipo: i })} className="peer sr-only" /><span className="inline-block px-4 py-2 rounded-full text-[13px] font-bold border-2 border-sky-100 dark:border-slate-700 bg-sky-50/50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-slate-900 dark:peer-checked:bg-sky-500 peer-checked:text-white peer-checked:border-transparent transition">{t}</span></label>
-                ))}
-              </div>
-              <label className="block text-[12px] font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5" htmlFor="f-msg">About the project</label>
-              <textarea id="f-msg" required rows="4" placeholder="What do you need, what style, any deadline or reference videos..." value={draft.msg} onChange={(e) => setDraft({ ...draft, msg: e.target.value })} className="w-full rounded-xl border-2 border-sky-100 dark:border-slate-700 bg-sky-50/50 dark:bg-slate-800 px-4 py-3 font-medium text-[14.5px] resize-none transition text-slate-800 dark:text-slate-100 placeholder:text-slate-400"></textarea>
-              <button className="mt-4 w-full candy-btn btn-shine text-white font-extrabold py-4 rounded-2xl text-[15px]">Send message</button>
-              <p className="mt-3 text-center text-[12.5px] font-semibold text-slate-400">Prefer email? nelliel668@gmail.com</p>
-            </form>
-          ) : (
-            <div className="h-full min-h-[380px] grid place-items-center text-center py-10">
-              <div><div className="text-[64px]">✅</div>
-                <h3 className="font-display font-extrabold text-[26px] text-slate-800 dark:text-white mt-3">Message ready!</h3>
-                <p className="text-slate-500 dark:text-slate-400 font-medium mt-2 max-w-[38ch] mx-auto">The fastest way to hire me is messaging me on <b>Discord</b> with what you need and your references.</p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <a href="https://discord.com/users/965014910113308713" target="_blank" rel="noreferrer noopener" className="candy-btn btn-shine text-white font-bold px-6 py-3 rounded-xl">Message on Discord</a>
-                  <button onClick={() => setFormSent(false)} className="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Back</button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <footer className="border-t border-sky-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur px-4 sm:px-6 py-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-[14px] font-bold text-slate-600 dark:text-slate-400"><span className="font-display font-extrabold text-slate-800 dark:text-white">NeruDev</span> © 2026 • Minas Gerais, Brazil • <a className="text-sky-700 dark:text-sky-300 underline" href="mailto:nelliel668@gmail.com">nelliel668@gmail.com</a></div>
-          <div className="flex gap-4 text-[13px] font-bold text-slate-500 dark:text-slate-400"><a className="hover:text-sky-700 dark:hover:text-sky-300" target="_blank" rel="noreferrer noopener" href="https://discord.com/users/965014910113308713">Discord</a><a className="hover:text-sky-700 dark:hover:text-sky-300" target="_blank" rel="noreferrer noopener" href="https://nerudev.artstation.com/">ArtStation</a><a className="hover:text-sky-700 dark:hover:text-sky-300" href="#home">Back to top ↑</a></div>
+      <footer className="footer">
+        <div className="container foot">
+          <p className="signoff">Thanks for watching.<br />Neru, Minas Gerais, December 2026</p>
+          <nav aria-label="Footer" className="foot-links">
+            <a target="_blank" rel="noreferrer noopener" href="https://discord.com/users/965014910113308713">Discord</a>
+            <a target="_blank" rel="noreferrer noopener" href="https://nerudev.artstation.com/">ArtStation</a>
+            <a href="mailto:nelliel668@gmail.com">Email</a>
+            <a href="#home">Back to top</a>
+          </nav>
+          <p className="legal">NeruDev © 2026</p>
         </div>
       </footer>
-
-      <div className="fixed inset-0 -z-[5] pointer-events-none overflow-hidden" aria-hidden="true">
-        {[...Array(8)].map((_, i) => (
-          <span key={i} className="absolute rounded-full border border-white/70 dark:border-white/10" style={{ width: 14 + (i * 13) % 40, height: 14 + (i * 13) % 40, left: `${(i * 19 + 6) % 100}%`, bottom: "-60px", background: `linear-gradient(135deg, ${["#BAE6FD", "#DDD6FE", "#FCE7F3", "#CFFAFE"][i % 4]}, white)`, opacity: dark ? 0.25 : 0.5, animation: `bubbleUp ${8 + i * 1.2}s linear ${i * 1.1}s infinite` }}></span>
-        ))}
-      </div>
     </div>
   );
 }
