@@ -18,7 +18,7 @@ async function sha256(caminho) {
   return h.digest('hex');
 }
 
-export async function novoPedido({ arquivos, cliente, email, transacao }, loja, url) {
+export async function novoPedido({ arquivos, cliente, email, transacao, resumo }, loja, url) {
   if (!arquivos.length) throw new Error('Informe ao menos um arquivo.');
   if (!cliente || !transacao) throw new Error('--cliente e --transacao são obrigatórios.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email ?? '')) throw new Error(`E-mail inválido: ${email}`);
@@ -37,7 +37,7 @@ export async function novoPedido({ arquivos, cliente, email, transacao }, loja, 
     prontos.push({ nome, caminho, tamanho, sha256: hash });
   }
   // O pedido é gravado por último: nunca aponta para arquivo que não subiu.
-  await loja.put(`pedidos/${token}.json`, JSON.stringify({ cliente, email, transacao, criado: new Date().toISOString(), arquivos: prontos }));
+  await loja.put(`pedidos/${token}.json`, JSON.stringify({ cliente, email, transacao, criado: new Date().toISOString(), arquivos: prontos, resumo }));
 
   const texto = `Para: ${email}
 Assunto: Entrega do pedido / Order delivery (PayPal ${transacao})
@@ -48,7 +48,7 @@ ${url}/p/${token}
 Arquivos / Files (SHA-256):
 ${prontos.map(a => `- ${a.nome}  ${a.sha256}`).join('\n')}
 `;
-  return { token, email: texto };
+  return { token, email: texto, arquivos: prontos };
 }
 
 export async function comprovante(token, loja) {

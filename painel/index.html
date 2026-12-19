@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de comissões · NeruDev</title>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:oklch(12.5% .008 55);--paper2:oklch(16% .009 55);--paper3:oklch(20.5% .01 55);--ink:oklch(92% .012 78);--muted:oklch(68% .012 65);--rule:oklch(29% .01 55);--accent:oklch(73% .15 58);--ok:oklch(76% .13 150);--erro:oklch(72% .15 27);--display:"Sofia Sans Extra Condensed",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,.grande{font-family:var(--display);font-weight:200;line-height:1;margin:0}
+h3{font-size:12px;font-weight:500;color:var(--muted);margin:0 0 12px;text-transform:uppercase;letter-spacing:.08em}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+aside{background:var(--paper2);border-right:1px solid var(--rule);padding:24px 16px;display:flex;flex-direction:column;gap:12px}
+aside{position:sticky;top:0;height:100vh}
+aside h1{font-size:40px}
+main{padding:32px;max-width:1100px;width:100%}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:90px}
+input[type=checkbox]{width:auto}
+button{cursor:pointer;width:auto;background:var(--paper3);transition:border-color .2s}
+button:hover{border-color:var(--accent)}
+button.forte{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:500}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:block;color:var(--muted);font-size:12px}
+label>*{margin-top:4px;color:var(--ink);font-size:14px}
+.lista{display:flex;flex-direction:column;gap:4px;overflow:auto;flex:1}
+.item{text-align:left;width:100%;background:transparent;border-color:transparent;display:block}
+.item[aria-current=true]{background:var(--paper3);border-color:var(--accent)}
+.item small{display:block;color:var(--muted)}
+.totais{border-top:1px solid var(--rule);padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-variant-numeric:tabular-nums}
+.totais span{color:var(--muted)}
+.topo{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:24px}
+.topo h2{font-size:56px}
+.topo select{width:auto}
+.cartoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+section{background:var(--paper2);border:1px solid var(--rule);padding:20px}
+.largo{grid-column:1/-1}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.campos .largo{grid-column:1/-1}
+.grande{font-size:64px;font-variant-numeric:tabular-nums}
+.correndo{color:var(--accent)}
+.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pago{color:var(--ok)}.falta{color:var(--accent)}
+.entrega{border-top:1px solid var(--rule);padding:12px 0}
+a{color:var(--accent)}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--paper);border:1px solid var(--rule);padding:12px;font-size:12px}
+#aviso{position:fixed;right:16px;bottom:16px;max-width:420px;background:var(--paper3);border:1px solid var(--accent);padding:12px 16px}
+#aviso.erro{border-color:var(--erro)}
+#aviso:empty{display:none}
+dialog{background:var(--paper2);color:var(--ink);border:1px solid var(--rule);width:min(420px,92vw)}
+dialog form{display:grid;gap:12px}
+@media (max-width:1100px){.cartoes{grid-template-columns:1fr}}
+@media (max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:16px}.campos{grid-template-columns:1fr}.cartoes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>Comissões</h1>
+    <button class="forte" id="btnNovo">Novo pedido</button>
+    <input id="busca" type="search" placeholder="Buscar cliente ou pedido" aria-label="Buscar">
+    <nav class="lista" id="lista"></nav>
+    <div class="totais" id="totais"></div>
+  </aside>
+  <main id="ficha"></main>
+</div>
+<dialog id="dlg"><form method="dialog" id="formNovo">
+  <h3>Novo pedido</h3>
+  <label>Cliente<input name="cliente" required></label>
+  <label>Pedido<input name="titulo" required placeholder="Ex.: rig de personagem R15"></label>
+  <div class="linha"><button class="forte">Criar</button><button type="button" onclick="dlg.close()">Cancelar</button></div>
+</form></dialog>
+<div id="aviso" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const NOMES = { orcamento:'Orçamento', sinal:'Sinal pago', producao:'Em produção', previa:'Prévia enviada', pago:'Pago', entregue:'Entregue', cancelado:'Cancelado' };
+let pedidos = [], sel = 0, recebido = Date.now(), ultimoEmail = {};
+
+function aviso(texto, erro) {
+  $('aviso').textContent = texto; $('aviso').className = erro ? 'erro' : '';
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => $('aviso').textContent = '', erro ? 8000 : 3000);
+}
+async function api(rota, corpo, bruto) {
+  const r = await fetch(rota, corpo === undefined ? {} : { method: 'POST', headers: { 'x-painel': '1' }, body: bruto ? corpo : JSON.stringify(corpo) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.erro);
+  return j;
+}
+const atual = () => pedidos.find(p => p.id === sel);
+const dinheiro = (moeda, n) => `${moeda} ${n.toFixed(2)}`;
+const tempo = s => [s / 3600, s % 3600 / 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':');
+const seg = p => p.segundos + (p.correndo ? (Date.now() - recebido) / 1000 : 0);
+
+async function carregar() {
+  ({ pedidos } = await api('/api/estado'));
+  recebido = Date.now();
+  if (!atual()) sel = pedidos.at(-1)?.id ?? 0;
+  lista(); ficha();
+}
+
+function lista() {
+  const q = $('busca').value.toLowerCase();
+  $('lista').innerHTML = [...pedidos].reverse().filter(p => `${p.cliente} ${p.titulo}`.toLowerCase().includes(q)).map(p =>
+    `<button class="item" data-id="${p.id}" aria-current="${p.id === sel}"><strong>${esc(p.cliente)}</strong> ${p.correndo ? '⏱' : ''}<small>#${p.id} ${esc(p.titulo)} · ${NOMES[p.status]}</small></button>`).join('') || '<small>Nenhum pedido.</small>';
+  const soma = {};
+  for (const p of pedidos) if (p.status !== 'cancelado') {
+    const m = soma[p.moeda] ??= { recebido: 0, aberto: 0 };
+    m.recebido += p.total - p.pendente; m.aberto += p.pendente;
+  }
+  $('totais').innerHTML = Object.entries(soma).map(([m, v]) => `<span>Recebido</span><b>${dinheiro(m, v.recebido)}</b><span>A receber</span><b>${dinheiro(m, v.aberto)}</b>`).join('');
+}
+
+const campo = (p, k, rotulo, extra = '') => `<label class="${extra.includes('largo') ? 'largo' : ''}">${rotulo}<input name="${k}" value="${esc(p[k])}" ${extra}></label>`;
+
+function calculos() {
+  const p = atual();
+  if (!p || !$('saldo')) return;
+  $('saldo').innerHTML = p.pendente > 0 ? `<span class="falta">Falta ${dinheiro(p.moeda, p.pendente)}</span>` : p.total ? '<span class="pago">Tudo pago</span>' : '';
+  $('valorFinal').textContent = dinheiro(p.moeda, p.valorFinal);
+  const h = seg(p) / 3600;
+  $('porHora').textContent = h > 0.1 && p.total ? `${dinheiro(p.moeda, p.total / h)} por hora` : '';
+}
+
+function ficha() {
+  const p = atual();
+  if (!p) { $('ficha').innerHTML = '<h2 class="grande">Comece por um pedido</h2><p>Use “Novo pedido” para abrir a primeira ficha.</p>'; return; }
+  const entregas = [...p.entregas].reverse().map(e => `<div class="entrega">
+    <strong>${e.tipo === 'final' ? 'Final' : 'Prévia'}</strong> · ${new Date(e.data).toLocaleString('pt-BR')}${e.apagado ? ' · arquivos apagados do servidor' : ''}<br>
+    <small>${e.arquivos.map(a => esc(a.nome)).join(', ')}</small>
+    <div class="linha"><a href="/comprovante/${p.id}/${e.token}" target="_blank">Comprovante de acesso</a>
+    <button data-acao="copiar" data-token="${e.token}">Copiar link</button>
+    ${e.apagado ? '' : `<button data-acao="apagar" data-token="${e.token}">Liberar espaço</button>`}</div></div>`).join('');
+  $('ficha').innerHTML = `
+  <div class="topo"><div><h2>${esc(p.cliente)}</h2><div>#${p.id} · ${esc(p.titulo)}</div></div>
+    <label>Situação<select name="status" data-salvar>${Object.entries(NOMES).map(([k, v]) => `<option value="${k}" ${k === p.status ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
+  <div class="cartoes" id="campos">
+    <section><h3>Cliente e pedido</h3><div class="campos">
+      ${campo(p, 'cliente', 'Cliente')}${campo(p, 'discord', 'Discord')}
+      ${campo(p, 'email', 'E-mail do PayPal', 'type="email" largo')}
+      ${campo(p, 'titulo', 'Pedido')}${campo(p, 'tipo', 'Tipo', 'list="tipos"')}
+      <datalist id="tipos"><option>Animação<option>Rigging<option>Scripting<option>Modelagem<option>UI</datalist>
+      ${campo(p, 'prazo', 'Prazo', 'type="date"')}${campo(p, 'revisoes', 'Revisões usadas', 'type="number" min="0"')}${campo(p, 'revisoesMax', 'Revisões incluídas', 'type="number" min="0"')}
+      <label class="largo">Escopo (aparece no recibo)<textarea name="descricao">${esc(p.descricao)}</textarea></label>
+      <label class="largo">Anotações (só você vê)<textarea name="notas">${esc(p.notas)}</textarea></label>
+    </div></section>
+    <section><h3>Tempo neste pedido</h3>
+      <div class="grande ${p.correndo ? 'correndo' : ''}" id="relogio">${tempo(seg(p))}</div><div id="porHora"></div>
+      <div class="linha" style="margin-top:16px"><button class="forte" data-acao="${p.correndo ? 'pausar' : 'iniciar'}">${p.correndo ? 'Pausar' : 'Iniciar'}</button>
+      <input id="minutos" type="number" placeholder="± min" aria-label="Minutos para ajustar" style="width:90px"><button data-acao="ajustar">Ajustar</button></div>
+      <h3 style="margin-top:32px">Pagamentos</h3><div class="campos">
+        <label>Moeda<select name="moeda"><option ${p.moeda === 'USD' ? 'selected' : ''}>USD</option><option ${p.moeda === 'BRL' ? 'selected' : ''}>BRL</option></select></label>
+        ${campo(p, 'total', 'Valor total', 'inputmode="decimal"')}
+        ${campo(p, 'sinalValor', 'Sinal (upfront)', 'inputmode="decimal"')}${campo(p, 'sinalPagoEm', 'Sinal pago em', 'type="date"')}
+        ${campo(p, 'sinalTransacao', 'ID PayPal do sinal', 'largo')}
+        <label>Pagamento final<div id="valorFinal"></div></label>${campo(p, 'finalPagoEm', 'Final pago em', 'type="date"')}
+        ${campo(p, 'finalTransacao', 'ID PayPal do final', 'largo')}
+      </div><p id="saldo"></p></section>
+    <section class="largo"><h3>Entregas</h3>
+      <div class="linha"><input id="arquivos" type="file" multiple aria-label="Arquivos para entregar" style="flex:1;min-width:220px">
+      <button data-acao="previa">Enviar prévia</button><button class="forte" data-acao="final">Entregar final</button></div>
+      <small>A prévia vai como o arquivo está: coloque a marca d'água antes.</small>
+      ${ultimoEmail[p.id] ? `<p>Envie este texto para o e-mail do PayPal:</p><pre>${esc(ultimoEmail[p.id])}</pre><button data-acao="email">Copiar texto</button>` : ''}
+      ${entregas}</section>
+    <section class="largo"><h3>Recibo</h3><div class="linha"><a href="/recibo/${p.id}" target="_blank">Abrir recibo</a><a href="/recibo/${p.id}?horas=1" target="_blank">Abrir com horas trabalhadas</a></div><small>Para PDF: Ctrl+P na página do recibo. Não é nota fiscal.</small></section>
+  </div>`;
+  calculos();
+}
+
+// Uma fila: os salvamentos terminam antes de qualquer botão agir.
+let fila = Promise.resolve();
+const naFila = fn => fila = fila.then(fn).catch(e => aviso(e.message, true));
+
+async function mandar(id, caminho, corpo) {
+  const p = await api(`/api/pedido/${id}${caminho}`, corpo);
+  ({ pedidos } = await api('/api/estado'));
+  recebido = Date.now();
+  lista();
+  return p;
+}
+
+$('ficha').addEventListener('change', ev => {
+  const { name, value } = ev.target;
+  if (!name) return;
+  const id = sel;
+  naFila(async () => {
+    await mandar(id, '', { [name]: value });
+    calculos();
+    aviso('Salvo');
+  });
+});
+
+$('ficha').addEventListener('click', ev => {
+  const botao = ev.target.closest('button[data-acao]');
+  if (!botao) return;
+  const { acao, token } = botao.dataset, id = sel;
+  naFila(async () => {
+    const p = atual();
+    if (acao === 'iniciar' || acao === 'pausar') await mandar(id, '/timer', { acao });
+    else if (acao === 'ajustar') await mandar(id, '/ajuste', { minutos: $('minutos').value });
+    else if (acao === 'copiar') { await navigator.clipboard.writeText(`${await api('/api/estado').then(e => e.url)}/p/${token}`); return aviso('Link copiado'); }
+    else if (acao === 'email') { await navigator.clipboard.writeText(ultimoEmail[id]); return aviso('Texto copiado'); }
+    else if (acao === 'apagar') {
+      if (!confirm('Apagar os arquivos desta entrega do servidor? Não tem volta e o cliente não baixa mais.')) return;
+      try { await mandar(id, '/apagar', { token }); }
+      catch (e) {
+        if (!e.message.startsWith('Sem download') || !confirm('O cliente ainda NÃO baixou. Apagar mesmo assim?')) throw e;
+        await mandar(id, '/apagar', { token, forcar: true });
+      }
+    } else {
+      const arquivos = [...$('arquivos').files];
+      if (!arquivos.length) return aviso('Escolha os arquivos primeiro.', true);
+      let forcar = false;
+      if (acao === 'final' && p.pendente > 0) {
+        if (!confirm(`Ainda faltam ${dinheiro(p.moeda, p.pendente)}. Liberar os arquivos finais mesmo assim?`)) return;
+        forcar = true;
+      }
+      botao.disabled = true;
+      try {
+        aviso('Enviando…');
+        const refs = [];
+        for (const f of arquivos) refs.push((await api(`/api/upload?nome=${encodeURIComponent(f.name)}`, f, true)).ref);
+        const r = await mandar(id, '/entregar', { tipo: acao, refs, forcar });
+        ultimoEmail[id] = r.email;
+        aviso('Entrega criada. Copie o texto e envie por e-mail.');
+      } finally { botao.disabled = false; }
+    }
+    if (sel === id) ficha();
+  });
+});
+
+$('lista').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-id]');
+  if (b) { sel = Number(b.dataset.id); lista(); ficha(); }
+});
+$('busca').addEventListener('input', lista);
+$('btnNovo').addEventListener('click', () => { $('formNovo').reset(); $('dlg').showModal(); });
+$('formNovo').addEventListener('submit', ev => {
+  const dados = Object.fromEntries(new FormData(ev.target));
+  naFila(async () => {
+    const p = await api('/api/pedido', dados);
+    sel = p.id;
+    await carregar();
+  });
+});
+setInterval(() => { const p = atual(); if (p?.correndo) $('relogio').textContent = tempo(seg(p)); }, 1000);
+naFila(carregar);
+</script>
+</body>
+</html>

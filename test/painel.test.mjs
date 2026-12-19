@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { abrir, novo, atualizar, cronometro, ajustar, segundos, pendente } from '../painel/dados.mjs';
+import { criar } from '../painel/servidor.mjs';
+import { recibo } from '../painel/recibo.mjs';
+import { entrega } from '../api/_lib/entrega.mjs';
+
+const t = s => new Date(Date.UTC(2026, 11, 19, 12, 0, s));
+const pasta = () => mkdtempSync(join(tmpdir(), 'painel-'));
+
+test('cronometro soma sessoes e so um pedido corre por vez', () => {
+  const e = { seq: 0, pedidos: [] };
+  const a = novo(e, { cliente: 'A', titulo: 'x' }), b = novo(e, { cliente: 'B', titulo: 'y' });
+  cronometro(e, a.id, 'iniciar', t(0));
+  cronometro(e, a.id, 'iniciar', t(5));
+  cronometro(e, b.id, 'iniciar', t(10));
+  assert.equal(segundos(a, t(100)), 10);
+  cronometro(e, b.id, 'pausar', t(40));
+  ajustar(b, 2, t(50));
+  assert.equal(segundos(b, t(100)), 150);
+  ajustar(b, -60, t(60));
+  assert.equal(segundos(b, t(100)), 0);
+});
+test('validacao e saldo', () => {
+  const e = { seq: 0, pedidos: [] };
+  assert.throws(() => novo(e, { cliente: ' ', titulo: 'x' }));
+  const p = novo(e, { cliente: 'A', titulo: 'x' });
+  atualizar(p, { total: '120', sinalValor: '60', sinalPagoEm: '2026-12-01', id: 99 });
+  assert.equal(p.id, 1);
+  assert.equal(pendente(p), 60);
+  atualizar(p, { finalPagoEm: '2026-12-10' });
+  assert.equal(pendente(p), 0);
+  assert.throws(() => atualizar(p, { total: '-1' }));
+  assert.throws(() => atualizar(p, { total: 'abc' }));
+  assert.throws(() => atualizar(p, { status: 'xx' }));
+});
+test('gravacao mantem copia e nao sobrescreve arquivo corrompido', () => {
+  const d = pasta(), banco = abrir(d);
+  banco.salvar({ seq: 1, pedidos: [] });
+  banco.salvar({ seq: 2, pedidos: [] });
+  assert.equal(JSON.parse(readFileSync(join(d, 'painel.json.bak'))).seq, 1);
+  writeFileSync(join(d, 'painel.json'), '{quebrado');
+  assert.throws(() => banco.ler());
+});
+
+async function servidor() {
+  const m = new Map(), dir = pasta();
+  const loja = { get: async p => m.get(p) ?? null, put: async (p, v) => { m.set(p, v); }, list: async p => [...m.keys()].filter(k => k.startsWith(p)), del: async () => {}, sign: async () => 'u',
+    upload: async (p, s) => { for await (const _ of s); m.set(p, 'arquivo'); } };
+  const s = criar({ dir, loja, url: 'https://s.example' });
+  await new Promise(r => s.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${s.address().port}`;
+  const post = (rota, corpo, headers = { 'x-painel': '1' }) => fetch(base + rota, { method: 'POST', headers, body: corpo instanceof Uint8Array ? corpo : JSON.stringify(corpo) });
+  return { s, base, post, m, dir, loja };
+}
+
+test('api: recusa POST sem cabecalho do painel', async () => {
+  const x = await servidor();
+  assert.equal((await x.post('/api/pedido', { cliente: 'A', titulo: 'x' }, {})).status, 403);
+  x.s.close();
+});
+test('api: final so sai pago; entrega grava na ficha e na pagina do cliente', async () => {
+  const x = await servidor();
+  const p = await (await x.post('/api/pedido', { cliente: 'Ana', titulo: 'Rig <1>' })).json();
+  await x.post(`/api/pedido/${p.id}`, { email: 'a@ex.com', total: '100', sinalValor: '40', sinalTransacao: 'S1', sinalPagoEm: '2026-12-01', finalTransacao: 'F1', notas: 'segredo' });
+  const { ref } = await (await x.post('/api/upload?nome=..%2F..%2Frig.zip', Buffer.from('abc'))).json();
+  const barrado = await x.post(`/api/pedido/${p.id}/entregar`, { tipo: 'final', refs: [ref] });
+  assert.equal(barrado.status, 400);
+  assert.equal(x.m.size, 0);
+  await x.post(`/api/pedido/${p.id}`, { finalPagoEm: '2026-12-19' });
+  const r = await (await x.post(`/api/pedido/${p.id}/entregar`, { tipo: 'final', refs: [ref] })).json();
+  assert.ok(r.email.includes('https://s.example/p/'));
+  assert.equal(r.pedido.status, 'entregue');
+  assert.equal(r.pedido.entregas[0].transacao, 'F1');
+  assert.equal(r.pedido.entregas[0].arquivos[0].nome, 'rig.zip');
+  assert.deepEqual(readdirSync(join(x.dir, 'tmp')), []);
+  const pagina = await (await entrega(new Request(`https://s.example/p/${r.pedido.entregas[0].token}`), x.loja)).text();
+  assert.ok(pagina.includes('Rig &lt;1&gt;') && pagina.includes('60.00') && !pagina.includes('segredo'));
+  x.s.close();
+});
+test('api: ref de upload nao escapa da pasta temporaria', async () => {
+  const x = await servidor();
+  const p = await (await x.post('/api/pedido', { cliente: 'A', titulo: 'x' })).json();
+  await x.post(`/api/pedido/${p.id}`, { email: 'a@ex.com', sinalTransacao: 'S' });
+  const r = await x.post(`/api/pedido/${p.id}/entregar`, { tipo: 'previa', refs: ['../painel.json'] });
+  assert.equal(r.status, 400);
+  assert.equal(x.m.size, 0);
+  x.s.close();
+});
+test('recibo: escapa, nao e nota fiscal, horas so a pedido', () => {
+  const e = { seq: 0, pedidos: [] };
+  const p = novo(e, { cliente: '<b>', titulo: 'x' });
+  atualizar(p, { total: '50', notas: 'segredo' });
+  ajustar(p, 90, t(0));
+  const sem = recibo(p, {}), com = recibo(p, { horas: true });
+  assert.ok(sem.includes('&lt;b&gt;') && sem.includes('não é documento fiscal') && !sem.includes('segredo'));
+  assert.ok(!sem.includes('1h 30min') && com.includes('1h 30min'));
+});

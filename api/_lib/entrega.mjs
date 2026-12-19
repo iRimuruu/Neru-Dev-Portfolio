@@ -10,6 +10,11 @@ const TERMOS = [
 const resposta = (status, corpo) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Entrega / Delivery</title><style>body{font:16px/1.5 system-ui;max-width:42rem;margin:2rem auto;padding:0 1rem}code{word-break:break-all}li{margin-bottom:1.5rem}button{font:inherit;padding:.5rem 1rem}</style>${corpo}`,
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+function ficha(r) {
+  if (!r) return '';
+  const linha = (nome, v, pago) => `<li>${nome}: ${esc(r.moeda)} ${Number(v).toFixed(2)} · ${pago ? 'pago / paid' : 'pendente / pending'}</li>`;
+  return `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Entrega final / Final delivery' : 'Prévia / Preview'}</p><ul>${linha('Sinal / Upfront', r.sinal, r.sinalPago)}${linha('Final', r.final, r.finalPago)}</ul>`;
+}
 const nada = () => resposta(404, '<p>Pedido não encontrado. / Order not found.</p>');
 
 export async function entrega(request, loja) {
@@ -49,5 +54,5 @@ export async function entrega(request, loja) {
   if (pedido.apagado) return resposta(200, '<h1>Entrega / Delivery</h1><p>Arquivos removidos. Fale com o vendedor. / Files removed. Contact the seller.</p>');
   const itens = pedido.arquivos.map((a, i) => `<li><strong>${esc(a.nome)}</strong> (${(a.tamanho / 1048576).toFixed(2)} MB)<br>SHA-256: <code>${esc(a.sha256)}</code>
 <form method="post" action="/p/${token}"><input type="hidden" name="arquivo" value="${i}"><p><label><input type="checkbox" name="aceito" value="sim" required> Li e aceito / I agree</label></p><button>Baixar / Download</button></form></li>`).join('');
-  return resposta(200, `<h1>Entrega / Delivery</h1><p>Pedido de ${esc(pedido.cliente)} · PayPal ${esc(pedido.transacao)}</p><p>${TERMOS[0]}</p><p lang="en">${TERMOS[1]}</p><ul>${itens}</ul>`);
+  return resposta(200, `<h1>Entrega / Delivery</h1><p>Pedido de ${esc(pedido.cliente)} · PayPal ${esc(pedido.transacao)}</p>${ficha(pedido.resumo)}<p>${TERMOS[0]}</p><p lang="en">${TERMOS[1]}</p><ul>${itens}</ul>`);
 }
