@@ -7,7 +7,7 @@ export const TOKEN = /^(?:[\w-]{22}|[\w-]{43})$/;
 const ROBO = /bot\b|bot\/|crawler|spider|facebookexternalhit|whatsapp|slack-imgproxy|preview/i;
 const SITE = 'https://nerudev.vercel.app';
 
-const REGISTRO = 'I received access to the files of this order. I understand that my name, e-mail, IP address, browser and access time are recorded and may be used as proof of delivery.';
+const REGISTRO = 'I received access to the files of this order. I understand that my name, e-mail, Discord username, IP address, browser and access time are recorded and may be used as proof of delivery.';
 // Regras do vendedor. Cada pedido grava a sua cópia: o comprovante mostra o texto que o cliente viu.
 export const politica = revisoes => ['Upfront payment is non-refundable.', 'No refunds after delivery of the final files.', ...(revisoes >= 0 ? [`Revisions included: ${revisoes}.`] : []), REGISTRO];
 const termosDe = pedido => pedido.termos ?? [REGISTRO];
@@ -68,9 +68,11 @@ export async function entrega(request, loja) {
     if (form.get('aceito') !== 'sim') return resposta(400, '<p>Accept the terms to download.</p>');
     const nome = String(form.get('nome') ?? '').trim().slice(0, 100), email = String(form.get('email') ?? '').trim().slice(0, 200);
     if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return resposta(400, '<p>Enter your name and PayPal e-mail to download.</p>');
+    const discord = String(form.get('discord') ?? '').trim().slice(0, 100);
+    if (pedido.discord && !discord) return resposta(400, '<p>Enter your Discord username to download.</p>');
     const destino = await loja.sign(arquivo.caminho);
     // O registro vem antes da entrega: sem prova, sem arquivo.
-    await registrar(['aceitou', 'baixou'], { arquivo: arquivo.nome, sha256: arquivo.sha256, nome, email, emailConfere: email.toLowerCase() === String(pedido.email).toLowerCase() });
+    await registrar(['aceitou', 'baixou'], { arquivo: arquivo.nome, sha256: arquivo.sha256, nome, email, emailConfere: email.toLowerCase() === String(pedido.email).toLowerCase(), ...(discord && { discord, discordConfere: pedido.discord ? usuario(discord) === usuario(pedido.discord) : null }) });
     return new Response(null, { status: 303, headers: { location: destino, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
   }
 
@@ -78,10 +80,11 @@ export async function entrega(request, loja) {
   await registrar(['abriu']);
   if (pedido.apagado) return resposta(200, '<h1>Delivery</h1><p>Files removed. Contact the seller.</p>');
   const itens = pedido.arquivos.map((a, i) => `<form class="card" method="post" action="/p/${token}"><strong>${esc(a.nome)}</strong><br><small>${(a.tamanho / 1048576).toFixed(2)} MB</small><input type="hidden" name="arquivo" value="${i}">
-<label class="campo">Your name<input name="nome" autocomplete="name" maxlength="100" required></label><label class="campo">Your PayPal e-mail<input type="email" name="email" autocomplete="email" maxlength="200" required></label><label><input type="checkbox" name="aceito" value="sim" required> I accept the terms</label><button>Download</button><details><summary>SHA-256</summary><code>${esc(a.sha256)}</code></details></form>`).join('');
+<label class="campo">Full name (as on your PayPal)<input name="nome" autocomplete="name" maxlength="100" required></label><label class="campo">E-mail of your PayPal account<input type="email" name="email" autocomplete="email" maxlength="200" required></label><label class="campo">Discord username<input name="discord" maxlength="100"${pedido.discord ? ' required' : ''}></label><label><input type="checkbox" name="aceito" value="sim" required> I accept the terms</label><button>Download</button><details><summary>SHA-256</summary><code>${esc(a.sha256)}</code></details></form>`).join('');
   return resposta(200, `<h1>Your files</h1><p>Order for ${esc(pedido.cliente)} · <small>PayPal ${esc(pedido.transacao)}</small></p><h2>Terms</h2><ul>${termosDe(pedido).map(t => `<li>${esc(t)}</li>`).join('')}</ul>${itens}<form class="card" method="post" action="/p/${token}"><input type="hidden" name="confirmar" value="sim"><p>After downloading and opening the files:</p><button>I received the files and they work</button></form>${ficha(pedido.resumo)}`);
 }
 
+const usuario = s => String(s).trim().replace(/^@/, '').toLowerCase();
 const confere = (dada, certa) => !!certa && dada.length === certa.length && timingSafeEqual(Buffer.from(dada), Buffer.from(certa));
 
 export async function comprovante(token, loja) {
@@ -91,7 +94,7 @@ export async function comprovante(token, loja) {
   const v = p.vendedor ?? {}, r = p.resumo;
   const eventos = await eventosDe(token, loja);
   const NOMES = { abriu: 'opened the page', aceitou: 'accepted the terms', baixou: 'download started', confirmou: 'confirmed the files were received and work' };
-  const linhas = eventos.map(e => `<tr><td>${esc(quando(e.quando))}</td><td>${e.tipos.map(t => NOMES[t]).join('; ')} ${esc(e.arquivo)}${e.nome ? `<br>Typed by the buyer: ${esc(e.nome)}, ${esc(e.email)} (${e.emailConfere ? 'matches the order e-mail' : 'differs from the order e-mail'})` : ''}</td><td>${esc(e.ip)} ${esc(e.pais)}</td><td>${esc(e.navegador)}</td></tr>`).join('');
+  const linhas = eventos.map(e => `<tr><td>${esc(quando(e.quando))}</td><td>${e.tipos.map(t => NOMES[t]).join('; ')} ${esc(e.arquivo)}${e.nome ? `<br>Typed by the buyer: ${esc(e.nome)}, ${esc(e.email)} (${e.emailConfere ? 'matches the order e-mail' : 'differs from the order e-mail'})` : ''}${e.discord ? `<br>Discord: ${esc(e.discord)}${e.discordConfere === null ? '' : ` (${e.discordConfere ? 'matches' : 'differs from'} the order)`}` : ''}</td><td>${esc(e.ip)} ${esc(e.pais)}</td><td>${esc(e.navegador)}</td></tr>`).join('');
   return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Proof of delivery ${esc(p.transacao)}</title><style>body{font:13px system-ui;margin:1.5rem}td,th{border:1px solid #999;padding:4px;vertical-align:top}table{border-collapse:collapse;display:block;overflow-x:auto}code{word-break:break-all}</style>
 <h1>Proof of digital delivery</h1>
 <p>Seller: ${['NeruDev', v.nome !== 'NeruDev' && v.nome, v.contato].filter(Boolean).map(esc).join(' · ')}</p>

@@ -148,3 +148,16 @@ test('termos gravados no pedido aparecem na pagina e no comprovante, com escopo 
   const prova = await (await entrega(ver(`/c/${CURTO}/${CHAVE}`), s)).text();
   for (const t of ['No refunds &lt;after&gt;', '12 animations &lt;R6&gt;', 'UP1', 'FIN1', '2026-12-01', 'I approve &lt;ok&gt;', 'Zed &lt;b&gt;', 'matches the order e-mail', 'confirmed the files were received']) assert.ok(prova.includes(t), t);
 });
+
+test('discord: exigido quando o pedido tem, comparado sem @ e sem caixa, e mostrado no comprovante', async () => {
+  const s = lojaCurta();
+  const chave = `pedidos/${CURTO}.json`;
+  s.dados.set(chave, JSON.stringify({ ...JSON.parse(s.dados.get(chave)), discord: '@Zed_01' }));
+  const pagina = await (await entrega(ver(`/p/${CURTO}`), s)).text();
+  assert.ok(pagina.includes('name="discord"') && pagina.includes('as on your PayPal') && !pagina.includes('Zed_01'));
+  assert.equal((await enviar(s, aceite)).status, 400);
+  assert.equal((await enviar(s, { ...aceite, discord: 'zed_01' })).status, 303);
+  assert.equal(eventos(s).find(e => e.discord).discordConfere, true);
+  const prova = await (await entrega(ver(`/c/${CURTO}/${CHAVE}`), s)).text();
+  assert.ok(prova.includes('Discord: zed_01 (matches the order)'));
+});

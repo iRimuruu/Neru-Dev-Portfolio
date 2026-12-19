@@ -35,7 +35,7 @@ export function criar({ dir, loja, url }) {
     const resumo = { titulo: p.titulo, tipo, moeda: p.moeda, total: p.total, sinal: p.sinalValor, sinalPago: !!p.sinalPagoEm, final: valorFinal(p), finalPago: !!p.finalPagoEm,
       escopo: p.descricao, sinalTx: p.sinalTransacao, sinalData: p.sinalPagoEm, finalTx: p.finalTransacao, finalData: p.finalPagoEm, aprovacao: p.aprovacao, revisoesMax: p.revisoesMax };
     const { nome, contato } = banco.ler().vendedor ?? {};
-    const r = await novoPedido({ arquivos, cliente: p.cliente, email: p.email, transacao, resumo, vendedor: { nome, contato } }, loja, url);
+    const r = await novoPedido({ arquivos, cliente: p.cliente, email: p.email, transacao, resumo, vendedor: { nome, contato }, discord: p.discord }, loja, url);
     const pedido = mudar(e => {
       const atual = achar(e, id);
       atual.entregas.push({ token: r.token, prova: r.prova, tipo, transacao, data: new Date().toISOString(), arquivos: r.arquivos.map(({ nome, tamanho, sha256 }) => ({ nome, tamanho, sha256 })) });
