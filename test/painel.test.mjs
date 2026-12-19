@@ -46,11 +46,15 @@ test('gravacao mantem copia e nao sobrescreve arquivo corrompido', () => {
   assert.throws(() => banco.ler());
 });
 
+// Teste que falha não pode deixar servidor aberto: o processo nunca terminaria.
+const abertos = [];
+test.afterEach(() => { for (const s of abertos.splice(0)) { s.closeAllConnections(); s.close(); } });
 async function servidor() {
   const m = new Map(), dir = pasta();
   const loja = { get: async p => m.get(p) ?? null, put: async (p, v) => { m.set(p, v); }, list: async p => [...m.keys()].filter(k => k.startsWith(p)), del: async () => {}, sign: async () => 'u',
     upload: async (p, s) => { for await (const _ of s); m.set(p, 'arquivo'); } };
   const s = criar({ dir, loja, url: 'https://s.example' });
+  abertos.push(s);
   await new Promise(r => s.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${s.address().port}`;
   const post = (rota, corpo, headers = { 'x-painel': '1' }) => fetch(base + rota, { method: 'POST', headers, body: corpo instanceof Uint8Array ? corpo : JSON.stringify(corpo) });
@@ -60,7 +64,6 @@ async function servidor() {
 test('api: recusa POST sem cabecalho do painel', async () => {
   const x = await servidor();
   assert.equal((await x.post('/api/pedido', { cliente: 'A', titulo: 'x' }, {})).status, 403);
-  x.s.close();
 });
 test('api: final so sai pago; entrega grava na ficha e na pagina do cliente', async () => {
   const x = await servidor();
@@ -79,7 +82,6 @@ test('api: final so sai pago; entrega grava na ficha e na pagina do cliente', as
   assert.deepEqual(readdirSync(join(x.dir, 'tmp')), []);
   const pagina = await (await entrega(new Request(`https://s.example/p/${r.pedido.entregas[0].token}`), x.loja)).text();
   assert.ok(pagina.includes('Rig &lt;1&gt;') && pagina.includes('60.00') && !pagina.includes('segredo'));
-  x.s.close();
 });
 test('api: ref de upload nao escapa da pasta temporaria', async () => {
   const x = await servidor();
@@ -88,7 +90,6 @@ test('api: ref de upload nao escapa da pasta temporaria', async () => {
   const r = await x.post(`/api/pedido/${p.id}/entregar`, { tipo: 'previa', refs: ['../painel.json'] });
   assert.equal(r.status, 400);
   assert.equal(x.m.size, 0);
-  x.s.close();
 });
 test('recibo: escapa, nao e nota fiscal, horas so a pedido', () => {
   const e = { seq: 0, pedidos: [] };
@@ -98,4 +99,21 @@ test('recibo: escapa, nao e nota fiscal, horas so a pedido', () => {
   const sem = recibo(p, {}), com = recibo(p, { horas: true });
   assert.ok(sem.includes('&lt;b&gt;') && sem.includes('não é documento fiscal') && !sem.includes('segredo'));
   assert.ok(!sem.includes('1h 30min') && com.includes('1h 30min'));
+});
+test('api: pedido sem valor total nao libera final', async () => {
+  const x = await servidor();
+  const p = await (await x.post('/api/pedido', { cliente: 'A', titulo: 'x' })).json();
+  await x.post(`/api/pedido/${p.id}`, { email: 'a@ex.com', finalTransacao: 'F' });
+  const { ref } = await (await x.post('/api/upload?nome=a.zip', Buffer.from('a'))).json();
+  const r = await x.post(`/api/pedido/${p.id}/entregar`, { tipo: 'final', refs: [ref] });
+  assert.equal(r.status, 400);
+  assert.match((await r.json()).erro, /valor total/);
+  assert.equal(x.m.size, 0);
+});
+test('dados do vendedor saem no recibo', async () => {
+  const x = await servidor();
+  const p = await (await x.post('/api/pedido', { cliente: 'A', titulo: 'x' })).json();
+  await x.post('/api/vendedor', { nome: 'Fulano <x>', contato: 'f@ex.com', documento: '00.000' });
+  const html = await (await fetch(`${x.base}/recibo/${p.id}`)).text();
+  assert.ok(html.includes('Fulano &lt;x&gt;') && html.includes('f@ex.com') && html.includes('00.000'));
 });

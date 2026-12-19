@@ -60,6 +60,7 @@ dialog form{display:grid;gap:12px}
   <aside>
     <h1>Comissões</h1>
     <button class="forte" id="btnNovo">Novo pedido</button>
+    <button id="btnEu">Meus dados (recibo)</button>
     <input id="busca" type="search" placeholder="Buscar cliente ou pedido" aria-label="Buscar">
     <nav class="lista" id="lista"></nav>
     <div class="totais" id="totais"></div>
@@ -72,12 +73,17 @@ dialog form{display:grid;gap:12px}
   <label>Pedido<input name="titulo" required placeholder="Ex.: rig de personagem R15"></label>
   <div class="linha"><button class="forte">Criar</button><button type="button" onclick="dlg.close()">Cancelar</button></div>
 </form></dialog>
+<dialog id="dlgEu"><form method="dialog" id="formEu">
+  <h3>Meus dados no recibo</h3>
+  <label>Nome<input name="nome"></label><label>Contato<input name="contato"></label><label>CPF/CNPJ (opcional)<input name="documento"></label>
+  <div class="linha"><button class="forte">Salvar</button><button type="button" onclick="dlgEu.close()">Cancelar</button></div>
+</form></dialog>
 <div id="aviso" role="status"></div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const NOMES = { orcamento:'Orçamento', sinal:'Sinal pago', producao:'Em produção', previa:'Prévia enviada', pago:'Pago', entregue:'Entregue', cancelado:'Cancelado' };
-let pedidos = [], sel = 0, recebido = Date.now(), ultimoEmail = {};
+let vendedor = {}, pedidos = [], sel = 0, recebido = Date.now(), ultimoEmail = {};
 
 function aviso(texto, erro) {
   $('aviso').textContent = texto; $('aviso').className = erro ? 'erro' : '';
@@ -95,7 +101,7 @@ const tempo = s => [s / 3600, s % 3600 / 60, s % 60].map(n => String(Math.floor(
 const seg = p => p.segundos + (p.correndo ? (Date.now() - recebido) / 1000 : 0);
 
 async function carregar() {
-  ({ pedidos } = await api('/api/estado'));
+  ({ pedidos, vendedor } = await api('/api/estado'));
   recebido = Date.now();
   if (!atual()) sel = pedidos.at(-1)?.id ?? 0;
   lista(); ficha();
@@ -213,8 +219,9 @@ $('ficha').addEventListener('click', ev => {
       const arquivos = [...$('arquivos').files];
       if (!arquivos.length) return aviso('Escolha os arquivos primeiro.', true);
       let forcar = false;
-      if (acao === 'final' && p.pendente > 0) {
-        if (!confirm(`Ainda faltam ${dinheiro(p.moeda, p.pendente)}. Liberar os arquivos finais mesmo assim?`)) return;
+      if (acao === 'final' && (p.total <= 0 || p.pendente > 0)) {
+        const motivo = p.total <= 0 ? 'O valor total não foi definido.' : `Ainda faltam ${dinheiro(p.moeda, p.pendente)}.`;
+        if (!confirm(`${motivo} Liberar os arquivos finais mesmo assim?`)) return;
         forcar = true;
       }
       botao.disabled = true;
@@ -244,6 +251,11 @@ $('formNovo').addEventListener('submit', ev => {
     sel = p.id;
     await carregar();
   });
+});
+$('btnEu').addEventListener('click', () => { for (const c of $('formEu').elements) if (c.name) c.value = vendedor[c.name] ?? ''; $('dlgEu').showModal(); });
+$('formEu').addEventListener('submit', ev => {
+  const dados = Object.fromEntries(new FormData(ev.target));
+  naFila(async () => { vendedor = await api('/api/vendedor', dados); aviso('Salvo'); });
 });
 setInterval(() => { const p = atual(); if (p?.correndo) $('relogio').textContent = tempo(seg(p)); }, 1000);
 naFila(carregar);

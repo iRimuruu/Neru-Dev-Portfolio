@@ -1,5 +1,6 @@
 // Painel local: node painel/servidor.mjs  (só atende este computador)
 import http from 'node:http';
+import { exec } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -25,6 +26,7 @@ export function criar({ dir, loja, url }) {
   async function entregar(id, { tipo, refs, forcar }) {
     const p = achar(banco.ler(), id);
     if (!['previa', 'final'].includes(tipo)) throw new Error('Tipo de entrega inválido.');
+    if (tipo === 'final' && p.total <= 0 && !forcar) throw new Error('Defina o valor total antes da entrega final.');
     if (tipo === 'final' && pendente(p) > 0 && !forcar) throw new Error(`PAGAMENTO_PENDENTE: faltam ${p.moeda} ${pendente(p).toFixed(2)}.`);
     const transacao = tipo === 'final' ? p.finalTransacao || p.sinalTransacao : p.sinalTransacao || p.finalTransacao;
     if (!transacao) throw new Error('Preencha o ID da transação do PayPal.');
@@ -57,8 +59,8 @@ export function criar({ dir, loja, url }) {
       const [a, b, c, d] = u.pathname.split('/').filter(Boolean);
       if (req.method === 'GET') {
         if (!a) return enviar(200, readFileSync(HTML, 'utf8'), 'text/html');
-        if (a === 'api' && b === 'estado') return enviar(200, { pedidos: banco.ler().pedidos.map(vista), url });
-        if (a === 'recibo') return enviar(200, recibo(achar(banco.ler(), b), { horas: u.searchParams.get('horas') === '1' }), 'text/html');
+        if (a === 'api' && b === 'estado') { const e = banco.ler(); return enviar(200, { pedidos: e.pedidos.map(vista), vendedor: e.vendedor ?? {}, url }); }
+        if (a === 'recibo') { const e = banco.ler(); return enviar(200, recibo(achar(e, b), { horas: u.searchParams.get('horas') === '1', vendedor: e.vendedor }), 'text/html'); }
         if (a === 'comprovante') return enviar(200, await comprovante(dona(b, c).token, loja), 'text/html');
       }
       if (req.method === 'POST' && a === 'api') {
@@ -67,6 +69,12 @@ export function criar({ dir, loja, url }) {
           mkdirSync(pasta);
           await pipeline(req, createWriteStream(join(pasta, basename(u.searchParams.get('nome') || 'arquivo'))));
           return enviar(200, { ref });
+        }
+        if (b === 'vendedor') {
+          const corpo = await json(req), e = banco.ler();
+          e.vendedor = Object.fromEntries(['nome', 'contato', 'documento'].map(k => [k, String(corpo[k] ?? '').trim()]));
+          banco.salvar(e);
+          return enviar(200, e.vendedor);
         }
         if (b === 'pedido') {
           const corpo = await json(req);
@@ -86,7 +94,7 @@ export function criar({ dir, loja, url }) {
       }
       enviar(404, { erro: 'Não encontrado.' });
     } catch (e) {
-      enviar(400, { erro: e.message });
+      enviar(400, { erro: /No blob credentials/.test(e.message) ? 'Falta o arquivo .env com BLOB_READ_WRITE_TOKEN (veja o README).' : e.message });
     }
   });
 }
@@ -96,5 +104,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (existsSync(join(dir, '.env'))) process.loadEnvFile(join(dir, '.env'));
   const { loja } = await import('../api/_lib/blob.mjs');
   criar({ dir, loja, url: process.env.ENTREGA_URL ?? 'https://nerudev.vercel.app' })
-    .listen(4590, '127.0.0.1', () => console.log('Painel em http://localhost:4590  (feche esta janela para desligar)'));
+    .listen(4590, '127.0.0.1', () => {
+      console.log('Painel em http://localhost:4590  (feche esta janela para desligar)');
+      // Abre o navegador só depois de o painel estar no ar.
+      if (process.argv.includes('--abrir')) exec('start "" http://localhost:4590');
+    });
 }

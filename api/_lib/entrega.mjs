@@ -13,7 +13,7 @@ const resposta = (status, corpo) => new Response(
 function ficha(r) {
   if (!r) return '';
   const linha = (nome, v, pago) => `<li>${nome}: ${esc(r.moeda)} ${Number(v).toFixed(2)} · ${pago ? 'pago / paid' : 'pendente / pending'}</li>`;
-  return `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Entrega final / Final delivery' : 'Prévia / Preview'}</p><ul>${linha('Sinal / Upfront', r.sinal, r.sinalPago)}${linha('Final', r.final, r.finalPago)}</ul>`;
+  return `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Entrega final / Final delivery' : 'Prévia / Preview'} · situação na data desta entrega / status on the delivery date</p><ul>${linha('Sinal / Upfront', r.sinal, r.sinalPago)}${linha('Final', r.final, r.finalPago)}</ul>`;
 }
 const nada = () => resposta(404, '<p>Pedido não encontrado. / Order not found.</p>');
 
