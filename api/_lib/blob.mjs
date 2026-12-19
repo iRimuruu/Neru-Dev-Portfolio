@@ -6,8 +6,8 @@ export const loja = {
     const r = await get(caminho, { access });
     return r?.statusCode === 200 ? new Response(r.stream).text() : null;
   },
-  put: (caminho, texto) => put(caminho, texto, { access, contentType: 'application/json' }),
-  upload: (caminho, corpo) => put(caminho, corpo, { access, multipart: true }),
+  put: (caminho, texto) => put(caminho, texto, { access, addRandomSuffix: false, contentType: 'application/json' }),
+  upload: (caminho, corpo) => put(caminho, corpo, { access, addRandomSuffix: false, multipart: true }),
   async list(prefix) {
     const caminhos = [];
     let cursor;

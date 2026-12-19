@@ -27,8 +27,9 @@ export async function novoPedido({ arquivos, cliente, email, transacao }, loja, 
   const prontos = [];
   for (const [i, { local, tamanho }] of infos.entries()) {
     const nome = basename(local);
-    // O SDK monta a URL sem codificar o nome.
-    const caminho = `arquivos/${token}/${i + 1}/${nome.replace(/[#?%\\]/g, '_')}`;
+    // O SDK monta a URL sem codificar o nome: só ASCII seguro. O nome original fica no pedido.
+    const seguro = nome.normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\w.-]/g, '_');
+    const caminho = `arquivos/${token}/${i + 1}/${seguro}`;
     const hash = await sha256(local);
     await loja.upload(caminho, createReadStream(local));
     prontos.push({ nome, caminho, tamanho, sha256: hash });

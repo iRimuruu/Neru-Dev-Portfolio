@@ -61,5 +61,13 @@ test('nome com # ? % nao quebra o endereco do arquivo', async () => {
   const local = join(dir, 'v#2 100%.zip');
   writeFileSync(local, 'abc');
   const { token } = await novoPedido({ ...dados, arquivos: [local] }, s, 'u');
-  assert.equal(s.enviados[0], `arquivos/${token}/1/v_2 100_.zip`);
+  assert.equal(s.enviados[0], `arquivos/${token}/1/v_2_100_.zip`);
+});
+test('pathname no Blob e so ASCII; nome original preservado', async () => {
+  const s = loja();
+  const local = join(dir, 'animação final ✓.zip');
+  writeFileSync(local, 'abc');
+  const { token } = await novoPedido({ ...dados, arquivos: [local] }, s, 'u');
+  assert.equal(s.enviados[0], `arquivos/${token}/1/animacao_final__.zip`);
+  assert.equal(JSON.parse(s.m.get(`pedidos/${token}.json`)).arquivos[0].nome, 'animação final ✓.zip');
 });
