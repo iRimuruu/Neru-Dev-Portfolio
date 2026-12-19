@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "NeruDev portfolio — static site, no build step.",
   "scripts": {
-    "sync": "py sync_artstation.py"
+    "sync": "py sync_artstation.py",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
 }
