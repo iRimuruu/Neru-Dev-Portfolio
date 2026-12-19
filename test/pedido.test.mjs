@@ -56,3 +56,10 @@ test('comprovante traz pedido, hashes e eventos', async () => {
     assert.ok(html.includes(t), t);
   await assert.rejects(comprovante('nao-existe', s));
 });
+test('nome com # ? % nao quebra o endereco do arquivo', async () => {
+  const s = loja();
+  const local = join(dir, 'v#2 100%.zip');
+  writeFileSync(local, 'abc');
+  const { token } = await novoPedido({ ...dados, arquivos: [local] }, s, 'u');
+  assert.equal(s.enviados[0], `arquivos/${token}/1/v_2 100_.zip`);
+});
