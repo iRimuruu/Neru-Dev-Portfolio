@@ -33,10 +33,11 @@ export function criar({ dir, loja, url }) {
     const pastas = (refs ?? []).map(r => { if (!/^[0-9a-f-]{36}$/.test(r)) throw new Error('Arquivo inválido.'); return join(tmp, r); });
     const arquivos = pastas.map(d => join(d, readdirSync(d)[0]));
     const resumo = { titulo: p.titulo, tipo, moeda: p.moeda, total: p.total, sinal: p.sinalValor, sinalPago: !!p.sinalPagoEm, final: valorFinal(p), finalPago: !!p.finalPagoEm };
-    const r = await novoPedido({ arquivos, cliente: p.cliente, email: p.email, transacao, resumo }, loja, url);
+    const { nome, contato } = banco.ler().vendedor ?? {};
+    const r = await novoPedido({ arquivos, cliente: p.cliente, email: p.email, transacao, resumo, vendedor: { nome, contato } }, loja, url);
     const pedido = mudar(e => {
       const atual = achar(e, id);
-      atual.entregas.push({ token: r.token, tipo, transacao, data: new Date().toISOString(), arquivos: r.arquivos.map(({ nome, tamanho, sha256 }) => ({ nome, tamanho, sha256 })) });
+      atual.entregas.push({ token: r.token, prova: r.prova, tipo, transacao, data: new Date().toISOString(), arquivos: r.arquivos.map(({ nome, tamanho, sha256 }) => ({ nome, tamanho, sha256 })) });
       if (atual.status !== 'cancelado') atual.status = tipo === 'final' ? 'entregue' : 'previa';
       return atual;
     });

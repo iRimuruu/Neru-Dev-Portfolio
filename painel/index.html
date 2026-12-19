@@ -138,6 +138,7 @@ function ficha() {
     <small>${e.arquivos.map(a => esc(a.nome)).join(', ')}</small>
     <div class="linha"><a href="/comprovante/${p.id}/${e.token}" target="_blank">Comprovante de acesso</a>
     <button data-acao="copiar" data-token="${e.token}">Copiar link</button>
+    ${e.prova ? `<button data-acao="prova" data-token="${e.token}">Copiar link para o PayPal</button>` : ''}
     ${e.apagado ? '' : `<button data-acao="apagar" data-token="${e.token}">Liberar espaço</button>`}</div></div>`).join('');
   $('ficha').innerHTML = `
   <div class="topo"><div><h2>${esc(p.cliente)}</h2><div>#${p.id} · ${esc(p.titulo)}</div></div>
@@ -207,6 +208,7 @@ $('ficha').addEventListener('click', ev => {
     if (acao === 'iniciar' || acao === 'pausar') await mandar(id, '/timer', { acao });
     else if (acao === 'ajustar') await mandar(id, '/ajuste', { minutos: $('minutos').value });
     else if (acao === 'copiar') { await navigator.clipboard.writeText(`${await api('/api/estado').then(e => e.url)}/p/${token}`); return aviso('Link copiado'); }
+    else if (acao === 'prova') { await navigator.clipboard.writeText(pedidos.find(x => String(x.id) === String(id)).entregas.find(x => x.token === token).prova); return aviso('Link do comprovante copiado. Não envie ao cliente.'); }
     else if (acao === 'email') { await navigator.clipboard.writeText(ultimoEmail[id]); return aviso('Texto copiado'); }
     else if (acao === 'apagar') {
       if (!confirm('Apagar os arquivos desta entrega do servidor? Não tem volta e o cliente não baixa mais.')) return;

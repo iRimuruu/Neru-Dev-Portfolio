@@ -76,3 +76,40 @@ test('pedido apagado: nao oferece download nem registra baixou', async () => {
   assert.equal((await entrega(req('POST', { arquivo: '0', aceito: 'sim' }), s)).status, 410);
   assert.ok(!tipos(s).includes('baixou'));
 });
+
+const CURTO = 'c'.repeat(22), CHAVE = 'k'.repeat(22);
+function lojaCurta() {
+  const s = loja();
+  s.dados.set(`pedidos/${CURTO}.json`, JSON.stringify({ cliente: 'Zed Cliente', transacao: 'TX2', email: 'z@ex.com', criado: '2026-12-19T00:00:00.000Z', chave: CHAVE,
+    vendedor: { nome: 'Vend <x>', contato: 'v@ex.com' }, resumo: { titulo: 'Rig secreto', tipo: 'final', moeda: 'USD', sinal: 40, sinalPago: true, final: 60, finalPago: true },
+    arquivos: [{ nome: 'a.zip', caminho: 'arquivos/c/1/a.zip', tamanho: 3, sha256: 'abc' }] }));
+  s.list = async p => [...s.dados.keys()].filter(k => k.startsWith(p));
+  return s;
+}
+const ver = (caminho, ua = 'UA') => new Request(`https://s.example${caminho}`, { headers: { 'user-agent': ua } });
+
+test('link curto abre a pagina', async () => {
+  assert.equal((await entrega(ver(`/p/${CURTO}`), lojaCurta())).status, 200);
+});
+test('robo de previa: cartao sem dados do cliente e sem registro', async () => {
+  const s = lojaCurta();
+  const html = await (await entrega(ver(`/p/${CURTO}`, 'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)'), s)).text();
+  assert.deepEqual(tipos(s), []);
+  assert.ok(html.includes('og:title') && html.includes('https://nerudev.vercel.app/assets/og-banner.png'));
+  assert.ok(!html.includes('Zed') && !html.includes('Rig secreto') && !html.includes('<form'));
+});
+test('comprovante online: exige a chave, mostra o registro e nao registra', async () => {
+  const s = lojaCurta();
+  await entrega(ver(`/p/${CURTO}`), s);
+  for (const c of [`/c/${CURTO}/${'x'.repeat(22)}`, `/c/${CURTO}/curta`, `/c/${CURTO}`])
+    assert.equal((await entrega(ver(c), s)).status, 404, c);
+  for (const c of [`/c/${CURTO}/${CHAVE}`, `/api/entrega?token=${CURTO}&chave=${CHAVE}`]) {
+    const r = await entrega(ver(c), s);
+    const html = await r.text();
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get('cache-control'), 'no-store');
+    assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+    for (const t of ['noindex', 'TX2', 'z@ex.com', 'Vend &lt;x&gt;', 'v@ex.com', 'Rig secreto', 'USD 60.00', 'abriu a página']) assert.ok(html.includes(t), t);
+  }
+  assert.deepEqual(tipos(s), ['abriu']);
+});

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, truncateSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, truncateSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { novoPedido, comprovante, apagar, listar } from '../cli/pedido.mjs';
@@ -9,6 +9,8 @@ const dir = mkdtempSync(join(tmpdir(), 'ent-'));
 const arq = join(dir, 'a.zip');
 writeFileSync(arq, 'abc');
 const dados = { cliente: "O'Brien <x>", email: 'c@ex.com', transacao: 'TX9' };
+// Um dos testes cria um arquivo de 1 GB: sem isto ele se acumula no disco.
+process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
 function loja() {
   const m = new Map(), enviados = [], apagados = [];
   return {
@@ -25,7 +27,10 @@ test('cria pedido com hash e texto de e-mail', async () => {
   const s = loja();
   const r = await novoPedido({ ...dados, arquivos: [arq, arq] }, s, 'https://s.example');
   const p = JSON.parse(s.m.get(`pedidos/${r.token}.json`));
-  assert.match(r.token, /^[\w-]{43}$/);
+  assert.match(r.token, /^[\w-]{22}$/);
+  assert.match(p.chave, /^[\w-]{22}$/);
+  assert.equal(r.prova, `https://s.example/c/${r.token}/${p.chave}`);
+  assert.ok(!r.email.includes(p.chave));
   assert.equal(p.arquivos[0].sha256, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
   assert.deepEqual(s.enviados, [`arquivos/${r.token}/1/a.zip`, `arquivos/${r.token}/2/a.zip`]);
   assert.equal(p.cliente, "O'Brien <x>");

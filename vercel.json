@@ -39,6 +39,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/c/:token/:chave", "destination": "/api/entrega?token=:token&chave=:chave" },
     {
       "source": "/p/:token",
       "destination": "/api/entrega?token=:token"

@@ -76,6 +76,7 @@ test('api: final so sai pago; entrega grava na ficha e na pagina do cliente', as
   await x.post(`/api/pedido/${p.id}`, { finalPagoEm: '2026-12-19' });
   const r = await (await x.post(`/api/pedido/${p.id}/entregar`, { tipo: 'final', refs: [ref] })).json();
   assert.ok(r.email.includes('https://s.example/p/'));
+  assert.match(r.pedido.entregas[0].prova, /^https:\/\/s\.example\/c\//);
   assert.equal(r.pedido.status, 'entregue');
   assert.equal(r.pedido.entregas[0].transacao, 'F1');
   assert.equal(r.pedido.entregas[0].arquivos[0].nome, 'rig.zip');
