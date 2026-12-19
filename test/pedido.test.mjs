@@ -58,7 +58,7 @@ test('comprovante traz pedido, hashes e eventos', async () => {
   const { token } = await novoPedido({ ...dados, arquivos: [arq] }, s, 'u');
   s.m.set(`eventos/${token}/2.json`, JSON.stringify({ quando: '2026-12-19T15:00:00.000Z', tipos: ['aceitou', 'baixou'], ip: '203.0.113.9', pais: 'BR', navegador: 'UA', arquivo: 'a.zip' }));
   const html = await comprovante(token, s);
-  for (const t of ['O&#39;Brien &lt;x&gt;', 'TX9', 'c@ex.com', 'ba7816bf', '203.0.113.9', '2026-12-19T15:00:00.000Z', '12:00:00', 'download iniciado', 'verificadores automáticos'])
+  for (const t of ['O&#39;Brien &lt;x&gt;', 'TX9', 'c@ex.com', 'ba7816bf', '203.0.113.9', '2026-12-19T15:00:00.000Z', '12:00:00', 'download started', 'automated email scanners'])
     assert.ok(html.includes(t), t);
   await assert.rejects(comprovante('nao-existe', s));
 });
@@ -86,7 +86,7 @@ test('apagar remove so os arquivos; pedido e registros ficam', async () => {
   assert.deepEqual(s.apagados, [`arquivos/${token}/1/a.zip`, `arquivos/${token}/2/a.zip`]);
   assert.ok(JSON.parse(s.m.get(`pedidos/${token}.json`)).apagado);
   assert.ok(s.m.has(`eventos/${token}/1.json`));
-  assert.ok((await comprovante(token, s)).includes('Arquivos removidos do servidor'));
+  assert.ok((await comprovante(token, s)).includes('Files removed from the server'));
 });
 test('apagar recusa pedido nao baixado, salvo --forcar', async () => {
   const s = loja();

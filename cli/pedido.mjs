@@ -42,13 +42,13 @@ export async function novoPedido({ arquivos, cliente, email, transacao, resumo, 
   // O pedido é gravado por último: nunca aponta para arquivo que não subiu.
   await loja.put(`pedidos/${token}.json`, JSON.stringify({ cliente, email, transacao, criado: new Date().toISOString(), arquivos: prontos, resumo, chave, vendedor }));
 
-  const texto = `Para: ${email}
-Assunto: Entrega do pedido / Order delivery (PayPal ${transacao})
+  const texto = `To: ${email}
+Subject: Order delivery (PayPal ${transacao})
 
-Olá ${cliente}, seus arquivos estão em / Your files are here:
+Hi ${cliente}, your files are here:
 ${url}/p/${token}
 
-Arquivos / Files (SHA-256):
+Files (SHA-256):
 ${prontos.map(a => `- ${a.nome}  ${a.sha256}`).join('\n')}
 `;
   return { token, email: texto, arquivos: prontos, prova: `${url}/c/${token}/${chave}` };

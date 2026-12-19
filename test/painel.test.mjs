@@ -98,7 +98,7 @@ test('recibo: escapa, nao e nota fiscal, horas so a pedido', () => {
   atualizar(p, { total: '50', notas: 'segredo' });
   ajustar(p, 90, t(0));
   const sem = recibo(p, {}), com = recibo(p, { horas: true });
-  assert.ok(sem.includes('&lt;b&gt;') && sem.includes('não é documento fiscal') && !sem.includes('segredo'));
+  assert.ok(sem.includes('&lt;b&gt;') && sem.includes('not a tax invoice') && !sem.includes('segredo'));
   assert.ok(!sem.includes('1h 30min') && com.includes('1h 30min'));
 });
 test('api: pedido sem valor total nao libera final', async () => {

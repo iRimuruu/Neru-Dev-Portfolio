@@ -109,7 +109,7 @@ test('comprovante online: exige a chave, mostra o registro e nao registra', asyn
     assert.equal(r.status, 200);
     assert.equal(r.headers.get('cache-control'), 'no-store');
     assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
-    for (const t of ['noindex', 'TX2', 'z@ex.com', 'Vend &lt;x&gt;', 'v@ex.com', 'Rig secreto', 'USD 60.00', 'abriu a página']) assert.ok(html.includes(t), t);
+    for (const t of ['noindex', 'TX2', 'z@ex.com', 'Vend &lt;x&gt;', 'v@ex.com', 'Rig secreto', 'USD 60.00', 'opened the page']) assert.ok(html.includes(t), t);
   }
   assert.deepEqual(tipos(s), ['abriu']);
 });
