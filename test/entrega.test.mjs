@@ -141,7 +141,8 @@ test('termos gravados no pedido aparecem na pagina e no comprovante, com escopo 
   Object.assign(p.resumo, { escopo: '12 animations <R6>', sinalTx: 'UP1', sinalData: '2026-12-01', finalTx: 'FIN1', finalData: '2026-12-19', aprovacao: 'I approve <ok>' });
   s.dados.set(chave, JSON.stringify(p));
   const pagina = await (await entrega(ver(`/p/${CURTO}`), s)).text();
-  assert.ok(pagina.includes('No refunds &lt;after&gt; delivery.') && !pagina.includes('12 animations'));
+  for (const t of ['No refunds &lt;after&gt; delivery.', '12 animations &lt;R6&gt;', 'PayPal UP1', 'PayPal FIN1', '2026-12-19', 'Total: USD 100.00']) assert.ok(pagina.includes(t), t);
+  assert.ok(!pagina.includes('I approve'));
   await enviar(s, aceite);
   await enviar(s, { confirmar: 'sim' });
   const prova = await (await entrega(ver(`/c/${CURTO}/${CHAVE}`), s)).text();

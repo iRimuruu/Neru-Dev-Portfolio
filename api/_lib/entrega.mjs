@@ -22,8 +22,7 @@ const resposta = (status, corpo) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
 function ficha(r) {
   if (!r) return '';
-  const linha = (nome, v, pago) => `<li>${nome}: ${esc(r.moeda)} ${Number(v).toFixed(2)} · ${pago ? 'paid' : 'pending'}</li>`;
-  return `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'} · status on the delivery date</p><ul>${linha('Upfront', r.sinal, r.sinalPago)}${linha('Final', r.final, r.finalPago)}</ul>`;
+  return `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'} · status on the delivery date</p>${r.escopo ? `<p style="white-space:pre-wrap">${esc(r.escopo)}</p>` : ''}<ul>${pagamento('Upfront', r, r.sinal, r.sinalPago, r.sinalTx, r.sinalData)}${pagamento('Final', r, r.final, r.finalPago, r.finalTx, r.finalData)}<li>Total: ${esc(r.moeda)} ${(Number(r.sinal) + Number(r.final)).toFixed(2)}</li></ul>`;
 }
 const nada = () => resposta(404, '<p>Order not found.</p>');
 
