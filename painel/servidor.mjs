@@ -4,12 +4,13 @@ import { exec } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { basename, join } from 'node:path';
+import { basename, extname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { novoPedido, comprovante, apagar } from '../cli/pedido.mjs';
 import { abrir, novo, atualizar, achar, cronometro, ajustar, segundos, valorFinal, pendente } from './dados.mjs';
 import { recibo } from './recibo.mjs';
+import { criarProva, descartar, dossie, caminhoDe, IMAGENS } from './provas.mjs';
 
 const HTML = fileURLToPath(new URL('index.html', import.meta.url));
 
@@ -52,6 +53,12 @@ export function criar({ dir, loja, url }) {
     return e;
   };
 
+  const provaDe = (p, id) => {
+    const i = (p.provas ?? []).find(i => i.id === id);
+    if (!i) throw new Error('Prova não encontrada.');
+    return i;
+  };
+
   return http.createServer(async (req, res) => {
     const enviar = (status, corpo, tipo = 'application/json') => res.writeHead(status, { 'content-type': `${tipo}; charset=utf-8`, 'cache-control': 'no-store' }).end(tipo === 'application/json' ? JSON.stringify(corpo) : corpo);
     try {
@@ -63,6 +70,14 @@ export function criar({ dir, loja, url }) {
         if (!a) return enviar(200, readFileSync(HTML, 'utf8'), 'text/html');
         if (a === 'api' && b === 'estado') { const e = banco.ler(); return enviar(200, { pedidos: e.pedidos.map(vista), vendedor: e.vendedor ?? {}, url }); }
         if (a === 'recibo') { const e = banco.ler(); return enviar(200, recibo(achar(e, b), { horas: u.searchParams.get('horas') === '1', vendedor: e.vendedor }), 'text/html'); }
+        if (a === 'dossie') { const e = banco.ler(); return enviar(200, await dossie(dir, achar(e, b), e.vendedor, loja), 'text/html'); }
+        if (a === 'prova') {
+          const p = achar(banco.ler(), b), i = provaDe(p, c);
+          if (!i.arquivo) throw new Error('Essa prova não tem arquivo.');
+          // Só imagem abre no navegador; o resto é baixado, para nada rodar na origem do painel.
+          const tipo = IMAGENS[extname(i.arquivo.nome).toLowerCase()];
+          return res.writeHead(200, { 'content-type': tipo ?? 'application/octet-stream', 'content-disposition': tipo ? 'inline' : 'attachment', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' }).end(readFileSync(caminhoDe(dir, p, i)));
+        }
         if (a === 'comprovante') return enviar(200, await comprovante(dona(b, c).token, loja), 'text/html');
       }
       if (req.method === 'POST' && a === 'api') {
@@ -85,6 +100,17 @@ export function criar({ dir, loja, url }) {
           if (d === 'timer') return enviar(200, mudar(e => cronometro(e, c, corpo.acao)));
           if (d === 'ajuste') return enviar(200, mudar(e => ajustar(achar(e, c), corpo.minutos)));
           if (d === 'entregar') return enviar(200, await entregar(c, corpo));
+          if (d === 'prova') {
+            const { id } = achar(banco.ler(), c);
+            const prova = await criarProva(dir, tmp, id, corpo);
+            return enviar(200, mudar(e => { const p = achar(e, c); (p.provas ??= []).push(prova); return p; }));
+          }
+          if (d === 'prova-remover') return enviar(200, mudar(e => {
+            const p = achar(e, c), i = provaDe(p, corpo.prova);
+            descartar(dir, p, i);
+            p.provas = p.provas.filter(x => x !== i);
+            return p;
+          }));
           if (d === 'apagar') {
             const { token } = dona(c, corpo.token);
             mkdirSync(join(dir, 'comprovantes'), { recursive: true });

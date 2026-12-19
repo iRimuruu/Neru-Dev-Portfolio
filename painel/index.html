@@ -130,6 +130,33 @@ function calculos() {
   $('porHora').textContent = h > 0.1 && p.total ? `${dinheiro(p.moeda, p.total / h)} por hora` : '';
 }
 
+const CATEGORIAS = {
+  pedido: ['Pedido', 'Mensagem em que o cliente pediu o trabalho e aceitou preço e regras.'],
+  atendimento: ['Atendimento', 'Conversas sobre andamento, dúvidas e ajustes.'],
+  pagamento: ['Pagamento', 'Print da transação no PayPal (sem mostrar seu saldo).'],
+  aprovacao: ['Aprovação', 'O cliente aprovando a prévia por escrito.'],
+  entrega: ['Entrega', 'E-mail enviado, com data e destinatário. O registro de acesso já entra sozinho.'],
+  confirmacao: ['Confirmação', 'O cliente dizendo que recebeu e que funciona.'],
+  uso: ['Uso', 'O trabalho aparecendo no jogo, vídeo ou canal do cliente.'],
+};
+let colado = null;
+
+function secaoProvas(p) {
+  const provas = p.provas ?? [];
+  const resumo = Object.entries(CATEGORIAS).map(([k, [nome, dica]]) => { const n = provas.filter(i => i.categoria === k).length; return `<span class="${n ? 'pago' : 'falta'}" title="${dica}">${n ? '✔' : '✖'} ${nome}${n ? ` (${n})` : ''}</span>`; }).join('');
+  const itens = provas.map(i => `<div class="entrega"><strong>${CATEGORIAS[i.categoria][0]}</strong> · ${esc(i.data || i.adicionada.slice(0, 10))} ${esc(i.descricao)}
+    ${i.texto ? `<pre>${esc(i.texto)}</pre>` : ''}<div class="linha">${i.arquivo ? `<a href="/prova/${p.id}/${i.id}" target="_blank">${esc(i.arquivo.nome)}</a>` : ''}${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noreferrer">Abrir origem</a>` : ''}<button data-acao="tirarProva" data-prova="${i.id}">Remover</button></div></div>`).join('');
+  return `<section class="largo"><h3>Provas</h3><div class="linha" style="margin-bottom:12px">${resumo}</div>
+    <div class="campos"><label>Categoria<select id="pCat">${Object.entries(CATEGORIAS).map(([k, [nome]]) => `<option value="${k}">${nome}</option>`).join('')}</select></label>
+    <label>Data do fato<input id="pData" type="date"></label>
+    <label class="largo">Descrição curta (em inglês)<input id="pDesc"></label>
+    <label class="largo">Texto copiado (Discord, e-mail)<textarea id="pTexto"></textarea></label>
+    <label class="largo">Link da mensagem<input id="pLink" type="url" placeholder="https://discord.com/channels/..."></label>
+    <label class="largo">Arquivo ou print (também aceita Ctrl+V)<input id="pArq" type="file"></label></div>
+    <div class="linha" style="margin-top:12px"><button class="forte" data-acao="addProva">Adicionar prova</button><a href="/dossie/${p.id}" target="_blank">Gerar dossiê</a></div>
+    <small>Para PDF: Ctrl+P na página do dossiê. Corte dos prints o que não for deste pedido.</small>${itens}</section>`;
+}
+
 function ficha() {
   const p = atual();
   if (!p) { $('ficha').innerHTML = '<h2 class="grande">Comece por um pedido</h2><p>Use “Novo pedido” para abrir a primeira ficha.</p>'; return; }
@@ -172,6 +199,7 @@ function ficha() {
       <small>A prévia vai como o arquivo está: coloque a marca d'água antes.</small>
       ${ultimoEmail[p.id] ? `<p>Envie este texto para o e-mail do PayPal:</p><pre>${esc(ultimoEmail[p.id])}</pre><button data-acao="email">Copiar texto</button>` : ''}
       ${entregas}</section>
+    ${secaoProvas(p)}
     <section class="largo"><h3>Recibo</h3><div class="linha"><a href="/recibo/${p.id}" target="_blank">Abrir recibo</a><a href="/recibo/${p.id}?horas=1" target="_blank">Abrir com horas trabalhadas</a></div><small>Para PDF: Ctrl+P na página do recibo. Não é nota fiscal.</small></section>
   </div>`;
   calculos();
@@ -210,6 +238,17 @@ $('ficha').addEventListener('click', ev => {
     else if (acao === 'ajustar') await mandar(id, '/ajuste', { minutos: $('minutos').value });
     else if (acao === 'copiar') { await navigator.clipboard.writeText(`${await api('/api/estado').then(e => e.url)}/p/${token}`); return aviso('Link copiado'); }
     else if (acao === 'prova') { await navigator.clipboard.writeText(pedidos.find(x => String(x.id) === String(id)).entregas.find(x => x.token === token).prova); return aviso('Link do comprovante copiado. Não envie ao cliente.'); }
+    else if (acao === 'addProva') {
+      const arquivo = $('pArq').files[0] ?? colado;
+      const ref = arquivo && (await api(`/api/upload?nome=${encodeURIComponent(arquivo.name)}`, arquivo, true)).ref;
+      await mandar(id, '/prova', { categoria: $('pCat').value, data: $('pData').value, descricao: $('pDesc').value, texto: $('pTexto').value, link: $('pLink').value, ref });
+      colado = null;
+      aviso('Prova adicionada');
+    }
+    else if (acao === 'tirarProva') {
+      if (!confirm('Remover esta prova? O arquivo vai para a pasta provas\\lixeira.')) return;
+      await mandar(id, '/prova-remover', { prova: botao.dataset.prova });
+    }
     else if (acao === 'email') { await navigator.clipboard.writeText(ultimoEmail[id]); return aviso('Texto copiado'); }
     else if (acao === 'apagar') {
       if (!confirm('Apagar os arquivos desta entrega do servidor? Não tem volta e o cliente não baixa mais.')) return;
@@ -241,9 +280,17 @@ $('ficha').addEventListener('click', ev => {
   });
 });
 
+document.addEventListener('paste', ev => {
+  const arquivo = ev.clipboardData?.files[0];
+  if (!arquivo || !$('pArq')) return;
+  ev.preventDefault();
+  colado = arquivo;
+  $('pArq').value = '';
+  aviso(`Print colado: clique em “Adicionar prova”.`);
+});
 $('lista').addEventListener('click', ev => {
   const b = ev.target.closest('[data-id]');
-  if (b) { sel = Number(b.dataset.id); lista(); ficha(); }
+  if (b) { colado = null; sel = Number(b.dataset.id); lista(); ficha(); }
 });
 $('busca').addEventListener('input', lista);
 $('btnNovo').addEventListener('click', () => { $('formNovo').reset(); $('dlg').showModal(); });
