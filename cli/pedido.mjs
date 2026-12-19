@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { comprovante, eventosDe, TOKEN } from '../api/_lib/entrega.mjs';
+import { comprovante, eventosDe, politica, TOKEN } from '../api/_lib/entrega.mjs';
 
 export { comprovante };
 
@@ -39,14 +39,18 @@ export async function novoPedido({ arquivos, cliente, email, transacao, resumo, 
     await loja.upload(caminho, createReadStream(local));
     prontos.push({ nome, caminho, tamanho, sha256: hash });
   }
+  const termos = politica(resumo?.revisoesMax);
   // O pedido é gravado por último: nunca aponta para arquivo que não subiu.
-  await loja.put(`pedidos/${token}.json`, JSON.stringify({ cliente, email, transacao, criado: new Date().toISOString(), arquivos: prontos, resumo, chave, vendedor }));
+  await loja.put(`pedidos/${token}.json`, JSON.stringify({ cliente, email, transacao, criado: new Date().toISOString(), arquivos: prontos, resumo, chave, vendedor, termos }));
 
   const texto = `To: ${email}
 Subject: Order delivery (PayPal ${transacao})
 
 Hi ${cliente}, your files are here:
 ${url}/p/${token}
+
+Terms:
+${termos.map(t => `- ${t}`).join('\n')}
 
 Files (SHA-256):
 ${prontos.map(a => `- ${a.nome}  ${a.sha256}`).join('\n')}

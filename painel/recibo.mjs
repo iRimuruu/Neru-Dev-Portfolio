@@ -1,4 +1,4 @@
-import { esc, quando } from '../api/_lib/entrega.mjs';
+import { esc, quando, politica } from '../api/_lib/entrega.mjs';
 import { segundos, valorFinal, pendente } from './dados.mjs';
 
 export function recibo(p, { horas, vendedor = {} } = {}) {
@@ -12,5 +12,6 @@ export function recibo(p, { horas, vendedor = {} } = {}) {
 <h2>Scope</h2><p style="white-space:pre-wrap">${esc(p.descricao)}</p>
 <h2>Payments</h2><table>${pag('Upfront', p.sinalValor, p.sinalTransacao, p.sinalPagoEm)}${pag('Final', valorFinal(p), p.finalTransacao, p.finalPagoEm)}<tr><td><strong>Total</strong></td><td><strong>${$(p.total)}</strong></td><td colspan="2">Outstanding: ${$(pendente(p))}</td></tr></table>
 ${horas ? `<p>Time worked: ${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}min · Revisions: ${p.revisoes}</p>` : ''}
+<h2>Terms</h2><ul>${politica(p.revisoesMax).slice(0, -1).map(t => `<li>${t}</li>`).join('')}</ul>
 <h2>Deliveries</h2>${entregas || '<p>None yet</p>'}`;
 }

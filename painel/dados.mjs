@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFil
 import { join } from 'node:path';
 
 export const STATUS = ['orcamento', 'sinal', 'producao', 'previa', 'pago', 'entregue', 'cancelado'];
-const TEXTOS = ['cliente', 'titulo', 'email', 'discord', 'tipo', 'descricao', 'prazo', 'notas', 'sinalTransacao', 'sinalPagoEm', 'finalTransacao', 'finalPagoEm'];
+const TEXTOS = ['cliente', 'titulo', 'email', 'discord', 'tipo', 'descricao', 'prazo', 'notas', 'sinalTransacao', 'sinalPagoEm', 'finalTransacao', 'finalPagoEm', 'aprovacao'];
 const NUMEROS = ['total', 'sinalValor', 'revisoesMax', 'revisoes'];
 
 export function abrir(dir) {

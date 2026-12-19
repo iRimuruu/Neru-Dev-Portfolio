@@ -106,3 +106,9 @@ test('listar mostra tamanho ocupado e se foi baixado', async () => {
   const [depois] = await listar(s);
   assert.deepEqual([depois.bytes, depois.baixado], [0, true]);
 });
+test('pedido grava os termos e o e-mail os leva ao cliente', async () => {
+  const s = loja();
+  const r = await novoPedido({ ...dados, arquivos: [arq], resumo: { revisoesMax: 3 } }, s, 'u');
+  const { termos } = JSON.parse(s.m.get(`pedidos/${r.token}.json`));
+  for (const t of ['Upfront payment is non-refundable.', 'No refunds after delivery of the final files.', 'Revisions included: 3.']) assert.ok(termos.includes(t) && r.email.includes(t), t);
+});

@@ -44,7 +44,7 @@ test('POST sem aceite nao entrega', async () => {
 });
 test('POST com aceite registra e redireciona', async () => {
   const s = loja();
-  const r = await entrega(req('POST', { arquivo: '0', aceito: 'sim' }), s);
+  const r = await entrega(req('POST', { arquivo: '0', aceito: 'sim', nome: 'N', email: 'n@ex.com' }), s);
   assert.equal(r.status, 303);
   assert.equal(r.headers.get('location'), 'https://blob.example/arquivos/x/1/a.zip?sig=1');
   const [e] = eventos(s);
@@ -65,7 +65,7 @@ test('arquivo inexistente no pedido: 404', async () => {
 test('sem registro nao ha entrega', async () => {
   const s = loja();
   s.put = async () => { throw new Error('cota'); };
-  await assert.rejects(entrega(req('POST', { arquivo: '0', aceito: 'sim' }), s));
+  await assert.rejects(entrega(req('POST', { arquivo: '0', aceito: 'sim', nome: 'N', email: 'n@ex.com' }), s));
 });
 test('pedido apagado: nao oferece download nem registra baixou', async () => {
   const s = loja();
@@ -73,7 +73,7 @@ test('pedido apagado: nao oferece download nem registra baixou', async () => {
   s.dados.set(chave, JSON.stringify({ ...JSON.parse(s.dados.get(chave)), apagado: '2026-12-19T00:00:00.000Z' }));
   const pagina = await entrega(req('GET'), s);
   assert.ok(!(await pagina.text()).includes('<form'));
-  assert.equal((await entrega(req('POST', { arquivo: '0', aceito: 'sim' }), s)).status, 410);
+  assert.equal((await entrega(req('POST', { arquivo: '0', aceito: 'sim', nome: 'N', email: 'n@ex.com' }), s)).status, 410);
   assert.ok(!tipos(s).includes('baixou'));
 });
 
@@ -112,4 +112,38 @@ test('comprovante online: exige a chave, mostra o registro e nao registra', asyn
     for (const t of ['noindex', 'TX2', 'z@ex.com', 'Vend &lt;x&gt;', 'v@ex.com', 'Rig secreto', 'USD 60.00', 'opened the page']) assert.ok(html.includes(t), t);
   }
   assert.deepEqual(tipos(s), ['abriu']);
+});
+
+const enviar = (s, corpo) => entrega(new Request(`https://s.example/p/${CURTO}`, { method: 'POST', headers: { 'user-agent': 'UA' }, body: new URLSearchParams(corpo) }), s);
+const aceite = { arquivo: '0', aceito: 'sim', nome: 'Zed <b>', email: 'Z@ex.com' };
+
+test('download pede nome e e-mail e registra se o e-mail confere', async () => {
+  const s = lojaCurta();
+  for (const falta of [{ nome: ' ' }, { email: 'nao-e-email' }])
+    assert.equal((await enviar(s, { ...aceite, ...falta })).status, 400);
+  assert.deepEqual(tipos(s), []);
+  assert.equal((await enviar(s, aceite)).status, 303);
+  assert.equal((await enviar(s, { ...aceite, email: 'outro@ex.com' })).status, 303);
+  assert.deepEqual(eventos(s).map(e => [e.nome, e.emailConfere]).sort(), [['Zed <b>', false], ['Zed <b>', true]]);
+});
+test('confirmacao de recebimento so depois do download', async () => {
+  const s = lojaCurta();
+  assert.equal((await enviar(s, { confirmar: 'sim' })).status, 400);
+  assert.deepEqual(tipos(s), []);
+  await enviar(s, aceite);
+  assert.equal((await enviar(s, { confirmar: 'sim' })).status, 200);
+  assert.ok(tipos(s).includes('confirmou'));
+});
+test('termos gravados no pedido aparecem na pagina e no comprovante, com escopo e pagamentos', async () => {
+  const s = lojaCurta();
+  const chave = `pedidos/${CURTO}.json`, p = JSON.parse(s.dados.get(chave));
+  p.termos = ['No refunds <after> delivery.'];
+  Object.assign(p.resumo, { escopo: '12 animations <R6>', sinalTx: 'UP1', sinalData: '2026-12-01', finalTx: 'FIN1', finalData: '2026-12-19', aprovacao: 'I approve <ok>' });
+  s.dados.set(chave, JSON.stringify(p));
+  const pagina = await (await entrega(ver(`/p/${CURTO}`), s)).text();
+  assert.ok(pagina.includes('No refunds &lt;after&gt; delivery.') && !pagina.includes('12 animations'));
+  await enviar(s, aceite);
+  await enviar(s, { confirmar: 'sim' });
+  const prova = await (await entrega(ver(`/c/${CURTO}/${CHAVE}`), s)).text();
+  for (const t of ['No refunds &lt;after&gt;', '12 animations &lt;R6&gt;', 'UP1', 'FIN1', '2026-12-01', 'I approve &lt;ok&gt;', 'Zed &lt;b&gt;', 'matches the order e-mail', 'confirmed the files were received']) assert.ok(prova.includes(t), t);
 });

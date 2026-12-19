@@ -150,7 +150,8 @@ function ficha() {
       ${campo(p, 'titulo', 'Pedido')}${campo(p, 'tipo', 'Tipo', 'list="tipos"')}
       <datalist id="tipos"><option>Animação<option>Rigging<option>Scripting<option>Modelagem<option>UI</datalist>
       ${campo(p, 'prazo', 'Prazo', 'type="date"')}${campo(p, 'revisoes', 'Revisões usadas', 'type="number" min="0"')}${campo(p, 'revisoesMax', 'Revisões incluídas', 'type="number" min="0"')}
-      <label class="largo">Escopo (aparece no recibo)<textarea name="descricao">${esc(p.descricao)}</textarea></label>
+      <label class="largo">Escopo (vai no recibo e no comprovante, em inglês)<textarea name="descricao">${esc(p.descricao)}</textarea></label>
+      <label class="largo">Aprovação da prévia (cole a resposta do cliente, com data; vai no comprovante)<textarea name="aprovacao">${esc(p.aprovacao)}</textarea></label>
       <label class="largo">Anotações (só você vê)<textarea name="notas">${esc(p.notas)}</textarea></label>
     </div></section>
     <section><h3>Tempo neste pedido</h3>

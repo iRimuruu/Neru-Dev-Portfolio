@@ -32,7 +32,8 @@ export function criar({ dir, loja, url }) {
     if (!transacao) throw new Error('Preencha o ID da transação do PayPal.');
     const pastas = (refs ?? []).map(r => { if (!/^[0-9a-f-]{36}$/.test(r)) throw new Error('Arquivo inválido.'); return join(tmp, r); });
     const arquivos = pastas.map(d => join(d, readdirSync(d)[0]));
-    const resumo = { titulo: p.titulo, tipo, moeda: p.moeda, total: p.total, sinal: p.sinalValor, sinalPago: !!p.sinalPagoEm, final: valorFinal(p), finalPago: !!p.finalPagoEm };
+    const resumo = { titulo: p.titulo, tipo, moeda: p.moeda, total: p.total, sinal: p.sinalValor, sinalPago: !!p.sinalPagoEm, final: valorFinal(p), finalPago: !!p.finalPagoEm,
+      escopo: p.descricao, sinalTx: p.sinalTransacao, sinalData: p.sinalPagoEm, finalTx: p.finalTransacao, finalData: p.finalPagoEm, aprovacao: p.aprovacao, revisoesMax: p.revisoesMax };
     const { nome, contato } = banco.ler().vendedor ?? {};
     const r = await novoPedido({ arquivos, cliente: p.cliente, email: p.email, transacao, resumo, vendedor: { nome, contato } }, loja, url);
     const pedido = mudar(e => {
