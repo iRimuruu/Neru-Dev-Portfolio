@@ -1,13 +1,15 @@
-import { get, put, list, issueSignedToken, presignUrl } from '@vercel/blob';
+import { get, put, list, del, issueSignedToken, presignUrl } from '@vercel/blob';
 
 const access = 'private';
 export const loja = {
   async get(caminho) {
-    const r = await get(caminho, { access });
+    // Sem cache: o comando apagar regrava o pedido.
+    const r = await get(caminho, { access, useCache: false });
     return r?.statusCode === 200 ? new Response(r.stream).text() : null;
   },
-  put: (caminho, texto) => put(caminho, texto, { access, addRandomSuffix: false, contentType: 'application/json' }),
+  put: (caminho, texto) => put(caminho, texto, { access, addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }),
   upload: (caminho, corpo) => put(caminho, corpo, { access, addRandomSuffix: false, multipart: true }),
+  del: caminhos => del(caminhos),
   async list(prefix) {
     const caminhos = [];
     let cursor;

@@ -3,16 +3,17 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, truncateSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { novoPedido, comprovante } from '../cli/pedido.mjs';
+import { novoPedido, comprovante, apagar, listar } from '../cli/pedido.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'ent-'));
 const arq = join(dir, 'a.zip');
 writeFileSync(arq, 'abc');
 const dados = { cliente: "O'Brien <x>", email: 'c@ex.com', transacao: 'TX9' };
 function loja() {
-  const m = new Map(), enviados = [];
+  const m = new Map(), enviados = [], apagados = [];
   return {
-    m, enviados,
+    m, enviados, apagados,
+    del: async caminhos => { apagados.push(...caminhos); },
     get: async p => m.get(p) ?? null,
     put: async (p, v) => { m.set(p, v); },
     list: async prefixo => [...m.keys()].filter(k => k.startsWith(prefixo)),
@@ -70,4 +71,33 @@ test('pathname no Blob e so ASCII; nome original preservado', async () => {
   const { token } = await novoPedido({ ...dados, arquivos: [local] }, s, 'u');
   assert.equal(s.enviados[0], `arquivos/${token}/1/animacao_final__.zip`);
   assert.equal(JSON.parse(s.m.get(`pedidos/${token}.json`)).arquivos[0].nome, 'animação final ✓.zip');
+});
+const baixou = (s, token) => s.m.set(`eventos/${token}/1.json`, JSON.stringify({ quando: '2026-12-19T15:00:00.000Z', tipos: ['aceitou', 'baixou'] }));
+test('apagar remove so os arquivos; pedido e registros ficam', async () => {
+  const s = loja();
+  const { token } = await novoPedido({ ...dados, arquivos: [arq, arq] }, s, 'u');
+  baixou(s, token);
+  await apagar(token, s);
+  assert.deepEqual(s.apagados, [`arquivos/${token}/1/a.zip`, `arquivos/${token}/2/a.zip`]);
+  assert.ok(JSON.parse(s.m.get(`pedidos/${token}.json`)).apagado);
+  assert.ok(s.m.has(`eventos/${token}/1.json`));
+  assert.ok((await comprovante(token, s)).includes('Arquivos removidos do servidor'));
+});
+test('apagar recusa pedido nao baixado, salvo --forcar', async () => {
+  const s = loja();
+  const { token } = await novoPedido({ ...dados, arquivos: [arq] }, s, 'u');
+  await assert.rejects(apagar(token, s), /--forcar/);
+  assert.equal(s.apagados.length, 0);
+  await apagar(token, s, { forcar: true });
+  assert.equal(s.apagados.length, 1);
+});
+test('listar mostra tamanho ocupado e se foi baixado', async () => {
+  const s = loja();
+  const { token } = await novoPedido({ ...dados, arquivos: [arq] }, s, 'u');
+  const [antes] = await listar(s);
+  assert.deepEqual([antes.token, antes.bytes, antes.baixado], [token, 3, false]);
+  baixou(s, token);
+  await apagar(token, s);
+  const [depois] = await listar(s);
+  assert.deepEqual([depois.bytes, depois.baixado], [0, true]);
 });

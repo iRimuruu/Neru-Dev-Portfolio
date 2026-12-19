@@ -67,3 +67,12 @@ test('sem registro nao ha entrega', async () => {
   s.put = async () => { throw new Error('cota'); };
   await assert.rejects(entrega(req('POST', { arquivo: '0', aceito: 'sim' }), s));
 });
+test('pedido apagado: nao oferece download nem registra baixou', async () => {
+  const s = loja();
+  const chave = `pedidos/${TOKEN}.json`;
+  s.dados.set(chave, JSON.stringify({ ...JSON.parse(s.dados.get(chave)), apagado: '2026-12-19T00:00:00.000Z' }));
+  const pagina = await entrega(req('GET'), s);
+  assert.ok(!(await pagina.text()).includes('<form'));
+  assert.equal((await entrega(req('POST', { arquivo: '0', aceito: 'sim' }), s)).status, 410);
+  assert.ok(!tipos(s).includes('baixou'));
+});

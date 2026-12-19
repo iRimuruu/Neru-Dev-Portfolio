@@ -32,6 +32,7 @@ export async function entrega(request, loja) {
   };
 
   if (request.method === 'POST') {
+    if (pedido.apagado) return resposta(410, '<p>Arquivos removidos. Fale com o vendedor. / Files removed. Contact the seller.</p>');
     const form = await request.formData();
     const i = String(form.get('arquivo') ?? '');
     const arquivo = /^\d+$/.test(i) ? pedido.arquivos[i] : undefined;
@@ -45,6 +46,7 @@ export async function entrega(request, loja) {
 
   // shortcut: cada abertura gasta 1 operação de escrita do Blob (2.000/mês no Hobby); agrupar se chegar perto.
   await registrar(['abriu']);
+  if (pedido.apagado) return resposta(200, '<h1>Entrega / Delivery</h1><p>Arquivos removidos. Fale com o vendedor. / Files removed. Contact the seller.</p>');
   const itens = pedido.arquivos.map((a, i) => `<li><strong>${esc(a.nome)}</strong> (${(a.tamanho / 1048576).toFixed(2)} MB)<br>SHA-256: <code>${esc(a.sha256)}</code>
 <form method="post" action="/p/${token}"><input type="hidden" name="arquivo" value="${i}"><p><label><input type="checkbox" name="aceito" value="sim" required> Li e aceito / I agree</label></p><button>Baixar / Download</button></form></li>`).join('');
   return resposta(200, `<h1>Entrega / Delivery</h1><p>Pedido de ${esc(pedido.cliente)} · PayPal ${esc(pedido.transacao)}</p><p>${TERMOS[0]}</p><p lang="en">${TERMOS[1]}</p><ul>${itens}</ul>`);
