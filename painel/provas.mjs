@@ -10,12 +10,21 @@ export const IMAGENS = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'im
 
 export const caminhoDe = (dir, pedido, prova) => join(dir, 'provas', String(pedido.id), `${prova.id}-${prova.arquivo.nome}`);
 
-export async function criarProva(dir, tmp, pedidoId, { categoria, descricao, data, link, texto, ref }) {
+function campos({ categoria, descricao, data, link, texto }, temArquivo) {
   if (!Object.hasOwn(CATEGORIAS, categoria)) throw new Error('Escolha a categoria.');
-  const prova = { id: randomUUID(), categoria, descricao: String(descricao ?? '').trim(), data: String(data ?? '').trim(), link: String(link ?? '').trim(), texto: String(texto ?? '').trim(), adicionada: new Date().toISOString() };
-  if (prova.data && !/^\d{4}-\d{2}-\d{2}$/.test(prova.data)) throw new Error('Data inválida.');
-  if (prova.link && !/^https?:\/\//i.test(prova.link)) throw new Error('O link precisa começar com http.');
-  if (!ref && !prova.texto && !prova.link) throw new Error('Junte um arquivo, um texto ou um link.');
+  const c = { categoria, descricao: String(descricao ?? '').trim(), data: String(data ?? '').trim(), link: String(link ?? '').trim(), texto: String(texto ?? '').trim() };
+  if (c.data && !/^\d{4}-\d{2}-\d{2}$/.test(c.data)) throw new Error('Data inválida.');
+  if (c.link && !/^https?:\/\//i.test(c.link)) throw new Error('O link precisa começar com http.');
+  if (!temArquivo && !c.texto && !c.link) throw new Error('Junte um arquivo, um texto ou um link.');
+  return c;
+}
+
+// A data de inclusão e o arquivo não mudam; a edição fica registrada no dossiê.
+export const editarProva = (prova, corpo) => Object.assign(prova, campos(corpo, !!prova.arquivo), { editada: new Date().toISOString() });
+
+export async function criarProva(dir, tmp, pedidoId, corpo) {
+  const { ref } = corpo;
+  const prova = { id: randomUUID(), ...campos(corpo, !!ref), adicionada: new Date().toISOString() };
   if (ref) {
     if (!/^[0-9a-f-]{36}$/.test(ref)) throw new Error('Arquivo inválido.');
     const [nome] = readdirSync(join(tmp, ref)), origem = join(tmp, ref, nome);
@@ -41,7 +50,7 @@ export async function dossie(dir, p, vendedor, loja) {
   const dia = i => i.data || i.adicionada.slice(0, 10);
   const itens = [...(p.provas ?? [])].sort((a, b) => dia(a).localeCompare(dia(b)) || a.adicionada.localeCompare(b.adicionada)).map((i, n) => {
     const tipo = i.arquivo && IMAGENS[extname(i.arquivo.nome).toLowerCase()];
-    return `<article><h3>${n + 1}. ${CATEGORIAS[i.categoria]} · ${esc(dia(i))}</h3>${i.descricao ? `<p>${esc(i.descricao)}</p>` : ''}${i.texto ? `<blockquote>${esc(i.texto)}</blockquote>` : ''}${i.link ? `<p>Source: ${esc(i.link)}</p>` : ''}${i.arquivo ? `<p>File: ${esc(i.arquivo.nome)} (${i.arquivo.tamanho} bytes)<br>SHA-256 <code>${i.arquivo.sha256}</code></p>` : ''}${tipo ? `<img alt="" src="data:${tipo};base64,${readFileSync(caminhoDe(dir, p, i)).toString('base64')}">` : ''}<p><small>Added to this file on ${esc(quando(i.adicionada))}</small></p></article>`;
+    return `<article><h3>${n + 1}. ${CATEGORIAS[i.categoria]} · ${esc(dia(i))}</h3>${i.descricao ? `<p>${esc(i.descricao)}</p>` : ''}${i.texto ? `<blockquote>${esc(i.texto)}</blockquote>` : ''}${i.link ? `<p>Source: ${esc(i.link)}</p>` : ''}${i.arquivo ? `<p>File: ${esc(i.arquivo.nome)} (${i.arquivo.tamanho} bytes)<br>SHA-256 <code>${i.arquivo.sha256}</code></p>` : ''}${tipo ? `<img alt="" src="data:${tipo};base64,${readFileSync(caminhoDe(dir, p, i)).toString('base64')}">` : ''}<p><small>Added to this file on ${esc(quando(i.adicionada))}${i.editada ? `<br>Last edited on ${esc(quando(i.editada))}` : ''}</small></p></article>`;
   }).join('');
   const acessos = await Promise.all(p.entregas.map(async e => {
     try { return corpo(await comprovante(e.token, loja)); }

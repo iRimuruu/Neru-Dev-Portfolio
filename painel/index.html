@@ -145,13 +145,13 @@ const CATEGORIAS = {
   confirmacao: ['Confirmação', 'O cliente dizendo que recebeu e que funciona.'],
   uso: ['Uso', 'O trabalho aparecendo no jogo, vídeo ou canal do cliente.'],
 };
-let colado = null;
+let colado = null, editando = null; // id da prova aberta no formulário
 
 function secaoProvas(p) {
   const provas = p.provas ?? [];
   const resumo = Object.entries(CATEGORIAS).map(([k, [nome, dica]]) => { const n = provas.filter(i => i.categoria === k).length; return `<span class="${n ? 'pago' : 'falta'}" title="${dica}">${n ? '✔' : '✖'} ${nome}${n ? ` (${n})` : ''}</span>`; }).join('');
   const itens = provas.map(i => `<div class="entrega"><strong>${CATEGORIAS[i.categoria][0]}</strong> · ${esc(i.data || i.adicionada.slice(0, 10))} ${esc(i.descricao)}
-    ${i.texto ? `<pre>${esc(i.texto)}</pre>` : ''}<div class="linha">${i.arquivo ? `<a href="/prova/${p.id}/${i.id}" target="_blank">${esc(i.arquivo.nome)}</a>` : ''}${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noreferrer">Abrir origem</a>` : ''}<button data-acao="tirarProva" data-prova="${i.id}">Remover</button></div></div>`).join('');
+    ${i.texto ? `<pre>${esc(i.texto)}</pre>` : ''}<div class="linha">${i.arquivo ? `<a href="/prova/${p.id}/${i.id}" target="_blank">${esc(i.arquivo.nome)}</a>` : ''}${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noreferrer">Abrir origem</a>` : ''}<button data-acao="editarProva" data-prova="${i.id}">Editar</button><button data-acao="tirarProva" data-prova="${i.id}">Remover</button></div></div>`).join('');
   return `<section class="largo"><h3>Provas</h3><div class="linha" style="margin-bottom:12px">${resumo}</div>
     <div class="campos"><label>Categoria<select id="pCat">${Object.entries(CATEGORIAS).map(([k, [nome]]) => `<option value="${k}">${nome}</option>`).join('')}</select></label>
     <label>Data do fato<input id="pData" type="date"></label>
@@ -159,7 +159,7 @@ function secaoProvas(p) {
     <label class="largo">Texto copiado (Discord, e-mail)<textarea id="pTexto"></textarea></label>
     <label class="largo">Link da mensagem<input id="pLink" type="url" placeholder="https://discord.com/channels/..."></label>
     <label class="largo">Arquivo ou print (também aceita Ctrl+V)<input id="pArq" type="file"></label></div>
-    <div class="linha" style="margin-top:12px"><button class="forte" data-acao="addProva">Adicionar prova</button><a href="/dossie/${p.id}" target="_blank">Gerar dossiê</a></div>
+    <div class="linha" style="margin-top:12px"><button class="forte" data-acao="addProva">${editando ? 'Salvar alteração' : 'Adicionar prova'}</button>${editando ? '<button data-acao="cancelarProva">Cancelar</button>' : ''}<a href="/dossie/${p.id}" target="_blank">Gerar dossiê</a></div>
     <small>Para PDF: Ctrl+P na página do dossiê. Corte dos prints o que não for deste pedido.</small>${itens}</section>`;
 }
 
@@ -249,10 +249,26 @@ $('ficha').addEventListener('click', ev => {
   const { acao, token } = botao.dataset, id = sel;
   naFila(async () => {
     const p = atual();
+    // Outras ações redesenham a ficha e limpam o formulário: salvar depois apagaria o texto.
+    if (!['addProva', 'editarProva'].includes(acao)) editando = null;
     if (acao === 'iniciar' || acao === 'pausar') await mandar(id, '/timer', { acao });
     else if (acao === 'ajustar') await mandar(id, '/ajuste', { minutos: $('minutos').value });
     else if (acao === 'copiar') { await navigator.clipboard.writeText(`${await api('/api/estado').then(e => e.url)}/p/${token}`); return aviso('Link copiado'); }
     else if (acao === 'prova') { await navigator.clipboard.writeText(pedidos.find(x => String(x.id) === String(id)).entregas.find(x => x.token === token).prova); return aviso('Link do comprovante copiado. Não envie ao cliente.'); }
+    else if (acao === 'editarProva') {
+      const i = p.provas.find(x => x.id === botao.dataset.prova);
+      editando = i.id;
+      ficha();
+      for (const [campo, valor] of [['pCat', i.categoria], ['pData', i.data], ['pDesc', i.descricao], ['pTexto', i.texto], ['pLink', i.link]]) $(campo).value = valor;
+      $('pArq').disabled = true;
+      return $('pCat').scrollIntoView({ block: 'center' });
+    }
+    else if (acao === 'cancelarProva') editando = null;
+    else if (acao === 'addProva' && editando) {
+      await mandar(id, '/prova-editar', { prova: editando, categoria: $('pCat').value, data: $('pData').value, descricao: $('pDesc').value, texto: $('pTexto').value, link: $('pLink').value });
+      editando = null;
+      aviso('Prova atualizada');
+    }
     else if (acao === 'addProva') {
       const arquivo = $('pArq').files[0] ?? colado;
       const ref = arquivo && (await api(`/api/upload?nome=${encodeURIComponent(arquivo.name)}`, arquivo, true)).ref;
@@ -263,6 +279,7 @@ $('ficha').addEventListener('click', ev => {
     else if (acao === 'tirarProva') {
       if (!confirm('Remover esta prova? O arquivo vai para a pasta provas\\lixeira.')) return;
       await mandar(id, '/prova-remover', { prova: botao.dataset.prova });
+      if (editando === botao.dataset.prova) editando = null;
     }
     else if (acao === 'email') { await navigator.clipboard.writeText(ultimoEmail[id]); return aviso('Texto copiado'); }
     else if (acao === 'apagar') {
@@ -297,7 +314,7 @@ $('ficha').addEventListener('click', ev => {
 
 document.addEventListener('paste', ev => {
   const arquivo = ev.clipboardData?.files[0];
-  if (!arquivo || !$('pArq')) return;
+  if (!arquivo || !$('pArq') || editando) return;
   ev.preventDefault();
   colado = arquivo;
   $('pArq').value = '';
@@ -305,7 +322,7 @@ document.addEventListener('paste', ev => {
 });
 $('lista').addEventListener('click', ev => {
   const b = ev.target.closest('[data-id]');
-  if (b) { colado = null; sel = Number(b.dataset.id); lista(); ficha(); }
+  if (b) { colado = editando = null; sel = Number(b.dataset.id); lista(); ficha(); }
 });
 $('busca').addEventListener('input', lista);
 // Campo Pedido: Ctrl+Enter salta linha; Enter sozinho continua salvando.
@@ -323,6 +340,7 @@ $('formNovo').addEventListener('submit', ev => {
   naFila(async () => {
     const p = await api('/api/pedido', dados);
     sel = p.id;
+    editando = null;
     await carregar();
   });
 });

@@ -146,3 +146,18 @@ test('provas: arquivo e texto entram no dossie; categoria e ref sao validadas; r
   assert.equal(readdirSync(join(x.dir, 'provas', 'lixeira')).length, 1);
   assert.equal((await fetch(`${x.base}/prova/${p.id}/${arq.id}`)).status, 400);
 });
+test('provas: editar troca o texto, marca a edicao, mantem o arquivo e valida', async () => {
+  const x = await servidor();
+  const p = await (await x.post('/api/pedido', { cliente: 'Ana', titulo: 'Rig' })).json();
+  const { ref } = await (await x.post('/api/upload?nome=a.png', Buffer.from('a'))).json();
+  const rota = `/api/pedido/${p.id}`;
+  const [antes] = (await (await x.post(`${rota}/prova`, { categoria: 'pedido', descricao: 'pedido do cliente', ref })).json()).provas;
+  assert.equal((await x.post(`${rota}/prova-editar`, { prova: antes.id, categoria: 'xx' })).status, 400);
+  const [depois] = (await (await x.post(`${rota}/prova-editar`, { prova: antes.id, categoria: 'aprovacao', descricao: 'Client request', texto: '', link: '', data: '' })).json()).provas;
+  assert.deepEqual([depois.id, depois.categoria, depois.descricao, depois.adicionada, depois.arquivo.sha256], [antes.id, 'aprovacao', 'Client request', antes.adicionada, antes.arquivo.sha256]);
+  assert.ok(depois.editada);
+  const dossie = await (await fetch(`${x.base}/dossie/${p.id}`)).text();
+  assert.ok(dossie.includes('Client request') && dossie.includes('Last edited on'));
+  const [t] = (await (await x.post(`${rota}/prova`, { categoria: 'pedido', texto: 'oi' })).json()).provas.slice(-1);
+  assert.equal((await x.post(`${rota}/prova-editar`, { prova: t.id, categoria: 'pedido', texto: ' ' })).status, 400, 'nao pode ficar vazia');
+});

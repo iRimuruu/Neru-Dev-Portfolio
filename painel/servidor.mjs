@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { novoPedido, comprovante, apagar } from '../cli/pedido.mjs';
 import { abrir, novo, atualizar, achar, cronometro, ajustar, segundos, valorFinal, pendente } from './dados.mjs';
 import { recibo } from './recibo.mjs';
-import { criarProva, descartar, dossie, caminhoDe, IMAGENS } from './provas.mjs';
+import { criarProva, editarProva, descartar, dossie, caminhoDe, IMAGENS } from './provas.mjs';
 
 const HTML = fileURLToPath(new URL('index.html', import.meta.url));
 
@@ -105,6 +105,7 @@ export function criar({ dir, loja, url }) {
             const prova = await criarProva(dir, tmp, id, corpo);
             return enviar(200, mudar(e => { const p = achar(e, c); (p.provas ??= []).push(prova); return p; }));
           }
+          if (d === 'prova-editar') return enviar(200, mudar(e => { const p = achar(e, c); editarProva(provaDe(p, corpo.prova), corpo); return p; }));
           if (d === 'prova-remover') return enviar(200, mudar(e => {
             const p = achar(e, c), i = provaDe(p, corpo.prova);
             descartar(dir, p, i);
