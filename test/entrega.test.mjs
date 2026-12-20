@@ -188,3 +188,12 @@ test('seguranca: paginas nao podem ser emolduradas nem rodar script, e o downloa
     for (const t of ["default-src 'none'", "frame-ancestors 'none'", "form-action 'self' https://*.blob.vercel-storage.com"]) assert.ok(csp.includes(t), t);
   }
 });
+
+test('vercel.json: cada regra de cabecalho so tem source e pares key/value', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { headers } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
+  for (const r of headers) {
+    assert.deepEqual(Object.keys(r), ['source', 'headers']);
+    for (const h of r.headers) assert.deepEqual(Object.keys(h), ['key', 'value']);
+  }
+});
