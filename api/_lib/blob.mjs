@@ -21,7 +21,7 @@ export const loja = {
     return caminhos;
   },
   async sign(pathname) {
-    const validUntil = Date.now() + 10 * 60 * 1000;
+    const validUntil = Date.now() + 5 * 60 * 1000;
     const chave = await issueSignedToken({ pathname, operations: ['get'], validUntil });
     const { presignedUrl } = await presignUrl(chave, { operation: 'get', pathname, access, validUntil });
     // Sem download=1 o Blob responde inline e o navegador só abre o arquivo.

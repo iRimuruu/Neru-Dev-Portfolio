@@ -1,4 +1,4 @@
-import { timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
   .replace(/&#60;/g, '&lt;').replace(/&#62;/g, '&gt;');
 export const quando = iso => `${iso} (UTC) · ${new Date(iso).toLocaleString('en-GB', { timeZone: 'America/Sao_Paulo' })} (Brazil, GMT-3)`;
@@ -17,9 +17,15 @@ const CSS = `:root{color-scheme:dark;--paper:oklch(12.5% .008 55);--card:oklch(1
 .marca{color:var(--accent);font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.8125rem}h1,h2{font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:400;line-height:1.05;margin:8px 0}h1{font-size:clamp(2.5rem,9vw,3.75rem)}h2{font-size:1.75rem}
 .card{background:var(--card);border:1px solid var(--rule);padding:20px;margin:16px 0}.card strong{font-weight:400;font-size:1.125rem;word-break:break-all}small{color:var(--ink2)}code{word-break:break-all;font-size:.75rem}ul{padding-left:18px}
 label{display:flex;gap:10px;margin:16px 0;align-items:center}label.campo{display:block}input:not([type=checkbox]):not([type=hidden]){display:block;width:100%;margin-top:4px;padding:10px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);font:inherit}input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}button{width:100%;padding:14px;border:0;background:var(--accent);color:var(--paper);font:400 1.125rem Barlow,sans-serif;cursor:pointer}button:hover,button:focus-visible{filter:brightness(1.12);outline:2px solid var(--ink);outline-offset:2px}details{color:var(--ink2);font-size:.75rem}`;
+// Sem script, sem moldura. O blob entra em form-action porque o download é um redirecionamento do formulário.
+const CABECALHOS = {
+  'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer',
+  'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY',
+  'content-security-policy': "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self' https://*.blob.vercel-storage.com; frame-ancestors 'none'; base-uri 'none'",
+};
 const resposta = (status, corpo) => new Response(
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NeruDev · Delivery</title>${OG}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@400&family=Barlow:wght@300;400&display=swap"><style>${CSS}</style><main><div class="marca">NeruDev</div>${corpo}</main>`,
-  { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+  { status, headers: CABECALHOS });
 function ficha(r) {
   if (!r) return '';
   return `<h2 style="white-space:pre-line">${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'} · status on the delivery date</p>${r.escopo ? `<p style="white-space:pre-wrap">${esc(r.escopo)}</p>` : ''}<ul>${pagamento('Upfront', r, r.sinal, r.sinalPago, r.sinalTx, r.sinalData)}${pagamento('Final', r, r.final, r.finalPago, r.finalTx, r.finalData)}<li>Total: ${esc(r.moeda)} ${(Number(r.sinal) + Number(r.final)).toFixed(2)}</li></ul>`;
@@ -39,16 +45,20 @@ export async function entrega(request, loja) {
   // Comprovante: quem abre é o vendedor ou o PayPal, nunca registra evento.
   if (chave !== null) {
     if (request.method !== 'GET' || !confere(chave, pedido.chave)) return nada();
-    return new Response(await comprovante(token, loja), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+    return new Response(await comprovante(token, loja), { headers: CABECALHOS });
   }
   // Robô de prévia de link (Discord etc.) não é o cliente: só o cartão, sem dados e sem registro.
   if (request.method === 'GET' && ROBO.test(request.headers.get('user-agent') ?? '')) return resposta(200, '<h1>Delivery</h1>');
 
-  const registrar = (tipos, extra) => {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? '';
+  // Com nome fixo, o evento é gravado uma vez só: repetir o pedido não gasta a cota de escrita do Blob.
+  const registrar = async (tipos, extra, unico) => {
     const agora = new Date().toISOString();
-    return loja.put(`eventos/${token}/${agora.replace(/:/g, '-')}-${crypto.randomUUID()}.json`, JSON.stringify({
+    const caminho = `eventos/${token}/${unico ?? `${agora.replace(/:/g, '-')}-${crypto.randomUUID()}`}.json`;
+    if (unico && await loja.get(caminho)) return;
+    await loja.put(caminho, JSON.stringify({
       quando: agora, tipos, ...extra,
-      ip: request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? '',
+      ip,
       pais: request.headers.get('x-vercel-ip-country') ?? '',
       navegador: request.headers.get('user-agent') ?? '',
     }));
@@ -56,10 +66,11 @@ export async function entrega(request, loja) {
 
   if (request.method === 'POST') {
     if (pedido.apagado) return resposta(410, '<p>Files removed. Contact the seller.</p>');
-    const form = await request.formData();
+    const form = await request.formData().catch(() => null);
+    if (!form) return resposta(400, '<p>Invalid request.</p>');
     if (form.get('confirmar') === 'sim') {
       if (!(await eventosDe(token, loja)).some(e => e.tipos.includes('baixou'))) return resposta(400, '<p>Download the files first, then confirm.</p>');
-      await registrar(['confirmou']);
+      await registrar(['confirmou'], {}, 'confirmou');
       return resposta(200, '<h1>Thank you</h1><p>Your confirmation was recorded.</p>');
     }
     const i = String(form.get('arquivo') ?? '');
@@ -77,7 +88,8 @@ export async function entrega(request, loja) {
   }
 
   // shortcut: cada abertura gasta 1 operação de escrita do Blob (2.000/mês no Hobby); agrupar se chegar perto.
-  await registrar(['abriu']);
+  // Uma abertura por IP por hora.
+  await registrar(['abriu'], {}, `${new Date().toISOString().slice(0, 13)}-abriu-${createHash('sha256').update(ip).digest('hex').slice(0, 16)}`);
   if (pedido.apagado) return resposta(200, '<h1>Delivery</h1><p>Files removed. Contact the seller.</p>');
   const itens = pedido.arquivos.map((a, i) => `<form class="card" method="post" action="/p/${token}"><strong>${esc(a.nome)}</strong><br><small>${(a.tamanho / 1048576).toFixed(2)} MB</small><input type="hidden" name="arquivo" value="${i}">
 <label class="campo">Full name (as on your PayPal)<input name="nome" autocomplete="name" maxlength="100" required></label><label class="campo">E-mail of your PayPal account<input type="email" name="email" autocomplete="email" maxlength="200" required></label><label class="campo">Discord username<input name="discord" maxlength="100"${pedido.discord ? ' required' : ''}></label><label><input type="checkbox" name="aceito" value="sim" required> I accept the terms</label><button>Download</button><details><summary>SHA-256</summary><code>${esc(a.sha256)}</code></details></form>`).join('');
@@ -111,5 +123,6 @@ const pagamento = (nome, r, valor, pago, tx, data) => `<li>${nome}: ${esc(r.moed
 
 export async function eventosDe(token, loja) {
   const caminhos = (await loja.list(`eventos/${token}/`)).sort();
-  return Promise.all(caminhos.map(async c => JSON.parse(await loja.get(c))));
+  const eventos = await Promise.all(caminhos.map(async c => JSON.parse(await loja.get(c))));
+  return eventos.sort((a, b) => a.quando.localeCompare(b.quando));
 }

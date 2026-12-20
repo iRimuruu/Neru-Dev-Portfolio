@@ -161,3 +161,30 @@ test('discord: exigido quando o pedido tem, comparado sem @ e sem caixa, e mostr
   const prova = await (await entrega(ver(`/c/${CURTO}/${CHAVE}`), s)).text();
   assert.ok(prova.includes('Discord: zed_01 (matches the order)'));
 });
+
+test('seguranca: reabrir nao grava de novo; confirmar repetido grava uma vez', async () => {
+  const s = lojaCurta();
+  let gravacoes = 0;
+  const put = s.put;
+  s.put = async (...a) => { gravacoes++; return put(...a); };
+  for (let i = 0; i < 5; i++) await entrega(ver(`/p/${CURTO}`), s);
+  assert.equal(gravacoes, 1);
+  await enviar(s, aceite);
+  for (let i = 0; i < 5; i++) assert.equal((await enviar(s, { confirmar: 'sim' })).status, 200);
+  assert.equal(gravacoes, 3);
+});
+test('seguranca: corpo que nao e formulario da 400 e nao registra', async () => {
+  const s = lojaCurta();
+  const r = await entrega(new Request(`https://s.example/p/${CURTO}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' }), s);
+  assert.equal(r.status, 400);
+  assert.deepEqual(tipos(s), []);
+});
+test('seguranca: paginas nao podem ser emolduradas nem rodar script, e o download passa na CSP', async () => {
+  const s = lojaCurta();
+  for (const caminho of [`/p/${CURTO}`, `/c/${CURTO}/${CHAVE}`]) {
+    const h = (await entrega(ver(caminho), s)).headers, csp = h.get('content-security-policy');
+    assert.equal(h.get('x-frame-options'), 'DENY');
+    assert.equal(h.get('x-content-type-options'), 'nosniff');
+    for (const t of ["default-src 'none'", "frame-ancestors 'none'", "form-action 'self' https://*.blob.vercel-storage.com"]) assert.ok(csp.includes(t), t);
+  }
+});

@@ -2,3 +2,6 @@ cli/
 test/
 painel/
 PAINEL.bat
+.hallmark/
+sync_artstation.py
+SYNC_ARTSTATION.bat
