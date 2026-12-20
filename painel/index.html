@@ -17,6 +17,11 @@ aside h1{font-size:40px}
 main{padding:32px;max-width:1100px;width:100%}
 input,select,textarea,button{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);padding:8px 10px;width:100%}
 textarea{resize:vertical;min-height:90px}
+textarea[name=titulo]{min-height:0}
+fieldset{border:0;padding:0;margin:0;color:var(--muted);font-size:12px}
+fieldset label{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0;color:var(--ink);font-size:14px}
+fieldset label>*{margin:0}
+#ficha .topo div div{white-space:pre-line}
 input[type=checkbox]{width:auto}
 button{cursor:pointer;width:auto;background:var(--paper3);transition:border-color .2s}
 button:hover{border-color:var(--accent)}
@@ -70,7 +75,8 @@ dialog form{display:grid;gap:12px}
 <dialog id="dlg"><form method="dialog" id="formNovo">
   <h3>Novo pedido</h3>
   <label>Cliente<input name="cliente" required></label>
-  <label>Pedido<input name="titulo" required placeholder="Ex.: rig de personagem R15"></label>
+  <label>Pedido (Ctrl+Enter salta linha)<textarea name="titulo" rows="2" required placeholder="Ex.: rig de personagem R15"></textarea></label>
+  <div id="tiposNovo"></div>
   <div class="linha"><button class="forte">Criar</button><button type="button" onclick="dlg.close()">Cancelar</button></div>
 </form></dialog>
 <dialog id="dlgEu"><form method="dialog" id="formEu">
@@ -157,6 +163,14 @@ function secaoProvas(p) {
     <small>Para PDF: Ctrl+P na página do dossiê. Corte dos prints o que não for deste pedido.</small>${itens}</section>`;
 }
 
+const TIPOS = ['Animação', 'Rigging', 'Scripting', 'Modelagem', 'UI'];
+// O pedido guarda os tipos num texto só: "Rigging, Scripting".
+function tipos(valor = '') {
+  const marcados = valor.split(',').map(t => t.trim()).filter(Boolean);
+  return `<fieldset><legend>Tipo (pode marcar vários)</legend>${TIPOS.map(t => `<label><input type="checkbox" name="tipo" value="${t}" ${marcados.includes(t) ? 'checked' : ''}>${t}</label>`).join('')}<label>Outro <input name="tipo" value="${esc(marcados.filter(t => !TIPOS.includes(t)).join(', '))}"></label></fieldset>`;
+}
+const juntarTipos = caixa => [...caixa.querySelectorAll('[name=tipo]')].filter(c => c.type !== 'checkbox' || c.checked).map(c => c.value.trim()).filter(Boolean).join(', ');
+
 function ficha() {
   const p = atual();
   if (!p) { $('ficha').innerHTML = '<h2 class="grande">Comece por um pedido</h2><p>Use “Novo pedido” para abrir a primeira ficha.</p>'; return; }
@@ -174,8 +188,8 @@ function ficha() {
     <section><h3>Cliente e pedido</h3><div class="campos">
       ${campo(p, 'cliente', 'Cliente')}${campo(p, 'discord', 'Discord')}
       ${campo(p, 'email', 'E-mail do PayPal', 'type="email" largo')}
-      ${campo(p, 'titulo', 'Pedido')}${campo(p, 'tipo', 'Tipo', 'list="tipos"')}
-      <datalist id="tipos"><option>Animação<option>Rigging<option>Scripting<option>Modelagem<option>UI</datalist>
+      <label class="largo">Pedido (Ctrl+Enter salta linha)<textarea name="titulo" rows="2">${esc(p.titulo)}</textarea></label>
+      <div class="largo">${tipos(p.tipo)}</div>
       ${campo(p, 'prazo', 'Prazo', 'type="date"')}${campo(p, 'revisoes', 'Revisões usadas', 'type="number" min="0"')}${campo(p, 'revisoesMax', 'Revisões incluídas', 'type="number" min="0"')}
       <label class="largo">Escopo (vai no recibo e no comprovante, em inglês)<textarea name="descricao">${esc(p.descricao)}</textarea></label>
       <label class="largo">Aprovação da prévia (cole a resposta do cliente, com data; vai no comprovante)<textarea name="aprovacao">${esc(p.aprovacao)}</textarea></label>
@@ -218,8 +232,9 @@ async function mandar(id, caminho, corpo) {
 }
 
 $('ficha').addEventListener('change', ev => {
-  const { name, value } = ev.target;
+  const { name } = ev.target;
   if (!name) return;
+  const value = name === 'tipo' ? juntarTipos(ev.target.closest('fieldset')) : ev.target.value;
   const id = sel;
   naFila(async () => {
     await mandar(id, '', { [name]: value });
@@ -293,9 +308,18 @@ $('lista').addEventListener('click', ev => {
   if (b) { colado = null; sel = Number(b.dataset.id); lista(); ficha(); }
 });
 $('busca').addEventListener('input', lista);
-$('btnNovo').addEventListener('click', () => { $('formNovo').reset(); $('dlg').showModal(); });
+// Campo Pedido: Ctrl+Enter salta linha; Enter sozinho continua salvando.
+document.addEventListener('keydown', ev => {
+  const t = ev.target;
+  if (ev.key !== 'Enter' || t.name !== 'titulo' || ev.shiftKey) return;
+  ev.preventDefault();
+  if (ev.ctrlKey || ev.metaKey) document.execCommand('insertText', false, '\n');
+  else if (t.form) t.form.requestSubmit();
+  else t.blur();
+});
+$('btnNovo').addEventListener('click', () => { $('formNovo').reset(); $('tiposNovo').innerHTML = tipos(); $('dlg').showModal(); });
 $('formNovo').addEventListener('submit', ev => {
-  const dados = Object.fromEntries(new FormData(ev.target));
+  const dados = { ...Object.fromEntries(new FormData(ev.target)), tipo: juntarTipos(ev.target) };
   naFila(async () => {
     const p = await api('/api/pedido', dados);
     sel = p.id;

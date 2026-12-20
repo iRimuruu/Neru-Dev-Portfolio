@@ -22,7 +22,7 @@ const resposta = (status, corpo) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
 function ficha(r) {
   if (!r) return '';
-  return `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'} · status on the delivery date</p>${r.escopo ? `<p style="white-space:pre-wrap">${esc(r.escopo)}</p>` : ''}<ul>${pagamento('Upfront', r, r.sinal, r.sinalPago, r.sinalTx, r.sinalData)}${pagamento('Final', r, r.final, r.finalPago, r.finalTx, r.finalData)}<li>Total: ${esc(r.moeda)} ${(Number(r.sinal) + Number(r.final)).toFixed(2)}</li></ul>`;
+  return `<h2 style="white-space:pre-line">${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'} · status on the delivery date</p>${r.escopo ? `<p style="white-space:pre-wrap">${esc(r.escopo)}</p>` : ''}<ul>${pagamento('Upfront', r, r.sinal, r.sinalPago, r.sinalTx, r.sinalData)}${pagamento('Final', r, r.final, r.finalPago, r.finalTx, r.finalData)}<li>Total: ${esc(r.moeda)} ${(Number(r.sinal) + Number(r.final)).toFixed(2)}</li></ul>`;
 }
 const nada = () => resposta(404, '<p>Order not found.</p>');
 
@@ -99,7 +99,7 @@ export async function comprovante(token, loja) {
 <h1>Proof of digital delivery</h1>
 <p>Seller: ${['NeruDev', v.nome !== 'NeruDev' && v.nome, v.contato].filter(Boolean).map(esc).join(' · ')}</p>
 <p>Buyer: ${esc(p.cliente)} &lt;${esc(p.email)}&gt;<br>PayPal transaction: ${esc(p.transacao)}<br>Order created: ${esc(quando(p.criado))}</p>
-${r ? `<h2>${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'}</p>${r.escopo ? `<h3>Scope</h3><p style="white-space:pre-wrap">${esc(r.escopo)}</p>` : ''}<h3>Payments on the delivery date</h3><ul>${pagamento('Upfront', r, r.sinal, r.sinalPago, r.sinalTx, r.sinalData)}${pagamento('Final', r, r.final, r.finalPago, r.finalTx, r.finalData)}</ul>${r.aprovacao ? `<h3>Preview approval (recorded by the seller)</h3><p style="white-space:pre-wrap">${esc(r.aprovacao)}</p>` : ''}` : ''}
+${r ? `<h2 style="white-space:pre-line">${esc(r.titulo)}</h2><p>${r.tipo === 'final' ? 'Final delivery' : 'Preview'}</p>${r.escopo ? `<h3>Scope</h3><p style="white-space:pre-wrap">${esc(r.escopo)}</p>` : ''}<h3>Payments on the delivery date</h3><ul>${pagamento('Upfront', r, r.sinal, r.sinalPago, r.sinalTx, r.sinalData)}${pagamento('Final', r, r.final, r.finalPago, r.finalTx, r.finalData)}</ul>${r.aprovacao ? `<h3>Preview approval (recorded by the seller)</h3><p style="white-space:pre-wrap">${esc(r.aprovacao)}</p>` : ''}` : ''}
 <h2>Terms shown to the buyer</h2><ul>${termosDe(p).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 <h2>Files</h2><ul>${p.arquivos.map(a => `<li>${esc(a.nome)}, ${a.tamanho} bytes, SHA-256 <code>${esc(a.sha256)}</code></li>`).join('')}</ul>
 ${p.apagado ? `<p>Files removed from the server on ${esc(quando(p.apagado))}</p>` : ''}

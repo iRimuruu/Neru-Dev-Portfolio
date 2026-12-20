@@ -48,7 +48,7 @@ export async function dossie(dir, p, vendedor, loja) {
     catch (erro) { return `<p><strong>ACCESS LOG NOT LOADED for delivery ${esc(e.data)}: ${esc(erro.message)}</strong></p>`; }
   }));
   return `<!doctype html><meta charset="utf-8"><title>Evidence #${p.id} ${esc(p.cliente)}</title><style>body{font:13px/1.5 system-ui;max-width:52rem;margin:1.5rem auto;padding:0 1rem;color:#111;background:#fff}article{border-top:1px solid #999;break-inside:avoid}img{max-width:100%;max-height:22cm}blockquote{white-space:pre-wrap;border-left:3px solid #999;margin:0;padding-left:10px}code{word-break:break-all}td,th{border:1px solid #999;padding:4px;vertical-align:top}table{border-collapse:collapse;width:100%}section{break-before:page}</style>
-<h1>Evidence file, order #${p.id}</h1><p>Buyer: ${esc(p.cliente)} &lt;${esc(p.email)}&gt;<br>Order: ${esc(p.titulo)}<br>PayPal transactions: ${esc([p.sinalTransacao, p.finalTransacao].filter(Boolean).join(', '))}</p>
+<h1>Evidence file, order #${p.id}</h1><p>Buyer: ${esc(p.cliente)} &lt;${esc(p.email)}&gt;<br>Order: <span style="white-space:pre-line">${esc(p.titulo)}</span><br>PayPal transactions: ${esc([p.sinalTransacao, p.finalTransacao].filter(Boolean).join(', '))}</p>
 <h2>Evidence collected by the seller</h2>${itens || '<p>None.</p>'}
 ${acessos.map(a => `<section>${a}</section>`).join('')}
 <section>${corpo(recibo(p, { vendedor }))}</section>`;
